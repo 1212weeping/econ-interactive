@@ -1,0 +1,455 @@
+<div class="chap" id="ch3">
+  <div class="chap-h">
+    <div class="no">03</div>
+    <div class="tt"><h2>企业的生产和成本</h2><p>CHAPTER 3 · THE FIRM: PRODUCTION AND COSTS · 生产函数 · 三阶段 · 最优组合 · 七类成本 · 规模经济</p></div>
+  </div>
+  <div class="chap-note"><b>这一章只走一条链：</b>企业要利润最大化 → 先得知道技术（生产函数）→ 短期怎么投劳动、长期怎么配要素 → 由此得到成本曲线。收益那一半留到第四章，所以本章结束时，利润还是一个"缺口"。</div>
+</div>
+
+<section class="sec sec-map" id="mind_c3" data-ch="3" data-title="本章导图">
+  <div class="sec-h"><span class="n">MAP</span><h3>本章地图：先看骨架，再读细节</h3><span class="star">点节点可跳转</span></div>
+  <p class="lead">一家企业怎么产：技术给等产量线，要素价格给等成本线，相切得最优组合；短期看边际报酬递减，长期看规模经济，成本曲线从生产函数里长出来。</p>
+
+  <div class="mtree" id="mtree_c3" data-tree="tree_c3">
+    <div class="mtree-h"><span class="mtree-tag">CH3</span><b>第 3 章　企业的生产和成本 ——「一家企业怎么产」</b></div>
+    <div class="mtree-ctl">
+      <button class="btn" data-tc="all">展开全部</button>
+      <button class="btn" data-tc="none">收起全部</button>
+      <span class="sp"></span>
+      <button class="btn ic" data-tc="out" title="缩小">−</button>
+      <button class="btn ic" data-tc="reset" title="复位">1:1</button>
+      <button class="btn ic" data-tc="in" title="放大">＋</button>
+    </div>
+    <div class="mtree-body"></div>
+    <div class="mtree-hint">根在左 → 枝叶向右；叶子节点可点击跳转正文</div>
+  </div>
+</section>
+<script type="application/json" id="tree_c3">
+{"id":"c3","label":"企业的生产与成本","tag":"CH3","children":[
+  {"id":"c3-1","label":"企业","tag":"①","jump":"s3-1","children":[
+    {"id":"c3-1a","label":"三种组织形式","jump":"s3-1"},
+    {"id":"c3-1b","label":"利润最大化目标","jump":"s3-1"},
+    {"id":"c3-1c","label":"两权分离的批评","jump":"s3-1"}
+  ]},
+  {"id":"c3-2","label":"技术：生产函数","tag":"②","jump":"s3-2","children":[
+    {"id":"c3-2a","label":"Q=f(L,K) 短/长期","jump":"s3-2"},
+    {"id":"c3-2b","label":"固定比例不可替代","jump":"s3-2"},
+    {"id":"c3-2c","label":"C-D：α+β 定规模报酬","jump":"s3-2"}
+  ]},
+  {"id":"c3-3","label":"短期产量","tag":"③","jump":"s3-3","children":[
+    {"id":"c3-3a","label":"TP/AP/MP 几何","jump":"s3-3"},
+    {"id":"c3-3b","label":"边际报酬递减","jump":"s3-3"},
+    {"id":"c3-3c","label":"L₀/L₁/L₂ 三个关键点","jump":"s3-3"},
+    {"id":"c3-3d","label":"三阶段与 P·MP=w","jump":"s3-3"}
+  ]},
+  {"id":"c3-4","label":"长期组合","tag":"④","jump":"s3-4","children":[
+    {"id":"c3-4a","label":"等产量线+经济区域","jump":"s3-4"},
+    {"id":"c3-4b","label":"MRTS=MPₗ/MPₖ","jump":"s3-4"},
+    {"id":"c3-4c","label":"等成本线 C=wL+rK","jump":"s3-4"},
+    {"id":"c3-4d","label":"MRTS=w/r 扩展线","jump":"s3-4"}
+  ]},
+  {"id":"c3-5","label":"短期成本","tag":"⑤","jump":"s3-5","children":[
+    {"id":"c3-5a","label":"会计/经济成本","jump":"s3-5"},
+    {"id":"c3-5b","label":"七类成本的关系","jump":"s3-5"},
+    {"id":"c3-5c","label":"MC 穿 AC/AVC 最低点","jump":"s3-5"},
+    {"id":"c3-5d","label":"对偶 MP↔MC","jump":"s3-5"}
+  ]},
+  {"id":"c3-6","label":"长期成本","tag":"⑥","jump":"s3-6","children":[
+    {"id":"c3-6a","label":"LAC 是包络线","jump":"s3-6"},
+    {"id":"c3-6b","label":"切点≠SAC 最低点","jump":"s3-6"},
+    {"id":"c3-6c","label":"规模经济→规模不经济","jump":"s3-6"}
+  ]}
+]}
+</script>
+
+<section class="sec" id="s3-1" data-ch="3" data-title="3.1 企业：类型与目标">
+  <div class="sec-h"><span class="n">3.1</span><h3>企业：三种形式与一个目标</h3></div>
+  <p class="lead">经济学里的<span class="term" data-term="qiye">企业</span>，泛指能够做出统一生产和供给决策的基本单位（教材 P141）。它可以是个人独资、合伙，也可以是公司。</p>
+
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>形式</th><th>出资与责任</th><th>优势</th><th>劣势</th></tr></thead>
+    <tbody>
+      <tr><td>个人独资</td><td>一人出资，无限责任</td><td>决策快、激励强、设立简单</td><td>筹资难、规模小、风险集中</td></tr>
+      <tr><td>合伙制</td><td>两人以上，通常无限连带责任</td><td>筹资与分工优于独资</td><td>合伙人间易生分歧，退伙影响大</td></tr>
+      <tr><td><span class="term" data-term="gongsi">公司制</span></td><td>股东出资，有限责任</td><td>筹资能力强、可永续经营</td><td>所有权与经营权分离，目标可能偏离利润最大化</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>目标：利润最大化</h4>
+      <p>本章一律假定企业以<span class="term" data-term="lirun">利润最大化</span>为目标。为了让分析"只看产量"，教材设了三个约定：</p>
+      <p><b>① 价格既定</b>——企业是价格接受者，不研究定价；<b>② 销量等于产量</b>——不研究存货；<b>③ 成本按要素价格计算</b>——不研究融资结构。</p>
+      <p class="note">三个约定合起来，把"利润最大化"简化成"在给定价格下选择产量与要素组合"。</p>
+    </div>
+    <div class="card">
+      <h4>对"利润最大化"的两类批评</h4>
+      <p><b>现实偏离：</b>公司制下经营权与所有权分离，经理可能追求规模、在职消费、短期股价；此外还有销售收入最大化、市场份额、社会责任等目标。</p>
+      <p><b>理论辩护：</b>长期看，不赚钱的企业会被市场淘汰；利润是生存约束，其他目标只能在盈利的前提下追求。教材的底线是：把它当作一个<b>可检验的工作假设</b>，而不是对每家企业动机的写实描述。</p>
+    </div>
+  </div>
+
+  <div class="warn"><span class="lab">判断题高频</span>"所有权与经营权分离"最直接的后果是<b>经营目标可能偏离利润最大化</b>，而不是"必然亏损""筹资能力下降"或"股东承担无限责任"。后三项分别混淆了因果关系、公司制优势与有限责任。</div>
+</section>
+
+<section class="sec" id="s3-2" data-ch="3" data-title="3.2 生产函数：技术怎么写成公式">
+  <div class="sec-h"><span class="n">3.2</span><h3>生产函数：把技术写成公式</h3></div>
+  <p class="lead">生产是把投入转换为产出的过程。投入（生产要素）通常归为劳动 L、资本 K、土地 N、企业家才能 E；本章主要用 L 与 K。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>定义与两个限定词</h4>
+      <div class="fml">Q <span class="op">=</span> f(L, K)<small>式 3.1：一定技术条件下，要素投入量与最大产出量之间的关系</small></div>
+      <p><b>"一定技术条件下"</b>：技术进步会让整条函数上移，所以它是短期分析的前提。<b>"最大产出"</b>：假定企业不浪费，站在生产前沿上——这是一个规范性假设，不是描述。</p>
+      <p>资本与土地常按"租用"处理：不论自有还是租入，都按市场租金计入成本，这样不同来源的要素才可比。</p>
+    </div>
+    <div class="card">
+      <h4>短期与长期：只看要素能否全部调整</h4>
+      <p><b><span class="term" data-term="duanqi">短期</span></b>：至少有一种要素不能调整（通常 K 固定），记为 Q＝f(L, K̄)。<b>长期</b>：全部要素都可调整，Q＝f(L,K)。</p>
+      <p>这不是日历时间——小厂可能三个月就能扩产，大厂三年也搬不动高炉。<b>划分标准只有一条：全部要素能否调整。</b></p>
+    </div>
+  </div>
+
+  <h4 class="sub">两个典型函数：一个不能替代，一个可以替代</h4>
+  <div class="grid2">
+    <div class="card">
+      <h4>固定比例（里昂惕夫）</h4>
+      <div class="fml">Q <span class="op">=</span> min(L/a, K/b)</div>
+      <p>要素必须按固定比例搭配，多投的那一种完全不起作用。等产量线是直角折线，折点处才有效率。例：一个师傅配一口锅，多来一个师傅没有锅，产量不增。</p>
+      <p class="note">折点处 MRTS 无定义——这是计算题常设的边界。</p>
+    </div>
+    <div class="card">
+      <h4>柯布-道格拉斯（C-D）</h4>
+      <div class="fml">Q <span class="op">=</span> A·L<sup>α</sup>·K<sup>β</sup></div>
+      <p>α、β 分别是劳动与资本的产出弹性：L 增加 1%，Q 增加约 α%（对数线性化后一阶导数即为弹性）。α＋β 与 1 的大小，决定规模报酬。</p>
+      <p class="note">α＋β＞1 递增，＝1 不变，＜1 递减。这是选择题的固定考点。</p>
+    </div>
+  </div>
+
+  <div class="card" data-widget="cd">
+    <h4>动手试：α 与 β 决定规模报酬</h4>
+    <p class="note" style="margin-top:0">把 L、K 同时翻倍，看产量翻几倍。拖动 α、β 观察结论如何翻转。</p>
+    <div class="wrow"><span class="wname">α（劳动弹性）</span><label><input type="range" class="rng" data-k="alpha" min="0.1" max="1.2" step="0.05" value="0.6"><output>0.60</output></label></div>
+    <div class="wrow"><span class="wname">β（资本弹性）</span><label><input type="range" class="rng" data-k="beta" min="0.1" max="1.2" step="0.05" value="0.4"><output>0.40</output></label></div>
+    <div class="wres" data-out="cdres"></div>
+  </div>
+
+  <div class="warn"><span class="lab">别混</span><span class="term" data-term="guimo">规模报酬</span>说的是"投入翻倍、产出几倍"，是<b>实物</b>关系；规模经济说的是"产量翻倍、成本几倍"，是<b>货币</b>关系。两者方向常常一致，但定义与判据完全不同（见 3.6）。</div>
+</section>
+
+<section class="sec" id="s3-3" data-ch="3" data-title="3.3 短期生产函数：三个产量与三个阶段">
+  <div class="sec-h"><span class="n">3.3</span><h3>短期生产函数：TP、AP、MP 与三个阶段</h3><span class="star">必考</span></div>
+  <p class="lead">短期里资本固定，只能加劳动。加第一个店员产量猛增，加到第六个几乎不动，加到第八个反而添乱——三个产量曲线把这件事讲清楚了。</p>
+
+  <div class="grid3">
+    <div class="card"><h4>总产量 TP</h4><div class="fml" style="font-size:15px">TP<sub>L</sub> <span class="op">=</span> f(L, K̄)</div><p class="note">一定劳动投入下的最大产量。</p></div>
+    <div class="card"><h4>平均产量 AP</h4><div class="fml" style="font-size:15px">AP<sub>L</sub> <span class="op">=</span> TP<sub>L</sub>/L</div><p class="note">每单位劳动的平均产出，几何上是原点到 TP 上一点射线的斜率。</p></div>
+    <div class="card"><h4>边际产量 MP</h4><div class="fml" style="font-size:15px">MP<sub>L</sub> <span class="op">=</span> ΔTP<sub>L</sub>/ΔL</div><p class="note">多雇 1 人增加的产出，几何上是 TP 切线的斜率。</p></div>
+  </div>
+
+  <div class="fig" data-fig="srprod">
+    <div class="fig-h"><span class="tag">图 3-1 / 表 3-1</span><span class="t">加人：TP 先快后慢再掉头，MP 穿过 AP 的最高点</span><span class="hint">拖劳动人数，看三个量的联动</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#d0a25f"></i>TP</span><span><i style="background:#69a8a1"></i>AP</span><span><i style="background:#6f9ed6"></i>MP</span><span>竖线 = 当前 L</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <h4 class="sub">表 3-1：一块固定 10 亩的农场</h4>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>劳动 L（人）</th><th class="c">0</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th><th class="c">7</th><th class="c">8</th></tr></thead>
+    <tbody>
+      <tr><td>总产量 TP（千克）</td><td class="c num">0</td><td class="c num">1000</td><td class="c num">2500</td><td class="c num">3500</td><td class="c num">4300</td><td class="c num">4700</td><td class="c num">4800</td><td class="c num">4800</td><td class="c num dn">4700</td></tr>
+      <tr><td>边际产量 MP</td><td class="c num">—</td><td class="c num">1000</td><td class="c num up">1500</td><td class="c num">1000</td><td class="c num">800</td><td class="c num">400</td><td class="c num">100</td><td class="c num">0</td><td class="c num dn">−100</td></tr>
+      <tr><td>平均产量 AP</td><td class="c num">—</td><td class="c num">1000</td><td class="c num">1250</td><td class="c num">1166.7</td><td class="c num">1075</td><td class="c num">940</td><td class="c num">800</td><td class="c num">685.7</td><td class="c num">587.5</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">表中是离散数据，MP 与 AP 的交点落在 L＝2 与 L＝3 之间；课件图 3-1 画的是连续曲线，MP 恰在 AP 最高点穿过。</p>
+
+  <div class="kbox">
+    <div class="lab">三条一般规律</div>
+    <p><b>① MP 先增后减、甚至为负</b>：1000 → 1500（最大）→ 逐单位递减 → −100。<br>
+    <b>② MP 的符号定 TP 的增减，MP 的大小定增减的快慢</b>：MP＞0 递增，MP＝0 时 TP 最大（4800），MP＜0 递减。<br>
+    <b>③ MP 与 AP 的相对高低定 AP 的升降</b>：MP＞AP 时 AP 升，MP＝AP 时 AP 最大，MP＜AP 时 AP 降。</p>
+  </div>
+
+  <h4 class="sub">边际报酬递减规律：三个前提</h4>
+  <p>在技术水平不变的条件下，连续增加一种可变要素，最初边际产量可能递增，但增加到一定程度后必然递减。这就是<span class="term" data-term="dbdc">边际报酬递减规律</span>（教材 P152）。</p>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>前提</th><th>若违反会怎样</th><th>农场例子</th></tr></thead>
+    <tbody>
+      <tr><td>技术水平不变</td><td>技术进步可能让 MP 重新上升</td><td>杂交水稻＋增投劳动，递减可能转为递增</td></tr>
+      <tr><td>其他要素投入量不变</td><td>同时扩地，MP 就不一定递减</td><td>土地必须固定为 10 亩</td></tr>
+      <tr><td>投入到"一定程度之后"</td><td>初期不变要素相对过剩，MP 反而递增</td><td>第 1→2 人，MP 从 1000 升到 1500</td></tr>
+    </tbody>
+  </table></div>
+  <p>为什么初期递增？因为固定要素（10 亩地）相对过剩，加人能把它用得更充分；越过某点后，固定要素相对不足，加人只能"挤"在同一块地上，MP 递减。</p>
+
+  <h4 class="sub">三个特殊点，把曲线切成四个区间</h4>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>点</th><th>条件</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td>L₀</td><td>MP 最大（dMP/dL＝0）</td><td>TP 的拐点：由"越增越快"转为"越增越慢"</td></tr>
+      <tr><td>L₁</td><td>MP＝AP</td><td>AP 最高点，也是射线与 TP 相切之处</td></tr>
+      <tr><td>L₂</td><td>MP＝0</td><td>TP 最高点</td></tr>
+    </tbody>
+  </table></div>
+  <p>数学上：一阶导 MP＝dTP/dL 决定 TP 的升降与快慢；二阶导 d²TP/dL²＝dMP/dL 决定凹凸与拐点。<b>二阶导持续为负，正是边际报酬递减的数学表述。</b></p>
+
+  <h4 class="sub">生产的三个阶段与合理投入区</h4>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>阶段</th><th>区间</th><th>AP</th><th>MP</th><th>该不该继续加人</th></tr></thead>
+    <tbody>
+      <tr><td>第一阶段</td><td>0 → AP 最高</td><td class="up">递增</td><td>＞AP</td><td>不该停：加人还能提高平均效率</td></tr>
+      <tr><td><b>第二阶段（合理区）</b></td><td>AP 最高 → MP＝0</td><td class="dn">递减</td><td>0＜MP＜AP</td><td><b>理性生产者在此区间内选择</b></td></tr>
+      <tr><td>第三阶段</td><td>MP＜0 之后</td><td class="dn">递减</td><td class="dn">＜0</td><td>绝不进入：加人反而减产</td></tr>
+    </tbody>
+  </table></div>
+  <p><span class="term" data-term="hlj">合理投入区</span>只给出"范围"，不能给出"最优点"——最优点要引入要素价格与产品价格：<b>P·MP<sub>L</sub>＝w</b> 时才停手。区域由技术决定，点由价格决定。</p>
+  <div class="warn"><span class="lab">易错</span>"第二阶段是合理投入区"不等于"第二阶段内任意一点都最优"。产量表只告诉你区间；要定最优点，必须知道工资率 w 与产品价格 P。这是简答题的标准得分点。</div>
+</section>
+
+<section class="sec" id="s3-4" data-ch="3" data-title="3.4 长期生产函数：等产量线与最优组合">
+  <div class="sec-h"><span class="n">3.4</span><h3>长期生产函数：等产量线、等成本线与最优组合</h3><span class="star">必考</span></div>
+  <p class="lead">长期里 L 和 K 都能动，于是问题从"加不加人"变成"用什么组合生产"。这一节的推导与第二章消费者均衡几乎完全同构——把"效用"换成"产量"、"价格"换成"要素价格"、"收入"换成"成本"。</p>
+
+  <h4 class="sub">等产量曲线与它的四条性质</h4>
+  <p><span class="term" data-term="dcl">等产量曲线</span>是生产同一产量的所有要素组合的轨迹。四条性质与无差异曲线一一对应：</p>
+  <p>① 离原点越远，代表的产量越高；② 任意两条不相交；③ 凸向原点（边际技术替代率递减）；④ 通常向右下方倾斜。<b>但性质④有例外</b>：等产量线向后弯的部分意味着"多投入反而减产"，理性的企业不会在那里生产，去掉这些部分后剩下的就是<span class="term" data-term="scjj">生产的经济区域</span>（由两条"脊线"围出）。</p>
+
+  <div class="fig" data-fig="isoquant">
+    <div class="fig-h"><span class="tag">图 3-3 / 3-6</span><span class="t">等产量线与 MRTS：切线斜率就是技术上的替换比</span><span class="hint">拖劳动投入，看 MRTS 怎么变小</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>等产量线 Q₀</span><span><i class="dash" style="border-color:#d0a25f"></i>切线，斜率 ＝ −MRTS</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>边际技术替代率</h4>
+      <div class="fml">MRTS<sub>L,K</sub> <span class="op">=</span> −ΔK/ΔL <span class="op">=</span> MP<sub>L</sub>/MP<sub>K</sub></div>
+      <p>含义：产量不变时，增加 1 单位劳动可以替代掉多少资本。推导只需把 A→B 的变动拆成两步：先减 K（减产 MP<sub>K</sub>·ΔK），再增 L（增产 MP<sub>L</sub>·ΔL），令总变动为 0，即得。</p>
+      <p class="note">分子是"增加的那种要素"的边际产量。写反成 MP<sub>K</sub>/MP<sub>L</sub> 是最高频的低级错误。</p>
+    </div>
+    <div class="card">
+      <h4>为什么递减</h4>
+      <p>沿着等产量线往右下走：L 越来越多，MP<sub>L</sub> 递减；K 越来越少，MP<sub>K</sub> 递增。分子变小、分母变大，MRTS 必降——所以等产量线越来越平。</p>
+      <p>这与第二章 MRS 递减的逻辑完全一致，只是把"效用"换成了"产量"。</p>
+    </div>
+  </div>
+
+  <h4 class="sub">等成本线：长期里的"预算线"</h4>
+  <div class="fml">C <span class="op">=</span> wL <span class="op">+</span> rK <span class="op">⇒</span> K <span class="op">=</span> C/r <span class="op">−</span> (w/r)·L<small>斜率 −w/r：市场上 1 单位劳动能换多少资本</small></div>
+  <p>成本变化 → 平行移动；要素价格变化 → 旋转。判断方法只有一条：把方程解成截距式，看谁在变。</p>
+
+  <div class="fig" data-fig="isocost">
+    <div class="fig-h"><span class="tag">图 3-8</span><span class="t">等成本线：调成本看平移，调工资看旋转</span><span class="hint">拖 w、r、C 或点预设</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#6f9ed6"></i>原等成本线</span><span><i style="background:#d0a25f"></i>变动后</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <h4 class="sub">最优要素组合：两种提法，同一个条件</h4>
+  <div class="grid2">
+    <div class="card">
+      <h4>成本既定，产量最大</h4>
+      <p>等成本线与尽可能高的等产量线相切。沿等成本线移动 1 单位，产量变化为 MP<sub>L</sub>·ΔL＋MP<sub>K</sub>·ΔK；令其为 0，解得 MRTS＝w/r。</p>
+      <div class="fml" style="font-size:15px">MRTS<sub>L,K</sub> <span class="op">=</span> w/r</div>
+    </div>
+    <div class="card">
+      <h4>产量既定，成本最小</h4>
+      <p>等产量线与尽可能低的等成本线相切。沿等产量线移动 1 单位，成本变化为 wΔL＋rΔK；令其为 0，同样得 MRTS＝w/r。</p>
+      <div class="fml" style="font-size:15px">MP<sub>L</sub>/w <span class="op">=</span> MP<sub>K</sub>/r</div>
+    </div>
+  </div>
+  <p>两种提法约束不同、条件相同。写成<span class="term" data-term="dbj">等边际原则</span>就是：<b>每 1 元成本花在任何要素上带来的边际产量都相等</b>。再往前一步，引入产品价格 P，利润最大化要求 <b>P·MP<sub>L</sub>＝w</b>——多雇一个人的边际收益等于边际成本。</p>
+
+  <div class="fig" data-fig="opt">
+    <div class="fig-h"><span class="tag">图 3-9 / 3-11</span><span class="t">切点即最优组合；成本逐档提高，切点连成扩展线</span><span class="hint">拖工资率 w，看组合怎么偏向资本</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>等产量线</span><span><i style="background:#6f9ed6"></i>等成本线</span><span><i style="background:#d0a25f"></i>扩展线</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <p><span class="term" data-term="kz">扩展线</span>是最优组合点随成本变动的轨迹。<b>注意：扩展线上各点的利润并不相同</b>——成本不同、产量也不同，要比较利润必须过渡到成本函数与收益函数。这也是下一节存在的理由。</p>
+</section>
+
+<section class="sec" id="s3-5" data-ch="3" data-title="3.5 短期成本函数：七类成本与三条关系">
+  <div class="sec-h"><span class="n">3.5</span><h3>短期成本函数：七类成本与三条关系</h3><span class="star">必考</span></div>
+  <p class="lead">成本曲线不是凭空画出来的，它是产量曲线"转个身"：MP 的峰对应 MC 的谷，AP 的峰对应 AVC 的谷。</p>
+
+  <h4 class="sub">先分清"成本"这个词</h4>
+  <div class="grid2">
+    <div class="card">
+      <h4>会计成本 vs 经济成本</h4>
+      <p><b>会计成本</b>记录实际发生的支出；<b>经济成本</b>记录"为了这个选择所放弃的最高代价"，即<span class="term" data-term="jihui">机会成本</span>。自有店面不交租，会计成本里没有房租，但经济成本必须按市场租金计入。</p>
+      <p><b>显性成本</b>是实际支付（工资、原料、租金）；<b>隐性成本</b>是自有要素的机会成本（自己的劳动、自己的店面、自有资金）。</p>
+    </div>
+    <div class="card">
+      <h4>正常利润属于成本</h4>
+      <p><span class="term" data-term="zhengchang">正常利润</span>是企业家才能的机会成本，计入经济成本，因此<b>不属于经济利润</b>。</p>
+      <div class="fml" style="font-size:14.5px">经济利润 <span class="op">=</span> 总收益 <span class="op">−</span> 经济成本<small>＝ 总收益 − 显性成本 − 隐性成本（含正常利润）</small></div>
+      <p>会计利润＝总收益−显性成本，所以会计利润通常大于经济利润。<b>经济利润为 0 时，企业仍在赚"正常利润"</b>，并没有亏。</p>
+    </div>
+  </div>
+  <p><span class="term" data-term="chenmo">沉没成本</span>是已经发生、无法收回的支出，决策时不再计入。它面向未来：已经花掉的钱不该影响"接下来怎么做"。</p>
+
+  <h4 class="sub">七类短期成本：三组定义，一条总纲</h4>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>类别</th><th>定义</th><th>与产量的关系</th></tr></thead>
+    <tbody>
+      <tr><td>总成本 TC</td><td>TC＝TFC＋TVC</td><td>随 Q 递增</td></tr>
+      <tr><td>总不变成本 TFC</td><td>Q＝0 也要付（房租、设备折旧）</td><td>水平线</td></tr>
+      <tr><td>总可变成本 TVC</td><td>随产量变动（原料、计时工资）</td><td>先缓后陡</td></tr>
+      <tr><td>平均成本 AC</td><td>AC＝TC/Q＝AFC＋AVC</td><td>U 形</td></tr>
+      <tr><td>平均不变成本 AFC</td><td>AFC＝TFC/Q</td><td>单调递减，趋于 0</td></tr>
+      <tr><td>平均可变成本 AVC</td><td>AVC＝TVC/Q＝w/AP</td><td>U 形，与 AP 成反比</td></tr>
+      <tr><td>边际成本 MC</td><td>MC＝ΔTC/ΔQ＝w/MP</td><td>U 形，与 MP 成反比</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><b>总纲：</b>总量由其和而成（TC＝TFC＋TVC），平均量由除而得（AC＝TC/Q），边际量由差而得（MC＝ΔTC/ΔQ）。记住这句，七类成本就不用背。</p>
+
+  <div class="fig" data-fig="srcost">
+    <div class="fig-h"><span class="tag">图 3-13 ~ 3-16</span><span class="t">七条成本曲线：MC 穿过 AC 与 AVC 的最低点</span><span class="hint">拖产量 Q，看各成本读数</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#6f9ed6"></i>AC</span><span><i style="background:#69a8a1"></i>AVC</span><span><i style="background:#d07c6d"></i>MC</span><span><i style="background:#8fa1b6"></i>AFC</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <h4 class="sub">三条关系，决定所有图形题</h4>
+  <p><b>① TC 与 TVC 的竖直距离恒等于 TFC。</b>所以两条曲线形状相同，只是上下平移。</p>
+  <p><b>② TC、TVC 的拐点对应 MC 的最低点。</b>拐点之前成本增速递减（MC 降），之后增速递增（MC 升）。</p>
+  <p><b>③ MC 一定穿过 AC 与 AVC 的最低点。</b>因为任何平均量都满足"平均的导数＝(边际−平均)/Q"：MC＜AC 时 AC 下降，MC＞AC 时 AC 上升，相等处导数为零，即极值点。</p>
+  <p><b>为什么 AC 与 MC 的交点在 AVC 与 MC 的交点右边？</b>因为 AC＝AVC＋AFC，而 AFC 一直在下降。AVC 到最低点时，AFC 还在往下掉，AC 因而还能再降一段，直到 MC 把这两股力量都抵消掉。</p>
+
+  <h4 class="sub">产量曲线与成本曲线：一幅对偶图</h4>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>产量曲线</th><th>成本曲线</th><th>关系</th></tr></thead>
+    <tbody>
+      <tr><td>MP 最高点</td><td>MC 最低点</td><td>MC＝w/MP，互为倒数关系</td></tr>
+      <tr><td>AP 最高点</td><td>AVC 最低点</td><td>AVC＝w/AP</td></tr>
+      <tr><td>MP＝AP</td><td>MC＝AVC</td><td>两对曲线在同一产量处同时取极值</td></tr>
+    </tbody>
+  </table></div>
+  <p>横轴由 L 换成 Q、纵轴取倒数，产量曲线的峰就变成成本曲线的谷。<b>短期成本由短期生产决定</b>：边际报酬递减决定产量曲线，进而间接决定成本曲线。</p>
+</section>
+
+<section class="sec" id="s3-6" data-ch="3" data-title="3.6 长期成本与规模经济">
+  <div class="sec-h"><span class="n">3.6</span><h3>长期成本：包络线与规模经济</h3><span class="star">必考</span></div>
+  <p class="lead">长期没有固定成本，因为一切都能调整。长期成本曲线不是另一条曲线，而是"从无数个短期规模里挑最便宜的那个"挑出来的。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>LTC 与 LAC：包络线</h4>
+      <p>长期中每个产量都可以选一个成本最低的工厂规模，因此 LTC 是各条 STC 的<b>下包络线</b>：处处在下，且与每条 STC 相切。</p>
+      <p>LAC＝LTC/Q，同样是各条 SAC 的包络线。<b>但切点一般不是各条 SAC 的最低点</b>——比较的是"同一产量下不同规模的成本"，不是"某条 SAC 自己的谷底"。</p>
+      <p>只有在 LAC 自身的最低点，才恰好与某条 SAC 的最低点相切。</p>
+    </div>
+    <div class="card">
+      <h4>LMC 不是包络线</h4>
+      <p>平均量可以包络，边际量不行：某条 SMC 完全可以位于 LMC 下方。但在相切的那个产量上，两者必然相等（LMC＝SMC）。</p>
+      <p>LMC 穿过 LAC 的最低点，理由与短期完全一样：边际低于平均则平均下降，高于则上升，相等处取极值。</p>
+    </div>
+  </div>
+
+  <div class="fig" data-fig="lrac">
+    <div class="fig-h"><span class="tag">图 3-19 ~ 3-22</span><span class="t">三条 SAC 被 LAC 包住：切点不在各自的谷底</span><span class="hint">播放看"无数条"如何合成 U 形</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#8fa1b6"></i>SAC₁ / SAC₂ / SAC₃</span><span><i style="background:#69a8a1"></i>LAC 包络线</span><span>◇ = 各 SAC 最低点</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <h4 class="sub">规模经济与规模不经济</h4>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th></th><th>规模经济</th><th>规模不经济</th></tr></thead>
+    <tbody>
+      <tr><td>判据</td><td>产量翻倍，成本不到翻倍（LAC 下降）</td><td>产量翻倍，成本超过翻倍（LAC 上升）</td></tr>
+      <tr><td>来源</td><td>分工细化、设备专业化、副产品和共用设施、采购与融资优势、营销研发分摊</td><td>组织层级增多、信息传递失真、管理成本上升、分工过细导致效率下降</td></tr>
+      <tr><td>结果</td><td>LAC 下降段</td><td>LAC 上升段</td></tr>
+    </tbody>
+  </table></div>
+  <p>两者先后主导，就合成了 LAC 的 U 形：规模小时规模经济占优，成本被压低；越过某点后规模不经济渐占上风，成本被抬起。</p>
+
+  <h4 class="sub">规模报酬 ≠ 规模经济</h4>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th></th><th>规模报酬</th><th>规模经济</th></tr></thead>
+    <tbody>
+      <tr><td>问什么</td><td>投入翻倍，产出几倍</td><td>产量翻倍，成本几倍</td></tr>
+      <tr><td>用什么衡量</td><td>实物量（件、吨）</td><td>货币量（元）</td></tr>
+      <tr><td>判据</td><td>齐次函数：f(λL,λK)＝λ<sup>k</sup>f(L,K)，k 与 1 比较</td><td>LAC 的斜率</td></tr>
+      <tr><td>适用</td><td>长期、全部要素同比例变动</td><td>长期、产量与成本的关系</td></tr>
+    </tbody>
+  </table></div>
+  <p>判断齐次：把 L、K 同乘 λ，若能提出 λ<sup>k</sup>，就是 k 次齐次。Q＝A·L<sup>0.6</sup>K<sup>0.5</sup> → λ<sup>1.1</sup>Q，1.1 次齐次，规模报酬递增。</p>
+  <div class="warn"><span class="lab">判断题</span>"边际报酬递减"适用于<b>短期</b>（其他要素不变、单一要素变动）；"规模报酬"适用于<b>长期</b>（全部要素同比例变动）。两者考察对象不同，<b>不是一回事</b>。</div>
+</section>
+
+<section class="sec" id="s3-7" data-ch="3" data-title="3.7 案例串讲：阿甜奶茶店的账本">
+  <div class="sec-h"><span class="n">3.7</span><h3>案例串讲：阿甜奶茶店的账本</h3></div>
+  <p class="lead">上一章小缙在买奶茶，这一章看卖奶茶的那一头。同一家店，从"雇几个店员"到"开几家分店"，把第三章串成一条线。</p>
+
+  <div class="case">
+    <div class="case-h"><div class="ic">店</div><div><h4>阿甜的 30 平米</h4><p>房租＋设备 600 元/日 · 店员 300 元/日 · 每杯 8 元</p></div></div>
+    <div class="case-body">
+      <div class="step"><div class="dot">1</div><h5>先分清楚哪笔钱"跑不掉"<span class="case-tag">固定/可变</span></h5>
+        <p>房租与封口机折旧 600 元/日，不管卖几杯都要付，是 FC；店员按日结算，是可调的，是 VC。TC＝600＋300L。这就是"短期"的含义：店面动不了，人手能调。</p></div>
+      <div class="step"><div class="dot">2</div><h5>雇第 2 个人最划算<span class="case-tag">MP 递增</span></h5>
+        <p>1 人日产 10 百杯，2 人日产 25 百杯，MP＝15 百杯；3 人 35 百杯，MP＝10 百杯；第 6 人只多 1 百杯，第 7 人不再增产。边际报酬递减在"第 2 个人"之后就开始生效。</p></div>
+      <div class="step"><div class="dot">3</div><h5>该雇到第几个<span class="case-tag">P·MP＝w</span></h5>
+        <p>每百杯卖 800 元。第 4 人的 MP＝8 百杯，边际收益 6400 元，远大于工资 300 元；第 6 人 MP＝1 百杯，收益 800 元仍大于 300 元。所以雇到第 6 人；第 7 人 MP＝0，停。</p></div>
+      <div class="step"><div class="dot">4</div><h5>把成本曲线算出来<span class="case-tag">AC / MC</span></h5>
+        <p>Q＝25 时 TC＝1200，AC＝48 元/百杯；Q＝43 时 TC＝1800，AC≈41.9 元/百杯（最低）；Q＝47 时 AC≈44.7，开始回升。MC＝300/MP：MP 最大时 MC 最低（20 元），之后一路上升。</p></div>
+      <div class="step"><div class="dot">5</div><h5>为什么"多卖反而更亏"<span class="case-tag">MC 交 AC</span></h5>
+        <p>AC 最低点在 Q≈43。超过它，MC 已经高于 AC，每多做一百杯都在把平均值往上抬。所以"薄利多销"有边界：边界就是 AC 的最低点，不是"卖得越多越好"。</p></div>
+      <div class="step"><div class="dot">6</div><h5>开第二家店：长期<span class="case-tag">规模经济</span></h5>
+        <p>两家店共用中央厨房与采购，产量翻倍而成本不到翻倍——LAC 下降，这是规模经济；开到第五家，店长层层上报、原料配送打架，管理成本反超——LAC 回升。两股力量合起来，就是 LAC 的 U 形。</p></div>
+      <div class="step"><div class="dot">7</div><h5>同一个"3∶1"和"6∶1"<span class="case-tag">教材思考题 10</span></h5>
+        <p>教材的酒楼案例问：资本劳动比由什么决定？答案是<b>要素相对价格</b>与<b>技术上的替代率</b>——w/r 变了，最优组合就沿着等产量线滑动。3∶1 与 6∶1 不是谁更先进，而是面对的价格不同。</p></div>
+    </div>
+  </div>
+
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>L（人）</th><th class="c">Q（百杯）</th><th class="c">MP</th><th class="c">TC＝600＋300L</th><th class="c">AC</th><th class="c">MC</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="c num">10</td><td class="c num">10</td><td class="c num">900</td><td class="c num">90.0</td><td class="c num">30.0</td></tr>
+      <tr><td>2</td><td class="c num">25</td><td class="c num">15</td><td class="c num">1200</td><td class="c num">48.0</td><td class="c num">20.0</td></tr>
+      <tr><td>3</td><td class="c num">35</td><td class="c num">10</td><td class="c num">1500</td><td class="c num">42.9</td><td class="c num">30.0</td></tr>
+      <tr><td>4</td><td class="c num">43</td><td class="c num">8</td><td class="c num">1800</td><td class="c num up">41.9</td><td class="c num">37.5</td></tr>
+      <tr><td>5</td><td class="c num">47</td><td class="c num">4</td><td class="c num">2100</td><td class="c num">44.7</td><td class="c num">75.0</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sec" id="s3-8" data-ch="3" data-title="3.8 易错点与主线">
+  <div class="sec-h"><span class="n">3.8</span><h3>易错点清单与一条主线</h3></div>
+
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>环节</th><th>核心结论</th></tr></thead>
+    <tbody>
+      <tr><td>目标</td><td>利润最大化（第一节）</td></tr>
+      <tr><td>技术</td><td>Q＝f(L,K)（第二节）</td></tr>
+      <tr><td>短期产量</td><td>MP 先增后减；合理投入区＝第二阶段（第三节）</td></tr>
+      <tr><td>长期组合</td><td>MRTS＝w/r ⇔ MP<sub>L</sub>/w＝MP<sub>K</sub>/r ⇔ P·MP<sub>L</sub>＝w（第四节）</td></tr>
+      <tr><td>短期成本</td><td>MC＝w/MP、AVC＝w/AP → U 形；MC 交 AC/AVC 于最低点（第五节）</td></tr>
+      <tr><td>长期成本</td><td>包络线；LAC 的 U 形 ← 规模经济到规模不经济（第六节）</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="mist">
+    <details><summary>边际报酬递减 vs 规模报酬</summary><div class="mbody">前者短期（其他要素不变，单一要素变动），后者长期（全部要素同比例变动）。答题时先写"考察对象不同"，再写各自定义，最后点明"不是一回事"。</div></details>
+    <details><summary>规模报酬 vs 规模经济</summary><div class="mbody">一个看实物（投入翻倍产出几倍），一个看货币（产量翻倍成本几倍）。规模报酬用齐次性判断，规模经济看 LAC 斜率。</div></details>
+    <details><summary>LAC 是包络线，但不切于各 SAC 的最低点</summary><div class="mbody">比较的是"同一产量下不同规模的成本"，不是"某条 SAC 自己的谷底"。只有 LAC 最低点处才与某条 SAC 的最低点相切。这是教材思考题 8 的标准答案。</div></details>
+    <details><summary>LMC 不是 SMC 的包络线</summary><div class="mbody">平均量可包络，边际量只在切点产量处相等。某条 SMC 完全可以在 LMC 下方。</div></details>
+    <details><summary>MC 交的是 AC 的最低点，不是 MC 的最低点</summary><div class="mbody">"在边际成本最低点，MC＝AC"是典型错误。MC 的最低点在 AC 最低点的左边。</div></details>
+    <details><summary>会计利润 ≠ 经济利润</summary><div class="mbody">正常利润计入经济成本。经济利润为 0 时企业仍在赚正常利润；会计利润为正不代表经济上赚钱。</div></details>
+    <details><summary>MRTS＝MP<sub>L</sub>/MP<sub>K</sub>，别写反</summary><div class="mbody">分子是"增加的那种要素"的边际产量。记不住就用"分子分母同侧"检验：MRTS<sub>L,K</sub> 用 L 的 MP 除以 K 的 MP。</div></details>
+    <details><summary>等产量线凸向原点，源于 MRTS 递减</summary><div class="mbody">不是"边际报酬递减"。边际报酬递减是短期、单一要素的概念；等产量线的凸性来自长期、两要素之间的替代率递减。</div></details>
+    <details><summary>生产的经济区域不是整条等产量线</summary><div class="mbody">等产量线向后弯的部分（MP＜0）是非经济区域，理性企业只在其间的脊线范围内选择。</div></details>
+    <details><summary>沉没成本不影响决策</summary><div class="mbody">已经花掉且收不回的钱，不该进入"继续还是停止"的计算。它影响的是账面的历史，不是边际上的取舍。</div></details>
+  </div>
+</section>

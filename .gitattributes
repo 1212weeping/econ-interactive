@@ -1,0 +1,5 @@
+# 统一按 LF 存档：index.html 是构建产物，换行被改写会让「重建是否一致」的比对失效
+* text=auto eol=lf
+
+*.png binary
+*.ico binary

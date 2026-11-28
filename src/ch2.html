@@ -1,0 +1,419 @@
+<div class="chap" id="ch2">
+  <div class="chap-h">
+    <div class="no">02</div>
+    <div class="tt"><h2>消费者选择</h2><p>CHAPTER 2 · CONSUMER CHOICE · 效用 · 无差异曲线 · 均衡 · 两效应 · 风险</p></div>
+  </div>
+  <div class="chap-note"><b>这一章只回答一个问题：</b>给定手里的钱和货架上的价格，一个人为什么会买成那个样子？两条路线（基数效用 / 序数效用）从不同起点出发，最后汇成同一个结论——需求曲线向右下方倾斜。</div>
+</div>
+
+<section class="sec sec-map" id="mind_c2" data-ch="2" data-title="本章导图">
+  <div class="sec-h"><span class="n">MAP</span><h3>本章地图：先看骨架，再读细节</h3><span class="star">点节点可跳转</span></div>
+  <p class="lead">一个人怎么买：先有偏好（无差异曲线），再有约束（预算线），相切处即最优；价格一变，拆成替代效应与收入效应，最后推出需求曲线、接上风险。</p>
+
+  <div class="mtree" id="mtree_c2" data-tree="tree_c2">
+    <div class="mtree-h"><span class="mtree-tag">CH2</span><b>第 2 章　消费者选择 ——「一个人怎么买」</b></div>
+    <div class="mtree-ctl">
+      <button class="btn" data-tc="all">展开全部</button>
+      <button class="btn" data-tc="none">收起全部</button>
+      <span class="sp"></span>
+      <button class="btn ic" data-tc="out" title="缩小">−</button>
+      <button class="btn ic" data-tc="reset" title="复位">1:1</button>
+      <button class="btn ic" data-tc="in" title="放大">＋</button>
+    </div>
+    <div class="mtree-body"></div>
+    <div class="mtree-hint">根在左 → 枝叶向右；叶子节点可点击跳转正文</div>
+  </div>
+</section>
+<script type="application/json" id="tree_c2">
+{"id":"c2","label":"消费者选择","tag":"CH2","children":[
+  {"id":"c2-1","label":"效用","tag":"①","jump":"s2-1","children":[
+    {"id":"c2-1a","label":"效用是主观满足","jump":"s2-1"},
+    {"id":"c2-1b","label":"TU 总量 / MU 增量","jump":"s2-1"},
+    {"id":"c2-1c","label":"边际效用递减","jump":"s2-1"},
+    {"id":"c2-1d","label":"MU=λP → Q=6−P","jump":"s2-1"}
+  ]},
+  {"id":"c2-2","label":"偏好：无差异曲线","tag":"②","jump":"s2-3","children":[
+    {"id":"c2-2a","label":"四大特征","jump":"s2-3"},
+    {"id":"c2-2b","label":"MRS=MU₁/MU₂ 递减","jump":"s2-3"},
+    {"id":"c2-2c","label":"完全替代/互补特例","jump":"s2-3"}
+  ]},
+  {"id":"c2-3","label":"约束：预算线","tag":"③","jump":"s2-4","children":[
+    {"id":"c2-3a","label":"P₁Q₁+P₂Q₂=m","jump":"s2-4"},
+    {"id":"c2-3b","label":"平移/旋转/两步法","jump":"s2-4"}
+  ]},
+  {"id":"c2-4","label":"均衡","tag":"④","jump":"s2-5","children":[
+    {"id":"c2-4a","label":"MRS=P₁/P₂","jump":"s2-5"},
+    {"id":"c2-4b","label":"MU₁/P₁=MU₂/P₂","jump":"s2-5"},
+    {"id":"c2-4c","label":"扩展线→需求曲线","jump":"s2-5"}
+  ]},
+  {"id":"c2-5","label":"改变：两效应","tag":"⑤","jump":"s2-6","children":[
+    {"id":"c2-5a","label":"替代＋收入=总效应","jump":"s2-6"},
+    {"id":"c2-5b","label":"正常/低档/吉芬","jump":"s2-6"},
+    {"id":"c2-5c","label":"希克斯 vs 斯勒茨基","jump":"s2-6"}
+  ]},
+  {"id":"c2-6","label":"不确定性","tag":"⑥","jump":"s2-7","children":[
+    {"id":"c2-6a","label":"期望效用 U(Q)","jump":"s2-7"},
+    {"id":"c2-6b","label":"三种风险态度","jump":"s2-7"},
+    {"id":"c2-6c","label":"保险与公平保费","jump":"s2-7"}
+  ]}
+]}
+</script>
+
+<section class="sec" id="s2-1" data-ch="2" data-title="2.1 效用与边际效用">
+  <div class="sec-h"><span class="n">2.1</span><h3>效用与边际效用：满足感怎么计量</h3><span class="star">必考</span></div>
+  <p class="lead">效用不是"有用"，而是"主观满足程度"。同一杯冰水，口渴时救命，喝饱后是负担——所以效用因人、因时、因地而变，这是全章的第一个前提。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>总效用 TU 与边际效用 MU</h4>
+      <p><span class="term" data-term="xiaoyong">效用</span>是消费者从消费商品中得到的满足程度，是一个主观评价。把每一单位带来的满足加总，就是<span class="term" data-term="zongxiaoyong">总效用 TU</span>；而"再多消费一单位所增加的总效用"，就是<span class="term" data-term="bianji">边际效用 MU</span>。</p>
+      <div class="fml">MU <span class="op">=</span> ΔTU / ΔQ <span class="op">，</span> TU <span class="op">=</span> ΣMU<small>MU 是 TU 曲线的斜率；反过来，TU 是 MU 的累加</small></div>
+      <p>两者是"总量"与"增量"的关系：<b>MU 的符号定 TU 的升降，MU 的大小定 TU 变化的快慢。</b>MU＞0 时 TU 还在涨；MU＝0 时 TU 到顶；MU＜0 时 TU 反降。</p>
+    </div>
+    <div class="card">
+      <h4>两条路线，一个终点</h4>
+      <p><span class="term" data-term="jishu">基数效用论</span>认为效用可以像温度一样打分、加总、比较，用"尤特尔"计量；<span class="term" data-term="xushu">序数效用论</span>认为打分不可能，只能排序，用"无差异曲线"表达偏好。</p>
+      <p>两条路线在方法上不同，但推出的均衡条件可以互相翻译：</p>
+      <div class="fml">MU₁/P₁ <span class="op">=</span> MU₂/P₂ <span class="op">⇔</span> MRS₁₂ <span class="op">=</span> P₁/P₂</div>
+      <p class="note">课件把这条"殊途同归"当作全章骨架：前五节讲"已知世界"的闭环，第六节把"不确定"补进来。</p>
+    </div>
+  </div>
+
+  <div class="fig" data-fig="tu">
+    <div class="fig-h"><span class="tag">图 2-1</span><span class="t">TU 与 MU 的联动：一个爬山，一个报坡度</span><span class="hint">播放 / 拖进度 / 调数量</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#d0a25f"></i>总效用 TU</span><span><i style="background:#69a8a1"></i>边际效用 MU</span><span>虚线 = 当前消费量</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <h4 class="sub">边际效用递减规律：三个前提缺一不可</h4>
+  <p>在一定时间内，其他商品消费量不变，随着对某商品消费量的增加，消费者从中得到的边际效用是递减的。这就是<span class="term" data-term="dijian">边际效用递减规律</span>。</p>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>冰激凌（盒）</th><th class="c">0</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th><th class="c">7</th></tr></thead>
+    <tbody>
+      <tr><td>总效用 TU</td><td class="c num">0</td><td class="c num">10</td><td class="c num">18</td><td class="c num">24</td><td class="c num">28</td><td class="c num">30</td><td class="c num">30</td><td class="c num">29</td></tr>
+      <tr><td>边际效用 MU</td><td class="c num">—</td><td class="c num">10</td><td class="c num">8</td><td class="c num">6</td><td class="c num">4</td><td class="c num">2</td><td class="c num">0</td><td class="c num dn">−1</td></tr>
+    </tbody>
+  </table></div>
+  <div class="kbox">
+    <div class="lab">三个前提</div>
+    <p><b>① 一定时间内</b>——把时间拉长，满足感会"重置"；<b>② 其他商品消费量不变</b>——否则比较的基准就变了；<b>③ 连续消费同一商品</b>——这是"递减"而非"递增"的关键。</p>
+  </div>
+
+  <h4 class="sub">从 MU 到需求曲线：为什么需求曲线向右下方倾斜</h4>
+  <p>设某商品 MU＝12−2Q，货币的边际效用 λ＝2（每 1 元带来的效用固定为 2）。消费者均衡要求 MU＝λP：</p>
+  <div class="fml">12 <span class="op">−</span> 2Q <span class="op">=</span> 2P <span class="op">⇒</span> Q <span class="op">=</span> 6 <span class="op">−</span> P<small>价格越高，能"配得上"λ 的数量越少 —— 这就是需求定律的效用解释</small></div>
+  <p>注意三个坑：① 线性只是这组数据恰好等差，不是普遍规律；② 截距 12 是外推值，"第 0 盒的 MU"并不存在；③ 该式只在 MU 为正的前 6 单位成立，第 7 单位 MU＝−1。</p>
+  <p>价格变化时，MU 与 P 必须重新"对齐"，这意味着<b>价格通过改变"每元边际效用"来改变购买量</b>，而不是通过改变总效用。</p>
+
+  <div class="card">
+    <h4>消费者剩余：买方"赚到"的那部分</h4>
+    <p><span class="term" data-term="cs">消费者剩余</span>＝愿意支付的最高总价 − 实际支付的总价。几何上，是需求曲线之下、价格线之上的面积。</p>
+    <p>按上例 λ＝2、P＝3：买 3 盒时 TU＝24（效用单位），折成货币 24/2＝12 元，实付 9 元，<b>CS＝3 元</b>；而三角形面积 (6−3)×3/2＝4.5 元，两者差 1.5 元，来自"阶梯式"购买与连续需求的差别。</p>
+    <p class="note">公式 CS＝TU−PQ 只在 λ＝1（效用直接以货币计量）时成立；λ≠1 时必须先除以 λ。</p>
+  </div>
+</section>
+
+<section class="sec" id="s2-2" data-ch="2" data-title="2.2 效用最大化：每一元钱都花得一样值">
+  <div class="sec-h"><span class="n">2.2</span><h3>效用最大化：每一元钱都花得一样值</h3><span class="star">必考</span></div>
+  <p class="lead">"买哪个更划算"不是比效用大小，也不是比价格高低，而是比<b>每花一元钱换来的边际效用</b>。这是全章最高频的失分点，也是所有计算题的入口。</p>
+
+  <div class="kbox">
+    <div class="lab">等边际法则</div>
+    <div class="fml" style="margin:6px 0">MU₁/P₁ <span class="op">=</span> MU₂/P₂ <span class="op">=</span> … <span class="op">=</span> MUₙ/Pₙ <span class="op">=</span> λ<small>式 2.8：花在任何商品上的最后一元钱，带来的边际效用都相等</small></div>
+    <p>单个商品时退化为 MU＝λP，即 MU/P＝λ。只要两个比值不等，就还有"挪钱"的空间：把一元从比值低的商品挪到比值高的商品，总效用必然上升。</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>调整方向（记住这一句就够）</h4>
+      <p>若 <b>MU₁/P₁ ＞ MU₂/P₂</b>，说明商品 1 每元钱更值 → <b>增加 Q₁、减少 Q₂</b>；反之则反向调整。随着 Q₁ 增加，MU₁ 递减，比值下降，直到两边相等。</p>
+      <p>例：MU₁＝30、P₁＝10 → 3；MU₂＝20、P₂＝2 → 10。商品 2 每元效用更高，应少买 1、多买 2。</p>
+      <p>再例：烧烤与啤酒的 AP（每元效用）为 2 与 1.75，价格比为 1.75 ⇒ 烧烤每元更值 ⇒ 增买烧烤。</p>
+    </div>
+    <div class="card">
+      <h4>为什么"相等"就是最优</h4>
+      <p>如果两边不等，就一定存在"用同样的钱换到更多效用"的路径，理性消费者不会停在那里。相等之后，任何挪动都会让总效用下降——这正是"均衡"的含义。</p>
+      <p>数学上这是带约束的极值问题：在 P₁Q₁＋P₂Q₂＝m 下最大化 U(Q₁,Q₂)，拉格朗日一阶条件给出的正是 MUᵢ/Pᵢ＝λ，λ 是"预算的影子价格"。</p>
+    </div>
+  </div>
+
+  <div class="card" data-widget="mup">
+    <h4>动手试：把两个比值调到相等</h4>
+    <p class="note" style="margin-top:0">拖动下面四个滑块，观察"该往哪边挪钱"。当两个比值相等时，提示会变成均衡。</p>
+    <div class="wrow"><span class="wname">商品 1</span>
+      <label>MU₁ <input type="range" class="rng" data-k="mu1" min="2" max="60" step="1" value="30"><output>30</output></label>
+      <label>P₁ <input type="range" class="rng" data-k="p1" min="1" max="20" step="1" value="10"><output>10</output></label>
+      <span class="wv">MU₁/P₁ = <b data-out="r1">3.0</b></span>
+    </div>
+    <div class="wrow"><span class="wname">商品 2</span>
+      <label>MU₂ <input type="range" class="rng" data-k="mu2" min="2" max="60" step="1" value="20"><output>20</output></label>
+      <label>P₂ <input type="range" class="rng" data-k="p2" min="1" max="20" step="1" value="2"><output>2</output></label>
+      <span class="wv">MU₂/P₂ = <b data-out="r2">10.0</b></span>
+    </div>
+    <div class="wres" data-out="mupres">商品 2 每元钱更值：应增加 Q₂、减少 Q₁。</div>
+  </div>
+</section>
+
+<section class="sec" id="s2-3" data-ch="2" data-title="2.3 无差异曲线与边际替代率">
+  <div class="sec-h"><span class="n">2.3</span><h3>无差异曲线与边际替代率</h3><span class="star">必考</span></div>
+  <p class="lead">序数效用论不谈"多少分"，只谈"谁比谁好"。一条无差异曲线，就是把所有"一样满意"的组合连起来的线。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>四个特征，一个都不能说反</h4>
+      <p>① 同一坐标平面上有无数条，<b>离原点越远效用越高</b>；② 任意两条<b>不能相交</b>（否则违反传递性）；③ <b>凸向原点</b>（斜率绝对值递减）；④ 通常向右下方倾斜（两商品同增同减才会效用不变）。</p>
+      <p class="note">"凸向原点"＝越来越平＝MRS 递减，不是"凹向原点"。这是选择题最爱设的反向陷阱。</p>
+    </div>
+    <div class="card">
+      <h4>边际替代率 MRS</h4>
+      <p><span class="term" data-term="mrs">边际替代率</span>是效用不变时，增加 1 单位 Q₁ 所愿意放弃的 Q₂ 数量，几何上是无差异曲线斜率的绝对值。</p>
+      <div class="fml">MRS₁₂ <span class="op">=</span> −ΔQ₂/ΔQ₁ <span class="op">=</span> MU₁/MU₂<small>式 2.11 / 2.12：主观上的"交换比"</small></div>
+      <p>递减的两套解释都要会：<b>稀缺性视角</b>——Q₁ 越多越不稀罕，替代能力越弱；<b>边际效用视角</b>——Q₁↑ 使 MU₁↓、Q₂↓ 使 MU₂↑，比值必降。</p>
+    </div>
+  </div>
+
+  <div class="fig" data-fig="ic">
+    <div class="fig-h"><span class="tag">图 2-5 / 2-7</span><span class="t">沿着无差异曲线走：MRS 就是切线斜率的绝对值</span><span class="hint">拖动 Q₁ 或播放，看切线怎么变平</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>无差异曲线 U₀</span><span><i class="dash" style="border-color:#d0a25f"></i>该点切线</span><span>读数 = MRS₁₂</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <h4 class="sub">两个特例：完全替代与完全互补</h4>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>类型</th><th>无差异曲线</th><th>MRS</th><th>效用函数</th><th>生活例子</th></tr></thead>
+    <tbody>
+      <tr><td><span class="term" data-term="wti">完全替代品</span></td><td>斜率不变的平行直线</td><td>常数</td><td>U＝aQ₁＋bQ₂</td><td>同一品牌的可乐与雪碧（1∶1 换）</td></tr>
+      <tr><td>普通商品</td><td>凸向原点的曲线</td><td>递减</td><td>U＝Q₁<sup>α</sup>Q₂<sup>β</sup></td><td>奶茶与咖啡</td></tr>
+      <tr><td><span class="term" data-term="whu">完全互补品</span></td><td>直角折线（L 形）</td><td>0 或 ∞，折点无定义</td><td>U＝min(aQ₁, bQ₂)</td><td>左脚鞋与右脚鞋、眼镜框与镜片</td></tr>
+    </tbody>
+  </table></div>
+  <div class="warn"><span class="lab">高频陷阱</span>"MU 递减"与"MRS 递减"是两个<b>独立假设</b>（教材 P109 脚注）。由 MU 递减推出 MRS 递减，默认了"一种商品数量变动不影响另一种商品的边际效用"；对白酒与啤酒这类互相影响很强的商品，这个默认不成立。</div>
+</section>
+
+<section class="sec" id="s2-4" data-ch="2" data-title="2.4 预算线：你能买什么">
+  <div class="sec-h"><span class="n">2.4</span><h3>预算线：你能买什么</h3></div>
+  <p class="lead">偏好回答"想要什么"，预算回答"能要什么"。把两者叠在一起，才有"最终选什么"。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>方程与斜率</h4>
+      <div class="fml">P₁Q₁ <span class="op">+</span> P₂Q₂ <span class="op">=</span> m <span class="op">⇒</span> Q₂ <span class="op">=</span> m/P₂ <span class="op">−</span> (P₁/P₂)·Q₁</div>
+      <p>纵截距 m/P₂ 是"全买 Q₂ 能买多少"，横截距 m/P₁ 是"全买 Q₁ 能买多少"，斜率 −P₁/P₂ 是<b>市场比价</b>：多买 1 单位 Q₁ 必须放弃多少 Q₂。</p>
+      <p>线内＝钱没花完（还能更好），线上＝钱刚好花完，线外＝买不起。</p>
+    </div>
+    <div class="card">
+      <h4>四种动法（考试必考）</h4>
+      <div class="tblwrap" style="margin:6px 0"><table class="tbl" style="min-width:0">
+        <thead><tr><th>谁在动</th><th>怎么动</th></tr></thead>
+        <tbody>
+          <tr><td>只有 m 变</td><td>平移，斜率不变</td></tr>
+          <tr><td>只有 P₁ 变</td><td>绕纵截距旋转</td></tr>
+          <tr><td>只有 P₂ 变</td><td>绕横截距旋转</td></tr>
+          <tr><td>m 与 P 同时变</td><td>两步合成</td></tr>
+          <tr><td>m、P₁、P₂ 同比例 ×t</td><td class="up">线不动（t 全约掉）</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">"收入与所有价格同时涨 20%"＝什么都没变，这是最经典的干扰项。</p>
+    </div>
+  </div>
+
+  <div class="fig" data-fig="budget">
+    <div class="fig-h"><span class="tag">图 2-9 / 2-10</span><span class="t">预算线四种动法：平移、旋转、两步、不动</span><span class="hint">用预设按钮，或直接拖三个参数</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#6f9ed6"></i>原预算线</span><span><i style="background:#d0a25f"></i>变动后</span><span>灰点 = 截距</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+</section>
+
+<section class="sec" id="s2-5" data-ch="2" data-title="2.5 消费者均衡与需求曲线">
+  <div class="sec-h"><span class="n">2.5</span><h3>消费者均衡：主观比价＝市场比价</h3><span class="star">必考</span></div>
+  <p class="lead">无差异曲线是"我愿意怎么换"，预算线是"市场允许怎么换"。两条线相切，就是谁也不愿再换的位置。</p>
+
+  <div class="kbox">
+    <div class="lab">均衡条件</div>
+    <div class="fml" style="margin:6px 0">MRS₁₂ <span class="op">=</span> P₁/P₂ <span class="op">，且</span> P₁Q₁ <span class="op">+</span> P₂Q₂ <span class="op">=</span> m<small>式 2.13 / 2.14：相切条件 + 预算约束，两个方程解两个未知数</small></div>
+    <p>代入 MRS₁₂＝MU₁/MU₂，立刻得到 MU₁/P₁＝MU₂/P₂——序数路线与基数路线在此汇合。</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>为什么不等就不是最优</h4>
+      <p>设 P₁/P₂＝2（市场上 1 个 Q₁ 换 2 个 Q₂），而 MRS₁₂＝1（主观上只愿用 1 个 Q₂ 换 1 个 Q₁）。说明 Q₁ 在市场上"更贵"，而自己并不那么想要它——少买 1 个 Q₁ 省 4 元，多买 2 个 Q₂ 只花 4 元，还多出满足感。调整到相等为止。</p>
+    </div>
+    <div class="card">
+      <h4>相切只是必要条件</h4>
+      <p>相切（一阶条件）只说明"停下来了"，还必须<b>无差异曲线凸向原点</b>（二阶条件）才保证是最大值。若偏好两个极端、曲线凹向原点，切点反而是效用最低点。</p>
+    </div>
+  </div>
+
+  <div class="fig" data-fig="eq">
+    <div class="fig-h"><span class="tag">图 2-11 / 2-12</span><span class="t">收入变了：切点移动，连成收入-消费扩展线</span><span class="hint">播放三步，或拖收入滑块</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#6f9ed6"></i>预算线</span><span><i style="background:#69a8a1"></i>无差异曲线</span><span><i style="background:#d0a25f"></i>扩展线</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <h4 class="sub">扩展线 → 恩格尔曲线：只换纵轴</h4>
+  <p><span class="term" data-term="income_path">收入-消费扩展线</span>是价格不变、收入变化时所有均衡点的轨迹。<span class="term" data-term="engel">恩格尔曲线</span>不是把扩展线旋转 90°，而是<b>只换纵轴</b>：横轴仍是 Q₁，纵轴由 Q₂ 换成收入 m。</p>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>扩展线形状</th><th>含义</th><th>商品性质</th></tr></thead>
+    <tbody>
+      <tr><td>过原点的直线</td><td>两商品同比例增加</td><td>都是正常品，收入弹性＝1</td></tr>
+      <tr><td>越来越陡</td><td>Q₁ 长得慢、Q₂ 长得快</td><td>Q₁ 必需品（0＜e＜1），Q₂ 奢侈品（e＞1）</td></tr>
+      <tr><td>向后弯曲</td><td>收入再高，Q₁ 反而少买</td><td>Q₁ 由正常品转为低档品</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>恩格尔定律：</b>收入增加，食品支出占比下降（食品是必需品）。恩格尔系数＝食品支出/总消费支出，常被用作富裕程度的粗略指标。</p>
+
+  <div class="fig" data-fig="pcc">
+    <div class="fig-h"><span class="tag">图 2-15 / 2-16</span><span class="t">价格变了：价格扩展线上的切点，竖直落下就是需求曲线</span><span class="hint">拖价格，看上下两图同步</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#6f9ed6"></i>预算线旋转</span><span><i style="background:#d0a25f"></i>价格-消费扩展线</span><span><i style="background:#69a8a1"></i>需求曲线</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+</section>
+
+<section class="sec" id="s2-6" data-ch="2" data-title="2.6 替代效应与收入效应">
+  <div class="sec-h"><span class="n">2.6</span><h3>替代效应与收入效应：价格下降，到底发生了什么</h3><span class="star">全章最难</span></div>
+  <p class="lead">价格下降有两件事同时发生：这件商品相对变便宜了（替代），你的钱也变"值钱"了（收入）。把两件事拆开，才能解释吉芬商品这种反常现象。</p>
+
+  <div class="card">
+    <h4>补偿预算线：一条假想的线，把两件事分开</h4>
+    <p>价格下降后，原预算线 I₁ 绕纵截距外转到 I₂，与更高的无差异曲线 U₂ 切于 E₂。要拆出"只变相对价格"的那一块，就画一条<b>与 I₂ 平行、且与 U₁ 相切</b>的假想线 I₁′，切点 E₁′。</p>
+    <div class="tblwrap"><table class="tbl">
+      <thead><tr><th>线段</th><th>含义</th><th>性质</th></tr></thead>
+      <tbody>
+        <tr><td>I₁：原预算线</td><td>原价格、原收入</td><td>与 U₁ 切于 E₁</td></tr>
+        <tr><td>I₂：新预算线</td><td>价格降、收入不变</td><td>与 U₂ 切于 E₂（总效应终点）</td></tr>
+        <tr><td>I₁′：补偿线</td><td>新价格、假想收入</td><td>与 U₁ 切于 E₁′（替代效应终点）</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>两条性质就是全部关键：</b>与 I₂ 平行 ⇒ 相对价格已经变了；与 U₁ 相切 ⇒ 效用没有变。所以 E₁→E₁′ 只含"相对价格"这一件事，E₁′→E₂ 只含"实际收入"这一件事。</p>
+    <div class="fml">总效应 <span class="op">=</span> 替代效应 <span class="op">+</span> 收入效应<small>式 2.15 / 2.16：Q₁₂ − Q₁₁ = (Q₁′ − Q₁₁) + (Q₁₂ − Q₁′)</small></div>
+  </div>
+
+  <div class="fig" data-fig="effect">
+    <div class="fig-h"><span class="tag">图 2-17 / 2-18 / 2-19</span><span class="t">四步拆开两效应，并可切换正常品 / 低档品 / 吉芬商品</span><span class="hint">分步或播放；右侧切商品类型</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#6f9ed6"></i>原预算线 I₁</span><span><i style="background:#d07c6d"></i>新预算线 I₂</span><span><i class="dash" style="border-color:#6fae88"></i>补偿线 I₁′</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <h4 class="sub">三类商品：看总效应的符号，不看替代效应</h4>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>商品类型</th><th class="c">替代效应</th><th class="c">收入效应</th><th class="c">二者比较</th><th class="c">总效应</th><th>需求曲线</th></tr></thead>
+    <tbody>
+      <tr><td>正常品</td><td class="c up">＋</td><td class="c up">＋</td><td class="c">同向叠加</td><td class="c up">＋</td><td>向右下方倾斜</td></tr>
+      <tr><td>普通低档品</td><td class="c up">＋</td><td class="c dn">−</td><td class="c">替代占优</td><td class="c up">＋</td><td>向右下方倾斜</td></tr>
+      <tr><td><span class="term" data-term="jifen">吉芬商品</span></td><td class="c up">＋</td><td class="c dn">−</td><td class="c">收入占优</td><td class="c dn">−</td><td>向右上方倾斜</td></tr>
+    </tbody>
+  </table></div>
+  <div class="kbox">
+    <div class="lab">必背结论</div>
+    <p><b>替代效应方向永远为正</b>（价格下降必使相对便宜的商品多买），真正决定曲线形状的是收入效应的方向与大小。<b>吉芬商品一定是低档品，但低档品不一定是吉芬</b>——只有收入效应强于替代效应才算。</p>
+  </div>
+
+  <h4 class="sub">两种口径：希克斯 vs 斯勒茨基</h4>
+  <p>补偿线画在哪里，有两种标准：<b>希克斯</b>口径维持原有效用（I₁′ 与 U₁ 相切，教材采用）；<b>斯勒茨基</b>口径维持原购买力（I₁′ 经过原组合 E₁）。两者只改变补偿线位置和替代效应的大小，<b>结论方向不变</b>。</p>
+</section>
+
+<section class="sec" id="s2-7" data-ch="2" data-title="2.7 不确定性与风险态度">
+  <div class="sec-h"><span class="n">2.7</span><h3>不确定性、期望效用与风险态度</h3></div>
+  <p class="lead">前六节都默认"结果已知"。现实里结果是一个概率分布，于是问题变成：你愿意为"确定的 4000 元"放弃"一半概率的 6000 元"吗？</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>三个量，别混</h4>
+      <p><b>期望收入 EQ</b>：先把结果按概率平均，单位是元。<b>期望效用 U(Q)</b>：先对每个结果取效用，再按概率平均，单位是"效用分"。<b>u(EQ)</b>：先平均收入，再取效用。</p>
+      <div class="fml">U(Q) <span class="op">=</span> α·u(q₁) <span class="op">+</span> (1−α)·u(q₂) <span class="op">=</span> E(u)<small>式 2.17：期望效用是效用的期望，不是期望收入的效用</small></div>
+      <p class="note">只有 U(Q) 与 u(EQ) 才是同一单位（效用分），可以直接比大小；EQ 是元，不能和它们比。</p>
+    </div>
+    <div class="card">
+      <h4>教材算例（必考计算）</h4>
+      <p>u(2000)＝160，u(4000)＝230，u(6000)＝260。协议①确定拿 4000 → u(EQ)＝230。协议②一半概率 6000、一半概率 2000：</p>
+      <div class="fml" style="font-size:15px">U(Q) <span class="op">=</span> ½×260 <span class="op">+</span> ½×160 <span class="op">=</span> 210 <span class="op">&lt;</span> 230</div>
+      <p>所以选固定工资。差的 20 分来自边际效用递减：多 2000 只多 30 分，少 2000 却少 70 分。</p>
+    </div>
+  </div>
+
+  <div class="fig" data-fig="risk">
+    <div class="fig-h"><span class="tag">图 2-22 ~ 2-24</span><span class="t">三种风险态度：只看 B 与 D 谁高</span><span class="hint">切换态度 / 调概率</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>效用函数 u(x)</span><span><i class="dash" style="border-color:#8fa1b6"></i>弦 AC（期望效用）</span><span>B = u(EQ)</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <h4 class="sub">判据与保险</h4>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>态度</th><th>判据</th><th>u 曲线</th><th>边际效用</th><th>行为</th></tr></thead>
+    <tbody>
+      <tr><td>风险厌恶</td><td>U(Q)＜u(EQ)，D 在 B 之下</td><td>凹（向下弯）</td><td>递减</td><td>买保险、选固定工资</td></tr>
+      <tr><td>风险中性</td><td>U(Q)＝u(EQ)，B、D 重合</td><td>直线</td><td>恒定</td><td>只看期望值</td></tr>
+      <tr><td>风险喜好</td><td>U(Q)＞u(EQ)，D 在 B 之上</td><td>凸（向上翘）</td><td>递增</td><td>买彩票、愿赌</td></tr>
+    </tbody>
+  </table></div>
+  <p>最优投保条件（式 2.21）：[α/(1−α)]·[u′(a₁)/u′(a₂)]＝P/(1−P)。三个比值分别是概率比、边际效用比、价格比。在<b>公平保费</b>（P＝α）下，最优保额使两种状态收入相等（a₁＝a₂），风险被完全消除——这就是"保险买的是确定性"的严格版本。</p>
+</section>
+
+<section class="sec" id="s2-8" data-ch="2" data-title="2.8 案例串讲：小缙的奶茶预算">
+  <div class="sec-h"><span class="n">2.8</span><h3>案例串讲：小缙的奶茶预算</h3></div>
+  <p class="lead">把这一章的所有概念，塞进一个每月 144 元的奶茶预算里。下面六步，一步一个知识点，数字前后能对上。</p>
+
+  <div class="case">
+    <div class="case-h"><div class="ic">茶</div><div><h4>小缙的 144 元</h4><p>每月奶茶预算 144 元 · 奶茶 8 元/杯 · 咖啡 12 元/杯</p></div></div>
+    <div class="case-body">
+      <div class="step"><div class="dot">1</div><h5>先画预算线<span class="case-tag">预算约束</span></h5>
+        <p>全买奶茶是 18 杯，全买咖啡是 12 杯。预算线方程 <span class="calc">8T + 12C = 144</span>，斜率 −8/12＝−0.667：多喝 1 杯咖啡，得少喝 1.5 杯奶茶。</p></div>
+      <div class="step"><div class="dot">2</div><h5>再算每元边际效用<span class="case-tag">等边际法则</span></h5>
+        <p>第 3 杯奶茶 MU＝16，16/8＝2；第 2 杯咖啡 MU＝24，24/12＝2。两个比值相等，于是停手——这就是均衡。若奶茶涨到 10 元，比值掉到 1.6，就该少喝奶茶、多喝咖啡。</p></div>
+      <div class="step"><div class="dot">3</div><h5>无差异曲线长什么样<span class="case-tag">MRS</span></h5>
+        <p>为了多喝 1 杯奶茶愿意放弃 0.67 杯咖啡，MRS＝0.67，正好等于价格比。越往右下走，奶茶越多越不稀罕，愿意放弃的咖啡越来越少——曲线越来越平。</p></div>
+      <div class="step"><div class="dot">4</div><h5>生活费涨了<span class="case-tag">收入扩展线</span></h5>
+        <p>预算从 144 涨到 180，两种都多买，切点沿一条向右上的轨迹移动——这条轨迹就是收入-消费扩展线。如果奶茶增长得比咖啡慢，说明奶茶是必需品、咖啡是"奢侈品"。</p></div>
+      <div class="step"><div class="dot">5</div><h5>奶茶降价了<span class="case-tag">两效应</span></h5>
+        <p>奶茶从 8 元降到 4 元，预算线绕纵截距外转。总效应让奶茶从 9 杯涨到 18 杯（+9）：其中约 +3.7 杯是替代效应（奶茶相对便宜了），约 +5.3 杯是收入效应（同样的钱更经花）。</p></div>
+      <div class="step"><div class="dot">6</div><h5>如果奶茶是"吉芬商品"<span class="case-tag">反例</span></h5>
+        <p>假设小缙穷到把奶茶当主食，降价后他反而少买——因为"变富"的那点收入效应把他推回了更便宜的替代品。这时收入效应盖过替代效应，需求曲线向右上倾斜。现实中极少，但逻辑上必须存在。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s2-9" data-ch="2" data-title="2.9 易错点与六步主线">
+  <div class="sec-h"><span class="n">2.9</span><h3>易错点清单与六步主线</h3></div>
+
+  <h4 class="sub">六步推理主线（课件骨架）</h4>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>步</th><th>问题</th><th>核心工具</th><th>产出</th></tr></thead>
+    <tbody>
+      <tr><td>一 行为的起点</td><td>满足感如何度量</td><td>TU、MU、边际效用递减</td><td>MU/P＝λ</td></tr>
+      <tr><td>二 行为的偏好</td><td>我想要什么</td><td>偏好四假设、MRS</td><td>无差异曲线</td></tr>
+      <tr><td>三 行为的约束</td><td>我能买什么</td><td>P₁Q₁＋P₂Q₂＝m</td><td>预算线，斜率 −P₁/P₂</td></tr>
+      <tr><td>四 行为的均衡</td><td>我最终怎么选</td><td>相切条件</td><td>MRS＝P₁/P₂ ⇔ MU₁/P₁＝MU₂/P₂</td></tr>
+      <tr><td>五 行为的改变</td><td>价格变了怎么办</td><td>补偿预算线</td><td>总效应＝替代＋收入</td></tr>
+      <tr><td>六 不确定条件下</td><td>信息不全怎么选</td><td>彩票、期望效用</td><td>风险态度、保险</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4 class="sub">十个必查陷阱</h4>
+  <div class="mist">
+    <details><summary>效用 ≠ 有用性</summary><div class="mbody">效用是主观满足程度，同一商品对不同人、同一人不同时点都不同。一杯冰水：口渴时救命，饱饮后是负担。</div></details>
+    <details><summary>价格由边际决定，不由总量决定</summary><div class="mbody">钻石与水悖论：水的总效用极大但数量多，最后一杯的 MU 很小 ⇒ 便宜；钻石总效用小但数量少，最后一克拉的 MU 很大 ⇒ 贵。</div></details>
+    <details><summary>比较 MU/P，不是比较 MU</summary><div class="mbody">"哪个效用大"和"哪个便宜"都不对，要比"每花一元钱哪个更值"。忘了除以价格是最常见的失分点。</div></details>
+    <details><summary>无差异曲线的四个"不能说反"</summary><div class="mbody">凸向原点不是凹向原点；离原点越远效用越高；MRS 递减不适用于完全替代与完全互补；"其他商品数量相同"是非饱和性的前提。</div></details>
+    <details><summary>收入扩展线 vs 恩格尔曲线</summary><div class="mbody">两条线共享横轴 Q₁，但纵轴不同：扩展线纵轴是 Q₂，恩格尔曲线纵轴是收入 m。</div></details>
+    <details><summary>价格扩展线 vs 需求曲线</summary><div class="mbody">上图（Q₁-Q₂ 平面）的切点竖直落下，配该点的价格 P₁，才是下图（Q₁-P₁ 平面）的一个点。</div></details>
+    <details><summary>MU 递减 ≠ MRS 递减</summary><div class="mbody">两者是独立假设。教材 P109 脚注：前者不能保证后者成立，除非附加"一种商品数量变动不影响另一种商品边际效用"的常规假设。</div></details>
+    <details><summary>CS＝TU−PQ 有条件</summary><div class="mbody">只在 λ＝1（效用以货币计量）时成立。λ≠1 时面积法照旧，但 TU−PQ 要先除以 λ 折成货币。</div></details>
+    <details><summary>相切只是必要条件</summary><div class="mbody">一阶条件只说明"停下来了"，还要曲线凸向原点（二阶条件）才保证是最大值。</div></details>
+    <details><summary>吉芬商品一定是低档品，反之不成立</summary><div class="mbody">普通低档品替代效应仍占优、总效应为正、曲线仍右下倾斜；只有收入效应强于替代效应才叫吉芬商品。</div></details>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+# 构建中间产物
+src/index.html
+__pycache__/
+*.pyc
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本地临时/调试
+*.log
+_tmp/

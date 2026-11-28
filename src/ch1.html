@@ -1,0 +1,619 @@
+<div class="chap" id="ch1">
+  <div class="chap-h">
+    <div class="no">01</div>
+    <div class="tt"><h2>需求、供给和均衡价格</h2><p>CHAPTER 1 · DEMAND, SUPPLY AND EQUILIBRIUM PRICE · 需求 · 供给 · 均衡 · 弹性 · 应用</p></div>
+  </div>
+  <div class="chap-note"><b>这是全书的起点，也是唯一讲"价格从哪来"的一章：</b>先分别看买方（需求）和卖方（供给），让两条线相交得到均衡价格，再用弹性把"变动的方向"升级成"变动的幅度"，最后拿它解释限价、税收、谷贱伤农和猪周期。</div>
+</div>
+
+<section class="sec sec-map" id="mind_c1" data-ch="1" data-title="本章导图">
+  <div class="sec-h"><span class="n">MAP</span><h3>本章地图：先看骨架，再读细节</h3><span class="star">点节点可跳转</span></div>
+  <p class="lead">这一章的骨架只有一句话：需求、供给两条线相交出价格，弹性决定变动的幅度，再用它解释限价、税收和谷贱伤农。点叶子跳小节，点分支收起/展开。</p>
+
+  <div class="mtree" id="mtree_c1" data-tree="tree_c1">
+    <div class="mtree-h"><span class="mtree-tag">CH1</span><b>第 1 章　需求、供给和均衡价格 ——「价格是怎么被定出来的」</b></div>
+    <div class="mtree-ctl">
+      <button class="btn" data-tc="all">展开全部</button>
+      <button class="btn" data-tc="none">收起全部</button>
+      <span class="sp"></span>
+      <button class="btn ic" data-tc="out" title="缩小">−</button>
+      <button class="btn ic" data-tc="reset" title="复位">1:1</button>
+      <button class="btn ic" data-tc="in" title="放大">＋</button>
+    </div>
+    <div class="mtree-body"></div>
+    <div class="mtree-hint">根在左 → 枝叶向右；叶子节点可点击跳转正文</div>
+  </div>
+</section>
+<script type="application/json" id="tree_c1">
+{"id":"c1","label":"需求、供给与均衡价格","tag":"CH1","children":[
+  {"id":"c1-1","label":"需求","tag":"①","jump":"s1-1","children":[
+    {"id":"c1-1a","label":"有效需求＝欲望＋能力","jump":"s1-1"},
+    {"id":"c1-1b","label":"需求表 与 α、β 的含义","jump":"s1-1"},
+    {"id":"c1-1c","label":"需求规律：右下倾斜","jump":"s1-2"},
+    {"id":"c1-1d","label":"替代效应＋收入效应","jump":"s1-2"},
+    {"id":"c1-1e","label":"三条例外：吉芬/凡勃伦/预期","jump":"s1-2"},
+    {"id":"c1-1f","label":"点动（自身价）vs 线动（其他）","jump":"s1-3"}
+  ]},
+  {"id":"c1-2","label":"供给","tag":"②","jump":"s1-4","children":[
+    {"id":"c1-2a","label":"镜像同构，只少一个负号","jump":"s1-4"},
+    {"id":"c1-2b","label":"供给量变动 vs 供给变动","jump":"s1-4"},
+    {"id":"c1-2c","label":"向后弯曲：劳动与惜售","jump":"s1-4"}
+  ]},
+  {"id":"c1-3","label":"均衡","tag":"③","jump":"s1-5","children":[
+    {"id":"c1-3a","label":"过剩降价、短缺涨价","jump":"s1-5"},
+    {"id":"c1-3b","label":"八种组合：四定四不定","jump":"s1-5"},
+    {"id":"c1-3c","label":"短边原则：实际成交量","jump":"s1-5"},
+    {"id":"c1-3d","label":"支持价格 → 过剩","jump":"s1-9"},
+    {"id":"c1-3e","label":"限制价格 → 短缺","jump":"s1-9"},
+    {"id":"c1-3f","label":"税收归宿：弹性小者多担","jump":"s1-10"}
+  ]},
+  {"id":"c1-4","label":"弹性","tag":"④","jump":"s1-6","children":[
+    {"id":"c1-4a","label":"五种类型一张表","jump":"s1-6"},
+    {"id":"c1-4b","label":"中点法 vs 起点法","jump":"s1-6"},
+    {"id":"c1-4c","label":"Eₚ＝β·P/Q 与三个临界点","jump":"s1-6"},
+    {"id":"c1-4d","label":"收入弹性：奢侈品/必需/低档","jump":"s1-7"},
+    {"id":"c1-4e","label":"交叉弹性：替代还是互补","jump":"s1-7"},
+    {"id":"c1-4f","label":"供给弹性：看扎哪条轴","jump":"s1-8"},
+    {"id":"c1-4g","label":"弹性→收入：谷贱伤农","jump":"s1-11"}
+  ]},
+  {"id":"c1-5","label":"动态与复盘","tag":"⑤","jump":"s1-12","children":[
+    {"id":"c1-5a","label":"蛛网：收敛/发散/封闭","jump":"s1-12"},
+    {"id":"c1-5b","label":"案例：小缙的柠檬水摊","jump":"s1-13"},
+    {"id":"c1-5c","label":"易错点 12 条","jump":"s1-14"}
+  ]}
+]}
+</script>
+
+<section class="sec" id="s1-1" data-ch="1" data-title="1.1 需求：什么叫有效需求">
+  <div class="sec-h"><span class="n">1.1</span><h3>需求：愿意买、也买得起，才算数</h3></div>
+  <p class="lead">教材给<span class="term" data-term="xuqiu">需求</span>的定义有五个限定词，少一个都不成立：<b>某一特定时期内</b>、<b>对应某一给定价格</b>、消费者<b>愿意</b>并且<b>能够</b>购买的商品数量。注意"并且"两个字——想买不等于需求，买得起但不想买也不等于需求。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>三个容易被判错的边界</h4>
+      <p><b>① 需求是一份"计划"，不是一次成交。</b>它针对的是一系列可能价格，说的是"如果卖 14 元我买 2 斤，卖 12 元我买 5 斤"，而不是"我昨天买了 3 斤"。</p>
+      <p><b>② 需求是关系，不是一个数。</b>需求量是某个价格下的一个点；需求是价格与需求量之间的整条关系。这是后面区分"点动"与"线动"的根源。</p>
+      <p><b>③ 有效需求＝意愿＋能力。</b>小夫妻说"要是有一栋独栋别墅该多好"，这是欲望；把预算约束加进去，才成为经济学研究的需求。</p>
+    </div>
+    <div class="card">
+      <h4>需求的三种表示，其实是一个东西</h4>
+      <div class="tblwrap" style="margin:4px 0 8px"><table class="tbl">
+        <thead><tr><th>价格 P（元/千克）</th><th class="c">14</th><th class="c">12</th><th class="c">10</th><th class="c">8</th><th class="c">6</th><th class="c">4</th></tr></thead>
+        <tbody><tr><td>需求量 Q（千克）</td><td class="c num">2</td><td class="c num">5</td><td class="c num">8</td><td class="c num">11</td><td class="c num">14</td><td class="c num">17</td></tr></tbody>
+      </table></div>
+      <p class="note" style="margin-top:0">表 1-1：价格每降 2 元，需求量稳定增 3 千克 —— 增量恒定，说明是线性关系。</p>
+      <p><b>需求表</b>列数字，<b>需求曲线</b>把它画出来，<b>需求函数</b>把它写成式子，三者互为翻译。</p>
+    </div>
+  </div>
+
+  <div class="fml">Q<sup>d</sup> <span class="op">=</span> α − βP　（α、β &gt; 0）<small>式 1.2：线性需求函数的一般形式</small></div>
+  <p>由表 1-1 反解：β＝ΔQ/ΔP＝3/2＝1.5，代回 P＝14、Q＝2 得 α＝2＋1.5×14＝<b>23</b>，于是 Q<sup>d</sup>＝23−1.5P。回代验证：P＝12→5、P＝10→8、P＝6→14，全表吻合。</p>
+
+  <div class="fig" data-fig="c1demand">
+    <div class="fig-h"><span class="tag">图 1-1 / 式 1.2</span><span class="t">α 管位置，β 管陡缓：一条线拆成两个参数</span><span class="hint">拖 α、β 看曲线怎么变</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>需求曲线 Q＝α−βP</span><span>虚线 = 两轴截距</span><span>圆点 = 当前 (Q, P)</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <div class="warn"><span class="lab">教材追问</span>坐标图上谁是横轴？数学惯例是"自变量放横轴"，可需求曲线偏偏把<b>价格放纵轴</b>。这不是画错，而是画<b>反函数</b> P＝D<sup>−1</sup>(Q)：放纵轴之后，曲线的"高度"就有了经济含义——需求曲线的高度＝消费者对这一单位愿意支付的最高价格（支付意愿），供给曲线的高度＝边际成本，两条线的垂直差正好是剩余。</div>
+
+  <div class="grid3">
+    <div class="card"><h4>横轴截距 α</h4><p>P＝0 时的最大需求量。α 变大 → 整条线<b>右移</b>，这是"需求的变动"。</p></div>
+    <div class="card"><h4>纵轴截距 α/β</h4><p>需求量降到 0 的价格上限，再贵就没人买。表 1-1 的例子是 23/1.5≈15.33 元。</p></div>
+    <div class="card"><h4>斜率 −1/β</h4><p>图形斜率。β 越大曲线越平缓，对价格越敏感——这正是下一节弹性的图形基础。</p></div>
+  </div>
+</section>
+
+<section class="sec" id="s1-2" data-ch="1" data-title="1.2 需求规律与三条特殊曲线">
+  <div class="sec-h"><span class="n">1.2</span><h3>需求规律：为什么曲线向下倾斜</h3></div>
+  <p class="lead">其他条件不变时，价格越高，消费者愿意且能够购买的数量越少。这条<span class="term" data-term="xuqiuguilv">需求规律</span>背后有两条机制，考试常要求分开写。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>替代效应</h4>
+      <p>奶茶涨到 20 元，它就<b>相对</b>变贵了——同样 20 元，咖啡、果茶显得更划算，于是你转去买别的。这条逻辑只要求"有替代品"，与你的钱包厚不厚无关。</p>
+      <p class="note">注意措辞：是"相对价格"变了，不是"所有东西都变贵了"。</p>
+    </div>
+    <div class="card">
+      <h4>收入效应</h4>
+      <p>价格上升让你的<b>实际购买力</b>下降——同样的生活费能买的东西变少了，于是对多数商品（正常品）的购买量减少。</p>
+      <p class="note">对低档品，收入效应方向相反：变穷了反而多买。所以当收入效应压过替代效应时，需求曲线会向右上倾斜。</p>
+    </div>
+  </div>
+
+  <h4 class="sub">三条特殊曲线：两个极端 + 一个反例</h4>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>形态</th><th>函数</th><th>弹性</th><th>典型例子</th><th>一句话</th></tr></thead>
+    <tbody>
+      <tr><td>垂直（完全无弹性）</td><td>β＝0，Q≡α</td><td>E<sub>p</sub>＝0</td><td>食盐、胰岛素、急救、短期水电</td><td>贵一点也得买，量几乎不动</td></tr>
+      <tr><td>水平（完全弹性）</td><td>β→∞，P＝P₀</td><td>E<sub>p</sub>→∞</td><td>菜场单个摊贩、单个农户的小麦、同款电商商品</td><td>贵一分钱，顾客全跑光</td></tr>
+      <tr><td>向右上倾斜（反常）</td><td>β&lt;0</td><td>—</td><td>吉芬商品（爱尔兰土豆、湖南贫困家庭大米）；凡勃伦商品（炫耀性消费）</td><td>越贵越买</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="kbox">
+    <div class="kb-h">两个"越贵越买"，机制完全不同</div>
+    <p><b>吉芬商品：</b>必须是<b>低档品</b>，并且支出占预算比重很大、几乎没有替代品、消费者处于生存边缘。涨价让实际收入暴跌，只好砍掉肉蛋、把钱全砸在便宜的主食上——<b>收入效应压过替代效应</b>。教材引的湖南大米研究（Jensen &amp; Miller, 2008）是目前最可靠的现实证据。</p>
+    <p><b>凡勃伦商品：</b>是<b>正常品甚至奢侈品</b>，靠"贵"本身传递身份信号。它不违反需求规律，违反的是"价格只是成本信息"这个隐含假设。</p>
+    <p class="note">所以"吉芬品＝劣等品"是错的：劣等品只要求收入效应为负；吉芬还要求收入效应强到能压倒替代效应。吉芬是劣等品的真子集。</p>
+  </div>
+
+  <div class="warn"><span class="lab">判断题高频</span>"水平的需求曲线"只对<b>单个卖方面对的需求</b>成立（他是价格接受者）。整个市场的需求曲线依然向右下方倾斜。同一句"水平"，放在需求上讲"买家对这个价格无比忠诚"，放在供给上讲"卖家在这个价格上要多少有多少"——主语完全不同。</div>
+</section>
+
+<section class="sec" id="s1-3" data-ch="1" data-title="1.3 需求量变动 vs 需求变动">
+  <div class="sec-h"><span class="n">1.3</span><h3>全书第一个易混点：点动，还是线动</h3></div>
+  <p class="lead">这条区别会一直用到第四、五章，所以教材把它当成"第一个易混点"单独讲。判据只有一句：<b>看是谁变了</b>。</p>
+
+  <div class="fml">价格变 ⇒ <span class="op">沿同一条曲线</span>移动 ⇒ 需求<b>量</b>的变动　｜　其他因素变 ⇒ <span class="op">整条曲线平移</span> ⇒ 需求<b>的</b>变动<small>多一个"量"字，就是两种完全不同的东西</small></div>
+
+  <div class="fig" data-fig="c1shift">
+    <div class="fig-h"><span class="tag">图 1-7 / 表 1-2</span><span class="t">价格动了，点沿曲线走；他因动了，整条线搬家</span><span class="hint">按 ①②③ 一步步看，再切换需求/供给</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>原曲线</span><span><i style="background:#d0a25f"></i>移动后</span><span>①②③ = 步骤按钮</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>口诀（教材原话的压缩版）</h4>
+      <p><b>价格动，点动：</b>价格升 → 需求量减（点向左上走）；价格降 → 需求量增（点向右下走）。</p>
+      <p><b>他因动，线动：</b>右移＝需求增加，左移＝需求减少。</p>
+      <p class="note">"他因"包括：偏好、收入、相关商品价格、预期、政府政策、人口结构。</p>
+    </div>
+    <div class="card">
+      <h4>四类商品的"身份卡"</h4>
+      <div class="tblwrap" style="margin:4px 0 0"><table class="tbl">
+        <thead><tr><th>关系</th><th>判据</th><th>例子</th></tr></thead>
+        <tbody>
+          <tr><td>替代品</td><td>B 涨价 → A 需求↑</td><td>牛肉涨 → 多买猪肉</td></tr>
+          <tr><td>互补品</td><td>B 涨价 → A 需求↓</td><td>墨盒涨 → 打印机需求降</td></tr>
+          <tr><td>正常品</td><td>收入↑ → 需求↑</td><td>多数商品</td></tr>
+          <tr><td>低档品</td><td>收入↑ → 需求↓</td><td>散装白酒、二手家电</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note" style="margin-top:6px">替代/互补看<b>相对价格</b>，正常/低档看<b>收入</b>——两张卡不能混用。</p>
+    </div>
+  </div>
+
+  <div class="warn"><span class="lab">典型陷阱</span>"汽油涨价，开车出行的需求减少"——汽油是互补品，价格变了属于<b>他因</b>，所以是"需求"变化（线动），不是"需求量"变化。而"苹果降价，我多买两斤"才是需求量变化（点动）。题目里出现"某商品自身价格"就是点动，出现"别的商品价格/收入/偏好/预期"就是线动。</div>
+</section>
+
+<section class="sec" id="s1-4" data-ch="1" data-title="1.4 供给：与需求镜像同构">
+  <div class="sec-h"><span class="n">1.4</span><h3>供给：愿意卖、也卖得出来，才算数</h3></div>
+  <p class="lead"><span class="term" data-term="gongji">供给</span>的定义与需求完全对称：某一特定时期内、对应某一给定价格，生产者<b>愿意并且能够</b>提供的数量。"能够"这三个字很关键——它把技术、产能、要素成本都装了进去。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>一句话对照记忆</h4>
+      <div class="tblwrap" style="margin:4px 0 0"><table class="tbl">
+        <thead><tr><th></th><th>需求</th><th>供给</th></tr></thead>
+        <tbody>
+          <tr><td>主体</td><td>消费者</td><td>生产者</td></tr>
+          <tr><td>动词</td><td>愿意并且能够<b>购买</b></td><td>愿意并且能够<b>提供</b></td></tr>
+          <tr><td>方向</td><td>价格↑ 量↓（反向）</td><td>价格↑ 量↑（同向）</td></tr>
+          <tr><td>函数</td><td>Q<sup>d</sup>＝α−βP</td><td>Q<sup>s</sup>＝γ＋δP</td></tr>
+          <tr><td>管位置</td><td>α</td><td>γ</td></tr>
+          <tr><td>管陡缓</td><td>β</td><td>δ</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h4>供给表与供给函数</h4>
+      <p>教材表 1-3（面包）：P＝1,2,3,4,5 元/袋 对应 Q＝5,10,14,16,17 万袋。<b>注意增量在缩小</b>（5、4、2、1），说明这条供给曲线是弯的，不是直线——每多供一袋，要求的涨价越来越多，这是<b>边际成本递增</b>在供给侧的影子。</p>
+      <p>若取其中增量恒为 3 的那一段（Q′＝5,8,11,14,17），则 Q<sup>s</sup>＝2＋3P：γ＝2 决定位置，δ＝3 决定陡缓。</p>
+      <p class="note">γ 由成本、技术等非价格因素决定，所以 γ 变动就是"供给的变动"（线动）。</p>
+    </div>
+  </div>
+
+  <h4 class="sub">供给也有反常形态</h4>
+  <div class="grid2">
+    <div class="card">
+      <h4>向后弯曲：劳动供给</h4>
+      <p>工资低时，涨工资让人愿意多干（替代效应：闲暇变贵了）；工资高到一定程度，涨工资反而让人少干（收入效应：我有钱了，更想要休息）。两段合起来，劳动供给曲线向后弯。</p>
+      <p class="note">要素（劳动）的供给曲线，横轴是 L、纵轴是 W，容易和产品供给搞混。</p>
+    </div>
+    <div class="card">
+      <h4>向下倾斜：资产供给（惜售）</h4>
+      <p>预期房价还要涨，房东反而<b>撤牌不卖</b>——价格上升强化了"持有"的动机。商品房捂盘、二手房撤牌、藏家不出手都是这个逻辑。</p>
+      <p class="note">右下倾斜的形状看着像需求曲线，但它确实是供给曲线。这是图形题最爱设的坑。</p>
+    </div>
+  </div>
+
+  <div class="warn"><span class="lab">判别口诀</span>供给量变动＝<b>价格</b>引起＝沿曲线动；供给变动＝<b>成本、技术、相关品价格、预期、政策</b>引起＝整条线动。开学季奶茶原料涨价 → 成本上升 → 供给<b>减少</b>（左移）；引入自动制茶机 → 技术进步 → 供给<b>增加</b>（右移）。</div>
+</section>
+
+<section class="sec" id="s1-5" data-ch="1" data-title="1.5 市场均衡：价格怎么定出来">
+  <div class="sec-h"><span class="n">1.5</span><h3>市场均衡：两条线相交的那一点</h3></div>
+  <p class="lead"><span class="term" data-term="junhengjiage">均衡</span>不是"刚好卖完"，而是<b>需求量＝供给量</b>——买卖双方的<b>意愿</b>数量相等。这一点上的价格叫均衡价格，数量叫均衡数量。马歇尔把它比作剪刀的两刃：价格由需求和供给共同决定，缺一不可。</p>
+
+  <div class="fig" data-fig="c1eq">
+    <div class="fig-h"><span class="tag">图 1-9 / 1-10</span><span class="t">价格高了会过剩，低了会短缺，只有交点站得住</span><span class="hint">拖动价格滑杆试试</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>需求 D</span><span><i style="background:#d0a25f"></i>供给 S</span><span>红/绿块 = 超额供给 / 超额需求</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>自动调节的三个方向</h4>
+      <p><b>P＞P<sub>E</sub></b>：供给量大于需求量，货压在手里，卖方主动降价 → 价格下行。</p>
+      <p><b>P＜P<sub>E</sub></b>：买不到货，买方加价抢购 → 价格上行。</p>
+      <p><b>P＝P<sub>E</sub></b>：既无短缺也无过剩，价格不再变动。</p>
+      <p class="note">这就是"看不见的手"最朴素的版本：没人指挥，价格自己往均衡走。</p>
+    </div>
+    <div class="card">
+      <h4>均衡数量的一个细节</h4>
+      <p>均衡数量只是"买卖双方<b>意愿</b>的交易量相等"，并不是"实际成交量相等"。在任意一个非均衡价格上，实际成交量总是等于较少的那一方（短边原则）——价格太高时，成交的是买者的需求量；价格太低时，成交的是卖者的供给量。</p>
+      <p class="note">这句话在限价、配给题里经常是得分点。</p>
+    </div>
+  </div>
+
+  <h4 class="sub">供求规律总表：八种组合，四定四不定</h4>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>情形</th><th>需求</th><th>供给</th><th>均衡价格</th><th>均衡数量</th><th>口诀</th></tr></thead>
+    <tbody>
+      <tr><td>①</td><td>↑ 右移</td><td>不变</td><td>↑</td><td>↑</td><td rowspan="2">需求独动，价量同向</td></tr>
+      <tr><td>②</td><td>↓ 左移</td><td>不变</td><td>↓</td><td>↓</td></tr>
+      <tr><td>③</td><td>不变</td><td>↑ 右移</td><td>↓</td><td>↑</td><td rowspan="2">供给独动，量同价反</td></tr>
+      <tr><td>④</td><td>不变</td><td>↓ 左移</td><td>↑</td><td>↓</td></tr>
+      <tr><td>⑤</td><td>↑</td><td>↑</td><td class="num up">不定</td><td>↑</td><td rowspan="2">供需同向，量看需求价不定</td></tr>
+      <tr><td>⑥</td><td>↓</td><td>↓</td><td class="num up">不定</td><td>↓</td></tr>
+      <tr><td>⑦</td><td>↑</td><td>↓</td><td>↑</td><td class="num up">不定</td><td rowspan="2">供需反向，价看需求量不定</td></tr>
+      <tr><td>⑧</td><td>↓</td><td>↑</td><td>↓</td><td class="num up">不定</td></tr>
+    </tbody>
+  </table></div>
+  <p>记法：<b>价格</b>是需求与供给"相争"的结果，方向一致才定得住，方向相反就不定；<b>数量</b>是两股力量"同心"叠加的结果，同向就定，反向就不定。<b>同向看量，反向看价。</b></p>
+
+  <div class="card">
+    <h4>比较静态：把外生变量变一下，重新解方程</h4>
+    <p>教材思考题 9 的原题：Q<sup>d</sup>＝10−2P，Q<sup>s</sup>＝−2＋2P。</p>
+    <p><b>① 求均衡：</b>10−2P＝−2＋2P → 4P＝12 → <b>P<sub>E</sub>＝3，Q<sub>E</sub>＝4</b>。</p>
+    <p><b>② 每单位征税 1 元：</b>供给曲线向上平移 1，变为 Q<sup>s</sup>＝−2＋2(P−1)＝−4＋2P。令 10−2P＝−4＋2P → <b>P′＝3.5，Q′＝3</b>。</p>
+    <p><b>③ 谁买单：</b>买者多付 0.5 元，卖者少得 0.5 元——<b>各担一半</b>。为什么对半分？因为本例里 |E<sub>d</sub>| 与 E<sub>s</sub> 恰好相等（都是 1.5），弹性一样就平均分。</p>
+    <p class="note">"比较静态"只比较新旧两个均衡的位置，不描述中间怎么调过去的——要描述过程，得用蛛网模型（1.12 节）。</p>
+  </div>
+</section>
+
+<section class="sec" id="s1-6" data-ch="1" data-title="1.6 需求价格弹性：方向之外还有幅度">
+  <div class="sec-h"><span class="n">1.6</span><h3>弹性：把"变多还是变少"升级成"变了多少"</h3></div>
+  <p class="lead">需求规律只告诉你"价格涨、量减少"，没告诉你<b>减多少</b>。而现实决策全靠这个"多少"——降价促销到底增收还是减收，取决于它。<span class="term" data-term="dangxing">弹性</span>的定义是：因变量变动的百分比 ÷ 自变量变动的百分比。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>为什么必须用百分比</h4>
+      <p><b>困难一：单位不可比。</b>价格涨 100 元，彩电需求减 0.6 台、西装减 0.8 件——"台"和"件"没法比大小。</p>
+      <p><b>困难二：没考虑起点。</b>西瓜从 4 元涨到 5 元，反应很大；从 9 元涨到 10 元，反应就小多了。同样涨 1 元，起点不同，含义完全不同。</p>
+      <p>用百分比（相对变化）一举解决两件事：消掉单位、按初始值归一。所以弹性是<b>无量纲</b>的，可以跨商品比较。</p>
+    </div>
+    <div class="card">
+      <h4>公式与那个负号</h4>
+      <div class="fml" style="margin:6px 0">E<sub>p</sub> <span class="op">=</span> −(ΔQ/Q) ÷ (ΔP/P)<small>式 1.20：前面加负号，是为了让系数取非负</small></div>
+      <p>需求规律决定了 ΔQ/ΔP＜0，不加负号算出来永远是负数，比较起来别扭。所以教材在公式前加一个负号，取值范围变成 0 ≤ E<sub>p</sub> ≤ +∞。</p>
+      <p class="note"><b>这个负号只属于需求弹性。</b>供给弹性天然为正，不加负号——这是两者唯一、也是最容易抄错的区别。</p>
+    </div>
+  </div>
+
+  <h4 class="sub">五类弹性与"沿一条直线的变化"</h4>
+  <div class="fig" data-fig="c1elast">
+    <div class="fig-h"><span class="tag">图 1-13 / 式 1.22</span><span class="t">同一条直线，斜率不变，弹性却从 ∞ 一路降到 0</span><span class="hint">拖 Q 看点弹性和总收益一起变</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>需求曲线</span><span><i style="background:#d0a25f"></i>总收益 TR＝P·Q</span><span>中点 |E<sub>p</sub>|＝1</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <div class="kbox">
+    <div class="kb-h">弹性 ≠ 斜率：一个"形"，一个"位置"</div>
+    <p>线性需求 Q＝α−βP 上，函数斜率 <b>dQ/dP＝−β</b> 处处相同，但点弹性 E<sub>p</sub>＝β·(P/Q) 处处不同。β 是"形状因子"（这条线对价格有多敏感），P/Q 是"位置因子"（现在站在线的哪一段）。两者相乘才是弹性。</p>
+    <p>三个临界点：<b>Q＝0</b> 处 E<sub>p</sub>→∞（完全弹性）；<b>曲线中点</b> E<sub>p</sub>＝1（单位弹性）；<b>P＝0</b> 处 E<sub>p</sub>＝0（完全无弹性）。教材表 1-1 的例子：Q＝23−1.5P，中点在 P＝7.67、Q＝11.5。</p>
+    <p class="note">另一个记法：某一<b>点</b>的 E<sub>p</sub>＝该点下方线段长度 ÷ 上方线段长度。中点上下一半相等，所以等于 1。</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>弧弹性：变动幅度大时用中点法</h4>
+      <div class="fml" style="margin:6px 0">弧E<sub>p</sub> <span class="op">=</span> −[(Q₂−Q₁)/(Q₂+Q₁)] ÷ [(P₂−P₁)/(P₂+P₁)]<small>式 1.21：用两点的平均值作分母</small></div>
+      <p>为什么不用起点法？P 从 8→6、Q 从 100→140：以 8 元为起点算得 1.6，反过来以 6 元为起点算得 0.86——同一次变动，涨和跌得出两个答案。中点法取平均，方向就不影响了。</p>
+      <p class="note">教材算例：ΔQ/均量＝40/120≈0.333，ΔP/均价＝−2/7≈−0.286，弧弹性≈1.17。</p>
+    </div>
+    <div class="card">
+      <h4>点弹性：变动无穷小时用导数</h4>
+      <div class="fml" style="margin:6px 0">点E<sub>p</sub> <span class="op">=</span> −(dQ/dP)·(P/Q) <span class="op">=</span> β·(P/Q)<small>式 1.22：只对线性需求成立</small></div>
+      <p>把 Q＝α−βP 代入，dQ/dP＝−β，负号一抵消就得到 <b>E<sub>p</sub>＝β·P/Q</b>。这个式子把"弹性＝β 乘一个位置系数"钉死了，考试里最好用。</p>
+      <p class="note">别把 β 和 1/β 搞反：公式里用的是<b>函数斜率</b> β（ΔQ/ΔP），图上看到的陡缓是它的<b>倒数</b> 1/β。</p>
+    </div>
+  </div>
+
+  <div class="card" data-widget="elast">
+    <h4>动手试：弧弹性与点弹性一起算</h4>
+    <p class="note" style="margin-top:0">给定线性需求 Q＝α−βP，拖价格看弹性怎么变；也可以填两点算弧弹性。</p>
+    <div class="wrow"><span class="wname">α（最大需求量）</span><label><input type="range" class="rng" data-k="a" min="10" max="40" step="1" value="23"><output>23</output></label></div>
+    <div class="wrow"><span class="wname">β（价格敏感度）</span><label><input type="range" class="rng" data-k="b" min="0.5" max="4" step="0.1" value="1.5"><output>1.50</output></label></div>
+    <div class="wrow"><span class="wname">当前价格 P</span><label><input type="range" class="rng" data-k="p" min="0" max="15" step="0.1" value="8"><output>8.0</output></label></div>
+    <div class="wres" data-out="elastres"></div>
+  </div>
+
+  <div class="warn"><span class="lab">影响因素四句话</span><b>替代品越多、越不必需、支出占比越大、可调整时间越长 → 弹性越大。</b>所以食盐弹性≈0.1（必需、无替代、占比极小），旅游、演唱会票弹性很大。同一商品在不同时间尺度上弹性也不同：汽油短期弹性小、长期弹性大（能换电车、能搬家）。</div>
+</section>
+
+<section class="sec" id="s1-7" data-ch="1" data-title="1.7 收入弹性与交叉弹性">
+  <div class="sec-h"><span class="n">1.7</span><h3>换一个自变量：收入与"别人的价格"</h3></div>
+  <p class="lead">需求价格弹性问的是"自己涨价会怎样"。把自变量换成收入，就得到<b>收入弹性</b>；换成相关商品的价格，就得到<b>交叉弹性</b>。公式结构一模一样，只是分母换了。</p>
+
+  <div class="fml">E<sub>m</sub> <span class="op">=</span> (ΔQ/Q) ÷ (Δm/m)　｜　E<sub>c</sub> <span class="op">=</span> (ΔQ<sub>A</sub>/Q<sub>A</sub>) ÷ (ΔP<sub>B</sub>/P<sub>B</sub>)<small>注意：两个式子都不加负号</small></div>
+
+  <h4 class="sub">收入弹性：给商品贴标签</h4>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>E<sub>m</sub></th><th>标签</th><th>含义</th><th>教材实证值</th></tr></thead>
+    <tbody>
+      <tr><td>E<sub>m</sub> &gt; 1</td><td>奢侈品（高档品）</td><td>需求增幅大于收入增幅</td><td>汽车 2.98、书籍 1.44、餐馆餐饮 1.40</td></tr>
+      <tr><td>0 &lt; E<sub>m</sub> &lt; 1</td><td>必需品</td><td>需求增幅小于收入增幅，抗周期</td><td>烟草 0.64、普通食品 0.3–0.5</td></tr>
+      <tr><td>E<sub>m</sub> &lt; 0</td><td>低档品（劣等品）</td><td>收入提高，需求反而减少</td><td>公共交通 −0.36、黄油 −0.20</td></tr>
+    </tbody>
+  </table></div>
+  <p>两步判断法：<b>先看符号</b>（正→正常品，负→低档品），<b>再和 1 比大小</b>（正常品里大于 1 是奢侈品、小于 1 是必需品）。符号回答"往哪变"，与 1 比大小回答"变得多不多"。</p>
+  <div class="warn"><span class="lab">两个常见误解</span>① <b>低档品 ≠ 质量低劣</b>，它只是"收入一高就被替代"的东西，自行车在低收入阶段是必需品，中收入阶段可能变成低档品。② <b>同一商品对不同人是不同标签</b>：泡面对学生是必需品，对高收入者是低档品。</div>
+
+  <h4 class="sub">交叉弹性：用 B 的价格测 A 的需求</h4>
+  <div class="grid3">
+    <div class="card"><h4>E<sub>c</sub> &gt; 0 替代</h4><p>B 涨价 → A 需求增加。可口可乐与百事、高铁与飞机。|E<sub>c</sub>| 越大，替代性越强。</p></div>
+    <div class="card"><h4>E<sub>c</sub> &lt; 0 互补</h4><p>B 涨价 → A 需求减少。汽车与汽油、电动牙刷与刷头。|E<sub>c</sub>| 越大，绑定越深。</p></div>
+    <div class="card"><h4>E<sub>c</sub> ≈ 0 无关</h4><p>一方价格变动，另一方几乎不动。鞋子与啤酒、报纸与橙汁。严格为零少见，趋近于零即可判无关。</p></div>
+  </div>
+  <p><b>商业用法：</b>互补品"基础品低价换装机量、耗材赚长期利润"（净水机与滤芯）；替代品要统筹定价，别让自家两条产品线互相压价。<b>政策用法：</b>交叉弹性高、需求高度关联的商品，在反垄断里会被划为同一个市场。</p>
+  <p class="note">算例（中点法）：汉堡从 1.5 涨到 2.5 美元，披萨销量从 9 增到 11 个。ΔQ/均量＝2/10＝0.2，ΔP/均价＝1/2＝0.5，E<sub>c</sub>＝0.4＞0 → 替代品。</p>
+</section>
+
+<section class="sec" id="s1-8" data-ch="1" data-title="1.8 供给弹性：看它扎在哪条轴上">
+  <div class="sec-h"><span class="n">1.8</span><h3>供给弹性：同一套模子，少一个负号</h3></div>
+  <p class="lead">定义、五种类型、弧弹性与点弹性，全部照搬需求侧，只改两处：<b>分子换成供给量</b>，<b>式子前面不加负号</b>。</p>
+
+  <div class="fml">E<sub>s</sub> <span class="op">=</span> (ΔQ<sup>s</sup>/Q<sup>s</sup>) ÷ (ΔP/P) <span class="op">=</span> (ΔQ<sup>s</sup>/ΔP)·(P/Q<sup>s</sup>)<small>式 1.29：价格与供给量同向变动，系数天然为正</small></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>几何判据：看它"扎"在哪</h4>
+      <p>这是供给弹性最好用的一条，比算数字快得多——把供给曲线延长，看它与<b>纵轴（价格轴）</b>交在哪里：</p>
+      <p><b>交在原点上方</b>（从纵轴起步）→ E<sub>s</sub>＞1，富有弹性；<br>
+      <b>恰好过原点</b> → E<sub>s</sub>＝1，单位弹性；<br>
+      <b>交在原点下方</b>（从横轴起步）→ E<sub>s</sub>＜1，缺乏弹性。</p>
+      <p class="note">写成式子：E<sub>s</sub>＝P/(P−P*)，P* 是该直线与价格轴的交点。P*＞0 → 大于 1；P*＝0 → 等于 1；P*＜0 → 小于 1。</p>
+    </div>
+    <div class="card">
+      <h4>别用"陡平"判供给弹性</h4>
+      <p>需求弹性可以靠"陡＝小、平＝大"粗略判断（过同一点时成立），但供给弹性<b>不能用陡平判</b>：图上几条斜率完全相同的供给线，因为起点不同，弹性可以分别是 ＞1、＝1、＜1。</p>
+      <p>教材表 1-3 的面包供给曲线，逐段算下来是 1.00 → 0.83 → 0.47 → 0.27：<b>价格越往上，供给越难再增加，弹性越小。</b></p>
+      <p class="note">这说明弹性不是曲线的属性，而是"某一段、某一点"的属性。</p>
+    </div>
+  </div>
+
+  <h4 class="sub">四种因素决定供给弹性</h4>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>因素</th><th>弹性大</th><th>弹性小</th><th>例子</th></tr></thead>
+    <tbody>
+      <tr><td>时间（最重要）</td><td>长期，可建厂招工转产</td><td>短期，产能设备动不了</td><td>猪肉涨价，短期出栏量上不来</td></tr>
+      <tr><td>进出难易</td><td>壁垒低、设备通用</td><td>牌照、技术、资本门槛高</td><td>餐饮易进（大）；电信、铁路（小）</td></tr>
+      <tr><td>成本递增速度</td><td>扩产时成本几乎不变</td><td>扩产就涨价（工资、原料暴涨）</td><td>流水线（大）；手工特产（小）</td></tr>
+      <tr><td>生产周期</td><td>周期短，价格信号快兑现</td><td>周期长，要等一茬</td><td>蔬菜（大）；林木、高档白酒（小）</td></tr>
+    </tbody>
+  </table></div>
+  <p>一句话：<b>供给弹性看"价格信号变成产量要多久"。</b>时间越短、壁垒越高、成本升得越快，E<sub>s</sub> 越小。</p>
+</section>
+
+<section class="sec" id="s1-9" data-ch="1" data-title="1.9 价格干预：支持价格与限制价格">
+  <div class="sec-h"><span class="n">1.9</span><h3>价格干预：好心为什么常办成坏事</h3></div>
+  <p class="lead">政府一旦把价格按在均衡之外，市场就会用"数量"来抗议——这是本章最实用的一节，也是政策分析题的模板。</p>
+
+  <div class="fig" data-fig="c1price">
+    <div class="fig-h"><span class="tag">图 1-20 / 1-21</span><span class="t">托在市价之上 → 过剩；压在市价之下 → 短缺</span><span class="hint">切换两种干预，拖价格线</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>需求 D</span><span><i style="background:#d0a25f"></i>供给 S</span><span><i style="background:#d07c6d"></i>干预价格线</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>支持价格（最低限价）：地板价</h4>
+      <p>政府为扶持某行业，规定一个<b>高于</b>均衡价的最低价格。农产品最低收购价、最低工资标准都是这一类。</p>
+      <p><b>直接后果：超额供给（过剩）。</b>价格被托住，卖的人多、买的人少。政府必须自己收购、补贴出口或限产，否则过剩会以"卖不掉"的形式堆在仓库里。</p>
+      <p class="note">最低工资的"过剩"就是失业——这个类比考试很爱考。</p>
+    </div>
+    <div class="card">
+      <h4>限制价格（最高限价）：天花板价</h4>
+      <p>政府为防止价格过高，规定一个<b>低于</b>均衡价的最高价格。房租管制、灾期限价、限价房都属此类。</p>
+      <p><b>直接后果：超额需求（短缺）＋黑市。</b>价格被压住，想买的人多、愿卖的人少。短缺不会消失，只会换个形式出现：排队、配给、凭票、抽签，以及地下高价转租。</p>
+      <p class="note">短缺的根源是<b>供给被抑制</b>，不是"需求太高"。这句话是租金管制讨论题的得分点。</p>
+    </div>
+  </div>
+
+  <div class="kbox">
+    <div class="kb-h">答题模板：初衷 → 机制 → 后果 → 对策</div>
+    <p><b>初衷</b>：保护生产者（支持价）或保护消费者（限制价）。<b>机制</b>：价格被固定在 P<sub>E</sub> 之外，供求数量不再相等。<b>后果</b>：支持价 → 过剩 + 财政收购负担；限制价 → 短缺 + 配给 + 黑市 + 质量下降。<b>对策</b>：收购/补贴/限产，或配给/打击黑市/增加供给。</p>
+    <p class="note">教材借此引出"均衡价格论"的评价：市场调节有优点，也有失灵之处，所以需要政府适度干预——但干预本身也会带来新的扭曲。</p>
+  </div>
+</section>
+
+<section class="sec" id="s1-10" data-ch="1" data-title="1.10 税收归宿：到底谁买单">
+  <div class="sec-h"><span class="n">1.10</span><h3>税收归宿：法律向谁征，不等于谁掏钱</h3></div>
+  <p class="lead">政府对卖者征税，供给曲线上移 T；对买者征税，需求曲线下移 T。两种做法<b>结果完全一样</b>——这就是"税收无关性定理"。谁真正承担，只取决于<b>弹性</b>。</p>
+
+  <div class="fig" data-fig="c1tax">
+    <div class="fig-h"><span class="tag">图 1-22 / 1-23</span><span class="t">一枚厚度为 T 的楔子，被弹性决定往哪边挤</span><span class="hint">拖税率看税负怎么分</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>需求 D</span><span><i style="background:#d0a25f"></i>原供给 S</span><span><i style="background:#d07c6d"></i>税后 S+T</span><span>蓝块 = 买方承担，绿块 = 卖方承担</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <div class="card">
+    <h4>教材算例：一步一步算给你看</h4>
+    <p>需求 Q<sup>d</sup>＝(25−P)/0.15 → 反需求 P＝25−0.15Q；供给 Q<sup>s</sup>＝(P−5)/0.05 → 反供给 P＝5＋0.05Q。</p>
+    <p><b>① 税前均衡：</b>25−0.15Q＝5＋0.05Q → Q<sub>E</sub>＝100，P<sub>E</sub>＝10 元。此时需求弹性 0.67、供给弹性 2。</p>
+    <p><b>② 对卖方征 T＝2 元：</b>供给上移为 P＝7＋0.05Q。令 25−0.15Q＝7＋0.05Q → Q′＝90。</p>
+    <p><b>③ 两个价格：</b>买者实付 P<sub>b</sub>＝7＋0.05×90＝<b>11.5</b>；卖者净得 P<sub>s</sub>＝5＋0.05×90＝<b>9.5</b>。差额正好是 2 元。</p>
+    <p><b>④ 分摊：</b>税收总额 2×90＝180；消费者负担 (11.5−10)×90＝<b>135（75%）</b>，生产者负担 (10−9.5)×90＝<b>45（25%）</b>。</p>
+    <p class="note">公式：消费者份额＝E<sub>s</sub>/(E<sub>s</sub>＋|E<sub>d</sub>|)＝2/(2＋0.67)≈75%。<b>弹性小的一方多掏钱</b>——买家更"躲不开"，所以承担四分之三。</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>两个极端，一句话记住</h4>
+      <p><b>需求完全无弹性</b>（食盐、救命药）：消费者几乎 100% 承担，价格涨多少税就转嫁多少。</p>
+      <p><b>供给完全弹性</b>（路边摊同质商品）：生产者几乎 100% 承担，卖者到手价不变，税全由自己咽下。</p>
+      <p class="note">推论：想"让企业承担更多税"，靠立法规定"向企业征"没用，得让它的供给弹性变小。</p>
+    </div>
+    <div class="card">
+      <h4>还有一笔账：无谓损失</h4>
+      <p>征税后成交量从 100 降到 90。少掉的这 10 单位，本来是"买者愿付＞卖者成本"的互利交易，现在做不成了——这部分谁也没拿到，是社会净损失（无谓损失）。</p>
+      <p>弹性越大，成交量缩得越狠，无谓损失越大。所以现实中"宽税基、低税率"通常优于"窄税基、高税率"。</p>
+    </div>
+  </div>
+
+  <div class="card" data-widget="tax">
+    <h4>动手试：弹性怎么决定税负分摊</h4>
+    <p class="note" style="margin-top:0">调 |E<sub>d</sub>| 与 E<sub>s</sub>，看消费者承担的份额怎么变。份额＝E<sub>s</sub>/(E<sub>s</sub>＋|E<sub>d</sub>|)。</p>
+    <div class="wrow"><span class="wname">需求弹性 |E<sub>d</sub>|</span><label><input type="range" class="rng" data-k="ed" min="0.1" max="4" step="0.1" value="0.67"><output>0.67</output></label></div>
+    <div class="wrow"><span class="wname">供给弹性 E<sub>s</sub></span><label><input type="range" class="rng" data-k="es" min="0.1" max="4" step="0.1" value="2"><output>2.00</output></label></div>
+    <div class="wres" data-out="taxres"></div>
+  </div>
+</section>
+
+<section class="sec" id="s1-11" data-ch="1" data-title="1.11 弹性与销售收入：薄利多销与谷贱伤农">
+  <div class="sec-h"><span class="n">1.11</span><h3>弹性与收入：降价到底增不增收</h3></div>
+  <p class="lead">总收益 TR＝P×Q。涨价时 P 升、Q 降，两个方向相反，谁占上风？答案全在弹性上。</p>
+
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>弹性</th><th>价格上升</th><th>价格下降</th><th>经营含义</th></tr></thead>
+    <tbody>
+      <tr><td>|E<sub>p</sub>| &gt; 1（富有弹性）</td><td>总收益 ↓</td><td>总收益 ↑</td><td>适合降价促销，薄利多销</td></tr>
+      <tr><td>|E<sub>p</sub>| &lt; 1（缺乏弹性）</td><td>总收益 ↑</td><td>总收益 ↓</td><td>适合适度提价，别轻易打折</td></tr>
+      <tr><td>|E<sub>p</sub>| ＝ 1（单位弹性）</td><td>不变</td><td>不变</td><td>收益已达极值</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="card">
+    <h4>数字对照：从 P＝10、Q＝100 出发</h4>
+    <p><b>缺乏弹性（0.5）：</b>涨价 10%（P→11）时 Q 只降 5%（→95），TR＝11×95＝<b>1045</b>，多了 45 元。降价反而少赚 55 元。</p>
+    <p><b>富有弹性（2.5）：</b>涨价 10%（P→11）时 Q 降 25%（→75），TR＝825，<b>少了 175 元</b>；降价 10% 则销量增 25%，TR＝<b>1125</b>，多赚 125 元。</p>
+    <p class="note">所以"薄利多销"是有前提的：只有富有弹性的商品才适用。</p>
+  </div>
+
+  <h4 class="sub">经典案例：谷贱伤农</h4>
+  <div class="fig" data-fig="c1harvest">
+    <div class="fig-h"><span class="tag">图 1-24 / 教材案例</span><span class="t">丰收让供给右移，价格跌得比产量涨得狠，总收入反而少了</span><span class="hint">拖"丰收幅度"看两个矩形</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#d0a25f"></i>丰收前 S₁</span><span><i style="background:#6f9ed6"></i>丰收后 S₂</span><span>红块 = 降价损失，绿块 = 增量收入</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <div class="card">
+    <h4>为什么"一定"伤农——与跌多少无关</h4>
+    <p>关键一步：<b>数量增幅＝|E<sub>d</sub>| × 价格跌幅。</b>粮食 |E<sub>d</sub>|＜1，这个"折扣"小于 1，所以<b>数量的增幅恒小于价格的跌幅</b>。这一步不依赖具体数字，所以题目不给数据也能下结论。</p>
+    <p>三重账（P₁＝2.0、Q₁＝200 亿斤，跌 25%、增产 10%）：<br>
+    原有产量掉价 −0.25×400＝<b>−100</b>；多卖之获（按原价）+0.1×400＝<b>+40</b>；多卖部分同样跌价 −0.025×400＝<b>−10</b>。<br>
+    合计 400 → 330，净 <b>−17.5%</b>。一般式 (1−p)(1+q)−1＝q−p−pq，两负相加必为负。</p>
+    <p class="note">政策含义：最低收购价、储备粮调节、灾害补贴（保供给方）；农户侧靠深加工、错峰上市、品牌化提高附加值（跳出"卖原粮"的弹性陷阱）。</p>
+  </div>
+</section>
+
+<section class="sec" id="s1-12" data-ch="1" data-title="1.12 蛛网模型：猪周期为什么绕圈">
+  <div class="sec-h"><span class="n">1.12</span><h3>蛛网模型：价格为什么会绕圈</h3></div>
+  <p class="lead">比较静态只告诉你"新均衡在哪"，不告诉你"怎么走过去"。凡是生产有<b>时滞</b>的行业——今年价高、明年才多产——价格就会一步高一步低地绕圈。<span class="term" data-term="zhuwang">蛛网模型</span>就是描述这个过程的。</p>
+
+  <div class="fml">Q<sup>d</sup><sub>t</sub> <span class="op">=</span> α − βP<sub>t</sub>　；　Q<sup>s</sup><sub>t</sub> <span class="op">=</span> −γ + δP<sub>t−1</sub><span class="op">⇒</span> P<sub>t</sub> <span class="op">=</span> (α+γ)/β − (δ/β)·P<sub>t−1</sub><small>本期供给由上一期价格决定，这是模型的全部关键</small></div>
+
+  <div class="fig" data-fig="c1cobweb">
+    <div class="fig-h"><span class="tag">图 1-25 / 教材 §1.3 五</span><span class="t">δ/β 小于 1 收敛，大于 1 发散，等于 1 原地打转</span><span class="hint">切换三种情形，播放看路径</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>需求 D</span><span><i style="background:#d0a25f"></i>供给 S</span><span>折线 = 逐期价格路径</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>情形</th><th>参数</th><th>递推式</th><th>价格序列</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr><td>收敛型</td><td>β＝2 &gt; δ＝1</td><td>P<sub>t</sub>＝5−0.5P<sub>t−1</sub></td><td>3 → 4.5 → 2.75 → 3.625 … → 3.33</td><td>震荡收敛到均衡</td></tr>
+      <tr><td>发散型</td><td>β＝1 &lt; δ＝2</td><td>P<sub>t</sub>＝10−2P<sub>t−1</sub></td><td>3 → 4 → 2 → 6 → −2 …</td><td>越震越远（负价属模型外推）</td></tr>
+      <tr><td>封闭型</td><td>β＝δ＝1</td><td>P<sub>t</sub>＝10−P<sub>t−1</sub></td><td>3 → 7 → 3 → 7 …</td><td>等幅震荡，永不到达</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="kbox">
+    <div class="kb-h">一眼判断：谁的数量反应更大</div>
+    <p><b>β 大</b>＝价格变一点，需求量变很多 → 需求方力量占优 → 把价格拉回均衡 → <b>收敛</b>。<b>δ 大</b>＝供给反应更猛 → 把价格冲得更远 → <b>发散</b>。</p>
+    <p>图上怎么看：在偏离价格 P₁ 处分别与 D、S 相交，以均衡点的竖线为界，两段横坐标之比就是 δ∶β。<b>哪段长，哪边说了算。</b></p>
+    <p class="note">口径校正：教材第 68 页说"供给曲线比需求曲线更陡/更平"，是<b>相对价格轴</b>而言。在横 Q 纵 P 的图上，β 大反而画得平缓——别看反。</p>
+  </div>
+
+  <p><b>现实对应：猪周期。</b>猪价高 → 农户扩大补栏 → 约一年后出栏量大增 → 猪价下跌 → 农户减少补栏 → 供给减少 → 猪价回升。政策上能做的是缩短时滞（信息平台、期货套保）或削弱反应强度（规模化养殖、产能预警），而不是直接压价。</p>
+</section>
+
+<section class="sec" id="s1-13" data-ch="1" data-title="1.13 案例串讲：小缙的柠檬水摊">
+  <div class="sec-h"><span class="n">1.13</span><h3>案例串讲：小缙的柠檬水摊</h3></div>
+  <p class="lead">第 2 章小缙在买奶茶，第 3 章阿甜在卖奶茶。这一章，小缙自己摆了个摊——从定价、涨价、被限价到交税，把第 1 章的每个概念都走一遍。</p>
+
+  <div class="case">
+    <div class="case-h"><div class="ic">摊</div><div><h4>校门口的柠檬水</h4><p>成本 3 元/杯 · 平时卖 8 元 · 一天卖 200 杯</p></div></div>
+    <div class="case-body">
+      <div class="step"><div class="dot">1</div><h5>先画出自己的需求曲线<span class="case-tag">需求函数</span></h5>
+        <p>小缙做了个小测试：卖 12 元一天 60 杯，卖 10 元 100 杯，卖 8 元 140 杯，卖 6 元 180 杯。每降 2 元多卖 40 杯 → β＝20，α＝300，于是 Q<sup>d</sup>＝300−20P。这条线就是他的"需求"，不是"某天卖了多少"。</p></div>
+      <div class="step"><div class="dot">2</div><h5>涨价和降价，哪个更赚<span class="case-tag">弹性</span></h5>
+        <p>P＝8 时 Q＝140，E<sub>p</sub>＝β·P/Q＝20×8/140≈1.14，富有弹性。所以涨价会减收：8→10 元，TR 从 1120 掉到 1000。反过来 8→6 元，TR＝1080，也掉了——因为他已经过了中点（中点 P＝7.5）。<b>只有在中点以下降价才增收。</b></p></div>
+      <div class="step"><div class="dot">3</div><h5>旁边开了第二家摊<span class="case-tag">供给与均衡</span></h5>
+        <p>同学也来摆摊，供给右移，均衡价从 8 元掉到 6.5 元。这就是"供给增加 → 价降量升"。小缙没有定价权，他是<b>价格接受者</b>——和第 4 章的完全竞争企业一模一样。</p></div>
+      <div class="step"><div class="dot">4</div><h5>学生会限价 5 元<span class="case-tag">限制价格</span></h5>
+        <p>学生会规定"校内柠檬水不得高于 5 元"。价格被压到均衡之下：想买的人排长队，愿意卖的人变少（有人干脆收摊）。短缺出现了，然后出现了"帮忙代购加 2 元"的黑市。<b>短缺的根源是供给被抑制。</b></p></div>
+      <div class="step"><div class="dot">5</div><h5>学校开始收摊位税<span class="case-tag">税收归宿</span></h5>
+        <p>每杯收 1 元摊位费（向摊主收）。小缙想"那我涨价 1 元转嫁出去"，结果销量掉了不少，最后只涨了 0.6 元——剩下 0.4 元自己咽下。为什么是 0.6/0.4？因为他的供给弹性小、学生的需求弹性也小，谁的弹性小谁多担。</p></div>
+      <div class="step"><div class="dot">6</div><h5>夏天柠檬大丰收<span class="case-tag">谷贱伤农</span></h5>
+        <p>柠檬便宜了，所有摊位的成本都降，供给右移，价格下跌、销量上升。如果需求缺乏弹性（校门口就这些人），摊主的总收入反而下降——这就是"谷贱伤农"的迷你版。<b>丰收不等于增收，关键看弹性。</b></p></div>
+      <div class="step"><div class="dot">7</div><h5>明年还摆不摆<span class="case-tag">蛛网模型</span></h5>
+        <p>今年价高 → 明年一堆人跟风摆摊 → 明年价崩 → 后年没人摆 → 价格又起来。小缙如果只看"今年的价格"决定"明年摆不摆"，他就是蛛网模型里的那个 δ。看懂了这一点，他就该盯<b>别人的补栏决策</b>，而不是盯今年的价。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s1-14" data-ch="1" data-title="1.14 易错点与主线">
+  <div class="sec-h"><span class="n">1.14</span><h3>易错点清单与一条主线</h3></div>
+
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>环节</th><th>核心结论</th></tr></thead>
+    <tbody>
+      <tr><td>需求</td><td>有效需求＝意愿＋能力；Q<sup>d</sup>＝α−βP，α 管位置、β 管陡缓（1.1）</td></tr>
+      <tr><td>需求规律</td><td>替代效应＋收入效应；吉芬是"收入效应压倒替代效应"的特例（1.2）</td></tr>
+      <tr><td>两类变动</td><td>价格动=点动，他因动=线动（1.3）</td></tr>
+      <tr><td>供给</td><td>Q<sup>s</sup>＝γ＋δP；还有向后弯曲与向下倾斜两种反常形态（1.4）</td></tr>
+      <tr><td>均衡</td><td>Q<sup>d</sup>＝Q<sup>s</sup>；同向看量、反向看价（1.5）</td></tr>
+      <tr><td>弹性</td><td>E<sub>p</sub>＝β·P/Q；沿直线从 ∞ 降到 0，中点等于 1（1.6）</td></tr>
+      <tr><td>收入/交叉弹性</td><td>E<sub>m</sub> 贴标签（奢/必需/低档），E<sub>c</sub> 定关系（替代/互补/无关）（1.7）</td></tr>
+      <tr><td>供给弹性</td><td>看它扎在哪条轴上：纵轴＞1、原点=1、横轴＜1（1.8）</td></tr>
+      <tr><td>价格干预</td><td>支持价→过剩；限制价→短缺＋黑市（1.9）</td></tr>
+      <tr><td>税收</td><td>弹性小的一方多承担，与向谁征无关（1.10）</td></tr>
+      <tr><td>弹性与收入</td><td>富有弹性才薄利多销；缺乏弹性丰收必减收（1.11）</td></tr>
+      <tr><td>蛛网</td><td>β＞δ 收敛，β＜δ 发散，β＝δ 封闭（1.12）</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="mist">
+    <details><summary>需求量的变动 vs 需求的变动</summary><div class="mbody">看是谁变了：自身价格→点动（需求量）；收入、偏好、相关品价格、预期、政策→线动（需求）。答题先写"判据是变动原因"，再写方向。</div></details>
+    <details><summary>需求曲线为什么把价格放在纵轴</summary><div class="mbody">画的是反函数 P＝D⁻¹(Q)；放纵轴后曲线高度才有"支付意愿"的经济含义，供需两条线才能画在一张图里比较。不是数学错误。</div></details>
+    <details><summary>弹性 ≠ 斜率</summary><div class="mbody">斜率是"形"（处处相同），弹性是"位置"（处处不同）。E<sub>p</sub>＝β·(P/Q)。说"这条线弹性大"是外行话，必须说"在哪个点上弹性大"。</div></details>
+    <details><summary>公式里的 β 和图中的 1/β</summary><div class="mbody">弹性公式用函数斜率 dQ/dP＝−β；图上看到的陡缓是图形斜率 ΔP/ΔQ＝−1/β。两者互为倒数，"β 越大曲线越平缓"。</div></details>
+    <details><summary>供给弹性不能用陡平判断</summary><div class="mbody">供给弹性看延长线与价格轴的交点：交在原点上方＞1、过原点＝1、交在原点下方＜1。三条斜率相同的线可以有三种弹性。</div></details>
+    <details><summary>吉芬商品 ≠ 劣等品 ≠ 炫耀性消费</summary><div class="mbody">劣等品只要 E<sub>m</sub>＜0；吉芬还要"预算占比大＋缺替代＋收入效应压倒替代"；炫耀性消费是正常品/奢侈品，机制是身份信号。三者常被混成一锅。</div></details>
+    <details><summary>供给弹性前面不加负号</summary><div class="mbody">需求弹性加负号是因为价格与需求量反向；供给同向，系数天然为正，再加负号就错了。这是两侧公式唯一的结构差异。</div></details>
+    <details><summary>税收无关性：向谁征不影响归宿</summary><div class="mbody">对卖者征（S 上移 T）与对买者征（D 下移 T）结果完全相同。决定分摊的只有 E<sub>s</sub>/(E<sub>s</sub>＋|E<sub>d</sub>|)，不是法律条文。</div></details>
+    <details><summary>谷贱伤农的条件是弹性小于 1，不是"跌得多"</summary><div class="mbody">数量增幅＝|E<sub>d</sub>|×价格跌幅。|E<sub>d</sub>|＜1 时量增恒小于价跌，所以无论跌多少都减收——这正是题目不给数字也能判断的原因。</div></details>
+    <details><summary>蛛网模型里"陡平"别读反</summary><div class="mbody">教材说"供给比需求陡/平"是相对价格轴而言；在横 Q 纵 P 的图中，β 大反而画得平缓。判断收敛发散的准则是 β 与 δ 的大小，不是眼睛看到的陡缓。</div></details>
+    <details><summary>限制价格造成的短缺，根源在供给被抑制</summary><div class="mbody">不是"需求太旺"。价格压在均衡之下，愿意卖的人减少、愿意买的人增多，缺口同时来自两侧，但政策分析里要点出"供给退出"这一侧。</div></details>
+    <details><summary>均衡数量是"意愿相等"，不是"实际成交相等"</summary><div class="mbody">非均衡价格上实际成交量取短边。价格上限处的实际成交量等于供给量，价格下限处等于需求量。</div></details>
+  </div>
+</section>

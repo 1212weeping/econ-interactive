@@ -1,0 +1,105 @@
+<section class="sec" id="mindmap" data-ch="x" data-title="五章关系图">
+  <div class="sec-h"><span class="n">TREE</span><h3>五章关系图：把五章缝成一条主线</h3></div>
+  <p class="lead">每章开头已经各有一张本章地图，这里这一张是<b>横向贯通的对照图</b>：五条链（地基 → 定价 → 买 → 产 → 卖）并排展开，中间那座桥把「无差异曲线 ⇄ 等产量线」「预算线 ⇄ 等成本线」「MU/P ⇄ MP/w」逐条对上号。根在左、枝叶向右；<b>点叶子跳转对应小节</b>，<b>点分支收起/展开</b>。</p>
+
+
+
+
+
+
+  <div class="mtree" id="mtree_rel" data-tree="tree_rel">
+    <div class="mtree-h"><span class="mtree-tag">REL</span><b>五章对应关系 ——「为什么选」「怎么买」「怎么产」「怎么卖」是一套逻辑</b></div>
+    <div class="mtree-ctl">
+      <button class="btn" data-tc="all">展开全部</button>
+      <button class="btn" data-tc="none">收起全部</button>
+      <span class="sp"></span>
+      <button class="btn ic" data-tc="out" title="缩小">−</button>
+      <button class="btn ic" data-tc="reset" title="复位">1:1</button>
+      <button class="btn ic" data-tc="in" title="放大">＋</button>
+    </div>
+    <div class="mtree-body"></div>
+    <div class="mtree-hint">中间一列是「对应点」：五条链的每一步都能对上号</div>
+  </div>
+</section>
+
+
+
+
+
+
+<script type="application/json" id="tree_rel">
+{
+ "id": "rel",
+ "label": "一条主线：稀缺 → 选择 → 边际量决定决策",
+ "children": [
+  {
+   "id": "rel-i",
+   "label": "导论这条线：地基",
+   "tag": "CH0",
+   "children": [
+    {"id": "rel-i1", "label": "稀缺 → 必须选择", "jump": "s0-1"},
+    {"id": "rel-i2", "label": "选择 → 机会成本", "jump": "s0-2"},
+    {"id": "rel-i3", "label": "代价 → 画成 PPF", "jump": "s0-3"},
+    {"id": "rel-i4", "label": "PPF 的斜率 → 供给曲线", "jump": "s1-4"}
+   ]
+  },
+  {
+   "id": "rel-d",
+   "label": "第 1 章这条线：定价",
+   "tag": "CH1",
+   "children": [
+    {"id": "rel-d1", "label": "需求曲线 · 右下倾斜", "jump": "s1-1"},
+    {"id": "rel-d2", "label": "供给曲线 · 右上倾斜", "jump": "s1-4"},
+    {"id": "rel-d3", "label": "两条线相交 · 均衡价格", "jump": "s1-5"},
+    {"id": "rel-d4", "label": "弹性决定 · 谁多担税", "jump": "s1-10"}
+   ]
+  },
+  {
+   "id": "rel-c",
+   "label": "第 2 章这条线：买",
+   "tag": "CH2",
+   "children": [
+    {"id": "rel-c1", "label": "无差异曲线 · MRS 递减", "jump": "s2-3"},
+    {"id": "rel-c2", "label": "预算线 · 斜率 −P₁/P₂", "jump": "s2-4"},
+    {"id": "rel-c3", "label": "相切即最优 · MU/P 相等", "jump": "s2-5"},
+    {"id": "rel-c4", "label": "推出需求曲线", "jump": "s2-5"}
+   ]
+  },
+  {
+   "id": "rel-p",
+   "label": "第 3 章这条线：产",
+   "tag": "CH3",
+   "children": [
+    {"id": "rel-p1", "label": "等产量线 · MRTS 递减", "jump": "s3-4"},
+    {"id": "rel-p2", "label": "等成本线 · 斜率 −w/r", "jump": "s3-4"},
+    {"id": "rel-p3", "label": "相切即最优 · MP/w 相等", "jump": "s3-4"},
+    {"id": "rel-p4", "label": "推出成本曲线", "jump": "s3-6"}
+   ]
+  },
+  {
+   "id": "rel-s",
+   "label": "第 4 章这条线：卖",
+   "tag": "CH4",
+   "children": [
+    {"id": "rel-s1", "label": "P＝MC 定产量", "jump": "s4-5"},
+    {"id": "rel-s2", "label": "P 与 AC 比定盈亏", "jump": "s4-5"},
+    {"id": "rel-s3", "label": "P 与 AVC 比定干不干", "jump": "s4-6"},
+    {"id": "rel-s4", "label": "零利润 · 长期均衡", "jump": "s4-9"}
+   ]
+  },
+  {
+   "id": "rel-b",
+   "label": "中间这座桥：逐条对照",
+   "tag": "对照",
+   "children": [
+    {"id": "rel-b1", "label": "曲线：无差异 ⇄ 等产量", "jump": "s2-3"},
+    {"id": "rel-b2", "label": "约束：预算 ⇄ 等成本", "jump": "s2-4"},
+    {"id": "rel-b3", "label": "比率：MRS ⇄ MRTS", "jump": "s3-4"},
+    {"id": "rel-b4", "label": "条件：MU/P ⇄ MP/w", "jump": "s2-5"},
+    {"id": "rel-b5", "label": "合流：MC ⇄ 供给曲线", "jump": "s4-7"},
+    {"id": "rel-b6", "label": "收口：P＝MC 即配置效率", "jump": "s4-8"}
+   ]
+  }
+ ]
+}
+</script>

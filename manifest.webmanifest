@@ -1,0 +1,17 @@
+{
+  "name": "微观经济学 导论+第1–4章 · 稀缺 · 供需 · 消费者 · 成本",
+  "short_name": "微观经济",
+  "description": "导论（稀缺与机会成本）、需求供给与均衡、消费者选择、生产与成本、完全竞争市场：动画图解、名词解析、树状思维导图与互动题库",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1017",
+  "theme_color": "#0b1017",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
