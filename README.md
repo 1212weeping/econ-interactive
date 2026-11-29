@@ -4,6 +4,8 @@
 
 单文件、零外链、零构建依赖，双击 `index.html` 就能用，断网也行。
 
+**在线版**：<https://1212weeping.github.io/econ-interactive/>
+
 ![欢迎页](docs/preview-welcome.png)
 
 ---
