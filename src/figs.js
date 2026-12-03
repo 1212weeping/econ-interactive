@@ -2780,19 +2780,19 @@
 /* 图 5-16：斯威齐扭折需求曲线与价格刚性 */
   FIGS.c5sweezy = {
   w: 820, h: 470, dur: 6000, t0: 0.4,
-  anim: { k: 'mc', from: 3, to: 9 },
-  params: [{ k: 'mc', label: '边际成本 MC（水平）', min: 2, max: 11, step: 0.25, v: 6 }],
+  anim: { k: 'mc', from: 1, to: 3.5 },
+  params: [{ k: 'mc', label: '边际成本 MC（水平）', min: 0.5, max: 9, step: 0.25, v: 2 }],
   build: function (svg, P) {
     var F = frame(svg, { x: 84, y: 104, w: 636, h: 300, xmax: 16, ymax: 16,
       xticks: [0, 4, 8, 12, 16], yticks: [0, 4, 8, 12, 16], xlab: 'Q', ylab: 'P / MC' });
     var g = F.g;
-    var pk = 8, qk = 8; // 扭折点（现行价格）
-    // 上半段（涨价，别人不跟）：平缓，P = 12 - 0.5Q
-    // 下半段（降价，大家都跟）：陡峭，P = 20 - 1.5Q
+    var pk = 8, qk = 8; // 扭折点 B（现行价格 P0）
+    // 上半段 AB（涨价，对手不跟 → 销量掉得多 → 需求平缓）：P = 12 − 0.5Q
+    // 下半段 BC（降价，对手都跟 → 多卖不了多少 → 需求陡峭）：P = 15.2 − 0.9Q
     function upperP(q) { return 12 - 0.5 * q; }
-    function lowerP(q) { return 20 - 1.5 * q; }
-    function upperMR(q) { return 12 - q; }
-    function lowerMR(q) { return 20 - 3 * q; }
+    function lowerP(q) { return 15.2 - 0.9 * q; }
+    function upperMR(q) { return 12 - q; }       // 上半 MR，斜率 2×0.5 = 1
+    function lowerMR(q) { return 15.2 - 1.8 * q; } // 下半 MR，斜率 2×0.9 = 1.8
 
     var upper = LN(g, 0, 0, 0, 0, { c: C.teal, w: 2.8 });
     var lower = LN(g, 0, 0, 0, 0, { c: C.teal, w: 2.8 });
@@ -2803,29 +2803,32 @@
     var head = TX(g, F.x, 24, '', { fs: 13.5, fill: C.tx, w: 700 });
     var sub = TX(g, F.x, 46, '', { fs: 11.5, fill: C.tx3 });
     var read = TX(g, F.x, 68, '', { fs: 11.5, fill: C.tx2 });
-    var kLab = lbl(g, F.X(qk) + 6, F.Y(pk) - 10, '扭折点（现行价）', C.pink);
+    var kLab = lbl(g, F.X(qk) + 6, F.Y(pk) - 10, '扭折点 B（现行价）', C.pink);
+    var b1Lab = lbl(g, F.X(qk) - 6, F.Y(upperMR(qk)) - 8, 'B₁', C.gold, 'end');
+    var b2Lab = lbl(g, F.X(qk) - 6, F.Y(lowerMR(qk)) + 6, 'B₂', C.gold, 'end');
 
-    // MR 断口位置：上半 MR 在 qk 处 = 12-8=4；下半 MR 在 qk 处 = 20-24=-4
+    // MR 断口：上半 MR(8)=12−8=4（B₁ 在上），下半 MR(8)=15.2−14.4=0.8（B₂ 在下）
+    // MC 落在 [B₂, B₁]=[0.8, 4] 这个垂直断口内，产量价格都不变 → 价格刚性
     return {
       render: function () {
-        upper.setAttribute('x1', F.X(0)); upper.setAttribute('y1', F.Y(12));
+        upper.setAttribute('x1', F.X(0)); upper.setAttribute('y1', F.Y(upperP(0)));
         upper.setAttribute('x2', F.X(qk)); upper.setAttribute('y2', F.Y(pk));
         lower.setAttribute('x1', F.X(qk)); lower.setAttribute('y1', F.Y(pk));
-        lower.setAttribute('x2', F.X(16)); lower.setAttribute('y2', F.Y(Math.max(0, lowerP(16))));
-        mrUp.setAttribute('x1', F.X(0)); mrUp.setAttribute('y1', F.Y(12));
+        lower.setAttribute('x2', F.X(16)); lower.setAttribute('y2', F.Y(lowerP(16)));
+        mrUp.setAttribute('x1', F.X(0)); mrUp.setAttribute('y1', F.Y(upperMR(0)));
         mrUp.setAttribute('x2', F.X(qk)); mrUp.setAttribute('y2', F.Y(upperMR(qk)));
         mrLo.setAttribute('x1', F.X(qk)); mrLo.setAttribute('y1', F.Y(lowerMR(qk)));
-        mrLo.setAttribute('x2', F.X(16)); mrLo.setAttribute('y2', F.Y(Math.max(0, lowerMR(16))));
+        mrLo.setAttribute('x2', F.X(16)); mrLo.setAttribute('y2', F.Y(lowerMR(16)));
         mcLine.setAttribute('x1', F.X(0)); mcLine.setAttribute('y1', F.Y(P.mc));
         mcLine.setAttribute('x2', F.X(16)); mcLine.setAttribute('y2', F.Y(P.mc));
         var inGap = P.mc >= lowerMR(qk) && P.mc <= upperMR(qk);
-        head.textContent = '涨价没人跟（平），降价大家都跟（陡）——需求在现行价扭折';
-        sub.textContent = 'MR 断成两截：上半 MR＝12−Q，下半 MR＝20−3Q。';
-        read.textContent = inGap ? 'MC＝' + P.mc + ' 落在断口内：价格产量都不动（刚性）。' : 'MC 超出断口：均衡才会移动。';
+        head.textContent = '涨价没人跟（上段平），降价大家都跟（下段陡）——需求在现行价扭折';
+        sub.textContent = 'MR 断成两截：B₁在上、B₂在下，中间是垂直断口。';
+        read.textContent = inGap ? 'MC＝' + P.mc + ' 落在断口 [0.8, 4] 内：价格产量都不动（刚性）。' : 'MC 超出断口：均衡才会移动。';
       },
       info: function () {
         var inGap = P.mc >= lowerMR(qk) && P.mc <= upperMR(qk);
-        return 'MC＝<span class="k">' + P.mc + '</span>' + (inGap ? ' 落在 MR 断口内，产量与价格都不变——这就是价格刚性。' : ' 已超出断口范围，价格才会调整。') +
+        return 'MC＝<span class="k">' + P.mc + '</span>' + (inGap ? ' 落在 MR 断口 [0.8, 4] 内，产量与价格都不变——这就是价格刚性。' : ' 已超出断口范围，价格才会调整。') +
           ' 断口来自"降价跟、涨价不跟"的反应不对称。';
       }
     };
