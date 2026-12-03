@@ -10,6 +10,7 @@ ch1 = rd('ch1.html')
 ch2 = rd('ch2.html')
 ch3 = rd('ch3.html')
 ch4 = rd('ch4.html')
+ch5 = rd('ch5.html')
 mind = rd('mindmap.html')
 figs = rd('figs.js')
 mtree = rd('mindtree.js')
@@ -23,20 +24,21 @@ for q in ch2bank:
 qadd = json.load(open(os.path.join(d, 'qadd.json'), encoding='utf-8'))
 q14 = json.load(open(os.path.join(d, 'q14.json'), encoding='utf-8'))
 q0 = json.load(open(os.path.join(d, 'q0.json'), encoding='utf-8'))
+q5 = json.load(open(os.path.join(d, 'q5.json'), encoding='utf-8'))
 q1 = [x for x in q14 if x['ch'] == '1']
 q4 = [x for x in q14 if x['ch'] == '4']
-bank = q0 + q1 + ch2bank + qnew + qadd + q4
+bank = q0 + q1 + ch2bank + qnew + qadd + q4 + q5
 
 def nsec(s):
     return len(re.findall(r'<section class="sec" id="s', s))
 
-nsec_all = nsec(ch0) + nsec(ch1) + nsec(ch2) + nsec(ch3) + nsec(ch4)
+nsec_all = nsec(ch0) + nsec(ch1) + nsec(ch2) + nsec(ch3) + nsec(ch4) + nsec(ch5)
 nfig = len(re.findall(r'^  FIGS\.[A-Za-z0-9_]+ = \{', figs, re.M))
-nterm = {c: sum(1 for t in terms if t['ch'] == c) for c in ('0', '1', '2', '3', '4')}
+nterm = {c: sum(1 for t in terms if t['ch'] == c) for c in ('0', '1', '2', '3', '4', '5')}
 
 # ---------- 入场仪式：Welcome 屏 + 选章屏 ----------
-nsec_ch = {'0': nsec(ch0), '1': nsec(ch1), '2': nsec(ch2), '3': nsec(ch3), '4': nsec(ch4)}
-nbank_ch = {c: sum(1 for q in bank if q['ch'] == c) for c in '01234'}
+nsec_ch = {'0': nsec(ch0), '1': nsec(ch1), '2': nsec(ch2), '3': nsec(ch3), '4': nsec(ch4), '5': nsec(ch5)}
+nbank_ch = {c: sum(1 for q in bank if q['ch'] == c) for c in '012345'}
 
 CHAPTERS = [
     ('0', '导论：经济学研究什么', '稀缺 · 机会成本 · 生产可能性边界 · 微观与宏观 · 研究方法'),
@@ -44,6 +46,7 @@ CHAPTERS = [
     ('2', '消费者选择', '人怎么选 · 效用 · 无差异曲线 · 预算约束 · 风险'),
     ('3', '企业的生产和成本', '厂怎么产 · 生产函数 · 边际报酬 · 短期与长期成本'),
     ('4', '完全竞争市场', '价怎么接 · MR＝MC · 停业点 · 长期零利润'),
+    ('5', '不完全竞争市场', '垄断 · 价格歧视 · 垄断竞争 · 寡头 · 博弈论'),
 ]
 rows = '\n'.join(
     '        <button class="gp-row" data-ch="%s">\n'
@@ -77,10 +80,10 @@ gate = """<div class="gate" id="gate" data-stage="welcome" role="dialog" aria-mo
 
   <div class="gate-inner">
     <div class="gw">
-      <div class="gw-kicker">Microeconomics &#183; CH.0 &#8212; CH.4</div>
+      <div class="gw-kicker">Microeconomics &#183; CH.0 &#8212; CH.5</div>
       <h2 class="gw-title">Welcome to<em>Economic World</em></h2>
-      <p class="gw-sub">五章 %d 节、%d 张能动手的图。<br>
-        稀缺怎么变成价格，人怎么选、厂怎么产、市场怎么收场。</p>
+      <p class="gw-sub">六章 %d 节、%d 张能动手的图。<br>
+        稀缺怎么变成价格，人怎么选、厂怎么产、市场怎么收场、不完全竞争怎么定价。</p>
       <div class="gw-cta">
         <button class="gw-btn" id="gwStart"><span>Start Enjoying</span><i>&#8594;</i></button>
       </div>
@@ -95,7 +98,7 @@ gate = """<div class="gate" id="gate" data-stage="welcome" role="dialog" aria-mo
       <div class="gp-foot"><button class="gp-all" data-ch="all">不挑章，直接从全站总览看起 &#8594;</button></div>
     </div>
   </div>
-  <div class="gate-foot">马工程《西方经济学》&#160;&#183;&#160;导论 + 第 1&#8211;4 章&#160;&#183;&#160;%d 节&#160;&#183;&#160;%d 张交互图&#160;&#183;&#160;%d 道题</div>
+  <div class="gate-foot">马工程《西方经济学》&#160;&#183;&#160;导论 + 第 1&#8211;5 章&#160;&#183;&#160;%d 节&#160;&#183;&#160;%d 张交互图&#160;&#183;&#160;%d 道题</div>
 </div>
 """ % (nsec_all, nfig, rows, nsec_all, nfig, len(bank))
 
@@ -105,13 +108,13 @@ data += "var BANK = " + json.dumps(bank, ensure_ascii=False, indent=0) + ";\n"
 hero = """
 <header class="hero" id="top">
   <div class="kicker">微观经济学 · 期末复习站 · 含导论</div>
-  <h1>稀缺与选择<i class="sep">·</i>需求与供给<i class="sep">·</i>消费者选择<i class="sep">·</i>生产与成本<i class="sep">·</i>完全竞争
-    <span>导论 + 第 1–4 章 ・ 一套打通「为什么选」「怎么定价」「怎么买」「怎么产」「怎么卖」的互动笔记</span>
+  <h1>稀缺与选择<i class="sep">·</i>需求与供给<i class="sep">·</i>消费者选择<i class="sep">·</i>生产与成本<i class="sep">·</i>完全竞争<i class="sep">·</i>不完全竞争
+    <span>导论 + 第 1–5 章 ・ 一套打通「为什么选」「怎么定价」「怎么买」「怎么产」「怎么卖」「怎么定价权」的互动笔记</span>
   </h1>
-  <p>不是把课件搬上来，而是把四章的推导链拆成可动手的部分：<b>%d 张能播放、能暂停、能调参数的图</b>，
-  <b>每章开头一张本章地图、末尾一张五章关系图</b>，<b>一个贯穿四章的柠檬水摊案例</b>，<b>点击即解释的名词</b>，以及<b>%d 道会告诉你错在哪的题</b>。左侧目录与顶部搜索，随查随跳。</p>
+  <p>不是把课件搬上来，而是把六章的推导链拆成可动手的部分：<b>%d 张能播放、能暂停、能调参数的图</b>，
+  <b>每章开头一张本章地图、末尾一张六章关系图</b>，<b>一个贯穿全站的柠檬水摊案例</b>，<b>点击即解释的名词</b>，以及<b>%d 道会告诉你错在哪的题</b>。左侧目录与顶部搜索，随查随跳。</p>
   <div class="meta">
-    <span><b>5</b> 章 · %d 节</span>
+    <span><b>6</b> 章 · %d 节</span>
     <span><b>%d</b> 张交互图</span>
     <span><b>%d</b> 道题</span>
     <span><b>%d</b> 条名词</span>
@@ -144,6 +147,7 @@ quiz = """
       <button class="qf" data-f="c2">第 2 章</button>
       <button class="qf" data-f="c3">第 3 章</button>
       <button class="qf" data-f="c4">第 4 章</button>
+      <button class="qf" data-f="c5">第 5 章</button>
       <button class="qf" data-f="cls">经典例题</button>
       <button class="qf" data-f="err">易错题</button>
       <button class="qf" data-f="wrong">只练错题</button>
@@ -184,10 +188,10 @@ quiz = """
 footer = """
 <footer class="end">
   <b>资料来源</b>：《微观经济学导论（学生用）》43 页课件、《第一章 需求、供给和均衡价格（学生用）》、《第二章 消费者选择（学生用）》118 页课件、
-  《第三章 企业的生产和成本（学生用）》122 页课件、《第四章 完全竞争市场（正式采用）》课件；
+  《第三章 企业的生产和成本（学生用）》122 页课件、《第四章 完全竞争市场（正式采用）》课件、《第五章 不完全竞争市场（学生用）》课件；
   概念、公式与数字口径均以马工程《西方经济学》教材为准。<br>
   <b>技术说明</b>：全部图表为手绘 SVG，动画由原生 JS 驱动，无外部依赖；答题与错题记录仅存于本机浏览器。<br>
-  <b>怎么用</b>：第 1 章定「价格怎么来」，第 2 章拆「买方」，第 3 章拆「卖方」，第 4 章把两者合起来，看市场怎样用一个价格把所有人的决策协调好。
+  <b>怎么用</b>：第 1 章定「价格怎么来」，第 2 章拆「买方」，第 3 章拆「卖方」，第 4 章看「完全竞争怎么收场」，第 5 章看「不完全竞争怎么定价、怎么失真」。
 </footer>
 """
 
@@ -197,7 +201,7 @@ html = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
 <meta name="theme-color" content="#0b1017">
-<title>微观经济学 导论+第1–4章 · 稀缺 · 供需 · 消费者 · 成本 · 完全竞争</title>
+<title>微观经济学 导论+第1–5章 · 稀缺 · 供需 · 消费者 · 成本 · 完全竞争 · 不完全竞争</title>
 <style>
 %s
 </style>
@@ -209,8 +213,8 @@ html = """<!DOCTYPE html>
 <aside class="side" id="side">
   <div class="brand">
     <h1>微观经济学 · 学习站</h1>
-    <div class="sub">CH.0—CH.4 / 马工程</div>
-    <div class="dotline"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    <div class="sub">CH.0—CH.5 / 马工程</div>
+    <div class="dotline"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
   </div>
   <nav class="snav" id="snav"></nav>
   <div class="sfoot">
@@ -223,7 +227,7 @@ html = """<!DOCTYPE html>
 <div class="top">
   <div class="topin">
     <button class="hb" id="hb" aria-label="目录">☰</button>
-    <div class="crumb">微观经济学 · <b>导论 + 第 1–4 章</b></div>
+    <div class="crumb">微观经济学 · <b>导论 + 第 1–5 章</b></div>
     <div class="searchwrap">
       <span class="sicon">⌕</span>
       <input class="search" id="search" placeholder="搜索知识点、名词、题目…" autocomplete="off">
@@ -237,12 +241,14 @@ html = """<!DOCTYPE html>
       <button data-ch="2">第 2 章</button>
       <button data-ch="3">第 3 章</button>
       <button data-ch="4">第 4 章</button>
+      <button data-ch="5">第 5 章</button>
     </div>
   </div>
 </div>
 
 <div class="wrap">
   <div class="main">
+    %s
     %s
     %s
     %s
@@ -291,7 +297,7 @@ html = """<!DOCTYPE html>
 </script>
 </body>
 </html>
-""" % (css, gate, hero, ch0, ch1, ch2, ch3, ch4, mind, glossary + quiz + footer, data, figs, mtree, app)
+""" % (css, gate, hero, ch0, ch1, ch2, ch3, ch4, ch5, mind, glossary + quiz + footer, data, figs, mtree, app)
 
 out = os.path.join(d, 'index.html')
 io.open(out, 'w', encoding='utf-8', newline='\n').write(html)

@@ -2461,5 +2461,430 @@
     }
   };
 
+/* ==========================================================
+   第 5 章 不完全竞争市场 —— 追加交互图
+   追加到 figs.js 的 FIGS 定义之后（注入锚点：在 "/* ================= 第 5 章" 之前）
+   ========================================================== */
+
+/* 图 5-2：垄断的需求曲线、MR 与总收益 */
+  FIGS.c5mr = {
+  w: 820, h: 470, dur: 6000, t0: 0.35,
+  anim: { k: 'q', from: 1, to: 9 },
+  params: [{ k: 'q', label: '产量 Q', min: 0, max: 10, step: 0.5, v: 2 }],
+  build: function (svg, P) {
+    var a = 10, b = 1;
+    var A = frame(svg, { x: 84, y: 104, w: 636, h: 190, xmax: 10, ymax: 11,
+      xticks: [0, 2, 4, 6, 8, 10], yticks: [0, 2, 4, 6, 8, 10], xlab: 'Q', ylab: 'P / MR' });
+    var B = frame(svg, { x: 84, y: 356, w: 636, h: 96, xmax: 10, ymax: 30,
+      xticks: [0, 2, 4, 6, 8, 10], yticks: [0, 15, 30], xlab: 'Q', ylab: 'R' });
+    var ga = A.g, gb = B.g;
+    function Pof(q) { return a - b * q; }
+    function MRof(q) { return a - 2 * b * q; }
+    function Rof(q) { return a * q - b * q * q; }
+
+    var dLine = LN(ga, A.X(0), A.Y(a), A.X(10), A.Y(0), { c: C.teal, w: 2.8 });
+    var mrLine = LN(ga, A.X(0), A.Y(a), A.X(5), A.Y(0), { c: C.gold, w: 2.4, d: '7 5' });
+    var pDot = dot(ga, 0, 0, C.teal, 5.4), mDot = dot(ga, 0, 0, C.gold, 5);
+    var vq = LN(ga, 0, 0, 0, 0, { c: '#3d5670', w: 1, d: '3 3' });
+    var pTx = TX(ga, 0, 0, '', { fs: 11, fill: C.teal }), mTx = TX(ga, 0, 0, '', { fs: 11, fill: C.gold });
+    var dLab = lbl(ga, A.X(9.4), A.Y(0.6) + 4, 'd＝AR＝P', C.teal);
+    var mrLab = lbl(ga, A.X(4.6), A.Y(1) + 16, 'MR', C.gold);
+    var rPath = E('path', { d: '', fill: 'none', stroke: C.blue, 'stroke-width': 2.4 }, gb);
+    var rDot = dot(gb, 0, 0, C.blue, 5);
+    var rTx = TX(gb, 0, 0, '', { fs: 11, fill: C.blue, a: 'end' });
+    var head = TX(ga, A.x, 24, '', { fs: 13.5, fill: C.tx, w: 700 });
+    var sub = TX(ga, A.x, 46, '', { fs: 11.5, fill: C.tx3 });
+    var notes = TX(ga, A.x, 68, '', { fs: 11.5, fill: C.tx2 });
+
+    var pts = [];
+    for (var i = 0; i <= 10; i += 0.25) pts.push([B.X(i), B.Y(Rof(i))]);
+    rPath.setAttribute('d', smooth(pts));
+
+    return {
+      render: function () {
+        var q = P.q, p = Pof(q), mr = MRof(q), r = Rof(q);
+        pDot.setAttribute('cx', A.X(q)); pDot.setAttribute('cy', A.Y(p));
+        mDot.setAttribute('cx', A.X(q)); mDot.setAttribute('cy', A.Y(Math.max(0, mr)));
+        vq.setAttribute('x1', A.X(q)); vq.setAttribute('y1', A.Y(10));
+        vq.setAttribute('x2', A.X(q)); vq.setAttribute('y2', B.y + B.h);
+        pTx.setAttribute('x', A.X(q) + 8); pTx.setAttribute('y', A.Y(p) - 8);
+        pTx.textContent = 'P＝' + p.toFixed(1);
+        mTx.setAttribute('x', A.X(q) + 8); mTx.setAttribute('y', A.Y(Math.max(0, mr)) + 16);
+        mTx.textContent = 'MR＝' + mr.toFixed(1);
+        rDot.setAttribute('cx', B.X(q)); rDot.setAttribute('cy', B.Y(r));
+        rTx.setAttribute('x', B.X(q) - 8); rTx.setAttribute('y', B.Y(r) - 8);
+        rTx.textContent = 'R＝' + r.toFixed(1);
+        head.textContent = 'P＝α−βQ（α＝10，β＝1）：MR＝α−2βQ，斜率是需求线的两倍';
+        sub.textContent = '多卖一件只多得 P，却让原来 Q 件都便宜 β 元——MR 比 P 少 βQ。';
+        notes.textContent = q < 5 ? 'MR＞0：R 还在升。' : (q === 5 ? 'MR＝0：R 到顶（25）。' : 'MR＜0：多卖反减收益。');
+      },
+      info: function () {
+        var q = P.q, p = Pof(q), mr = MRof(q), r = Rof(q);
+        var seg = q < 5 ? 'MR＞0，R 上升' : (q === 5 ? 'MR＝0，R 最大 α²/4β＝25' : 'MR＜0，R 下降');
+        return 'Q＝' + q + '：P＝<span class="k">' + p.toFixed(1) + '</span>，MR＝<span class="k">' + mr.toFixed(1) + '</span>，R＝' + r.toFixed(1) + '。' +
+          seg + '。价格降 1，MR 降 2——快一倍。';
+      }
+    };
+  }
+};
+
+/* 图 5-3/5-4：垄断短期均衡（盈利 vs 亏损） */
+  FIGS.c5sr = {
+  w: 820, h: 470, dur: 6000, t0: 0.4,
+  anim: { k: 'a', from: 9, to: 15 },
+  params: [{ k: 'a', label: '需求截距 α（需求高低）', min: 8, max: 16, step: 0.5, v: 13 }],
+  modes: [{ label: '需求高（盈利）', v: 0 }, { label: '需求低（亏损）', v: 1 }],
+  build: function (svg, P) {
+    var F = frame(svg, { x: 84, y: 104, w: 636, h: 300, xmax: 16, ymax: 18,
+      xticks: [0, 4, 8, 12, 16], yticks: [0, 5, 10, 15], xlab: 'Q', ylab: 'P / AC / MC' });
+    var g = F.g;
+    function AC(q) { return q > 0 ? 0.5 * q + 8 / q + 2 : 0; }
+    function MC(q) { return q + 2; }
+    function Pof(q) { return (P.mode === 0 ? 14 : 10) - q; }  // 需求线：α−βQ，β=1
+    function MRof(q) { return (P.mode === 0 ? 14 : 10) - 2 * q; }
+    function qEq() { return (P.mode === 0 ? 14 : 10) - 2 * 0; } // 占位
+
+    var dLine = LN(g, 0, 0, 0, 0, { c: C.teal, w: 2.8 });
+    var mrLine = LN(g, 0, 0, 0, 0, { c: C.gold, w: 2.2, d: '7 5' });
+    var acPts = [], mcPts = [];
+    for (var q = 1; q <= 16; q += 0.2) {
+      var acv = AC(q), mcv = MC(q);
+      if (acv <= 18) acPts.push([F.X(q), F.Y(acv)]);
+      if (mcv <= 18) mcPts.push([F.X(q), F.Y(mcv)]);
+    }
+    E('path', { d: smooth(acPts), fill: 'none', stroke: C.blue, 'stroke-width': 2.6 }, g);
+    E('path', { d: smooth(mcPts), fill: 'none', stroke: C.pink, 'stroke-width': 2.6 }, g);
+    var acLab = lbl(g, F.X(13.5), F.Y(AC(13.5)) - 12, 'AC', C.blue);
+    var mcLab = lbl(g, F.X(15), F.Y(MC(15)) + 14, 'MC', C.pink);
+    var dLab = lbl(g, 0, 0, 'd＝AR', C.teal);
+    var mrLab = lbl(g, 0, 0, 'MR', C.gold);
+    var eqDot = dot(g, 0, 0, C.teal, 5.6);
+    var pDot = dot(g, 0, 0, C.teal, 5.6);
+    var cDot = dot(g, 0, 0, C.blue, 5);
+    var vline = LN(g, 0, 0, 0, 0, { c: '#3d5670', w: 1, d: '3 3' });
+    var head = TX(g, F.x, 24, '', { fs: 13.5, fill: C.tx, w: 700 });
+    var sub = TX(g, F.x, 46, '', { fs: 11.5, fill: C.tx3 });
+    var read = TX(g, F.x + F.w - 4, F.y + 16, '', { fs: 11.5, fill: C.tx2, a: 'end' });
+
+    return {
+      render: function () {
+        var mode = P.mode, A0 = mode === 0 ? 14 : 10;
+        var qE = (A0 - 2) / 2;  // MR=MC: A0-2q = q+2 => A0-2 = 3q => q=(A0-2)/3? 见下修正
+        // 重算：MR = A0 - 2q, MC = q + 2, 令相等：A0-2q = q+2 => A0-2 = 3q => q=(A0-2)/3
+        qE = (A0 - 2) / 3;
+        var pE = A0 - qE, acE = AC(qE);
+        dLine.setAttribute('x1', F.X(0)); dLine.setAttribute('y1', F.Y(A0));
+        dLine.setAttribute('x2', F.X(A0)); dLine.setAttribute('y2', F.Y(0));
+        mrLine.setAttribute('x1', F.X(0)); mrLine.setAttribute('y1', F.Y(A0));
+        mrLine.setAttribute('x2', F.X(A0 / 2)); mrLine.setAttribute('y2', F.Y(0));
+        dLab.setAttribute('x', F.X(A0 - 1)); dLab.setAttribute('y', F.Y(A0 - (A0 - 1)) - 8);
+        mrLab.setAttribute('x', F.X(A0 / 2 - 0.5)); mrLab.setAttribute('y', F.Y(1) + 18);
+        eqDot.setAttribute('cx', F.X(qE)); eqDot.setAttribute('cy', F.Y(MC(qE)));
+        pDot.setAttribute('cx', F.X(qE)); pDot.setAttribute('cy', F.Y(pE));
+        cDot.setAttribute('cx', F.X(qE)); cDot.setAttribute('cy', F.Y(acE));
+        vline.setAttribute('x1', F.X(qE)); vline.setAttribute('y1', F.Y(pE));
+        vline.setAttribute('x2', F.X(qE)); vline.setAttribute('y2', F.Y(acE));
+        var pi = (pE - acE) * qE;
+        head.textContent = mode === 0 ? '需求高：MR＝MC 定 Q₀，向上读 P₀，盈利' : '需求低：同样的步骤，但 P₀ 低于 AC，亏损';
+        sub.textContent = 'Q₀＝' + qE.toFixed(2) + '，P₀＝' + pE.toFixed(2) + '，AC(Q₀)＝' + acE.toFixed(2);
+        read.textContent = pi >= 0 ? 'π＝(P−AC)·Q＝' + pi.toFixed(2) + '＞0（盈利）' : '亏损＝(AC−P)·Q＝' + (-pi).toFixed(2) + '（但 P＞AVC 仍应继续生产）';
+      },
+      info: function () {
+        var mode = P.mode, A0 = mode === 0 ? 14 : 10;
+        var qE = (A0 - 2) / 3, pE = A0 - qE, acE = AC(qE), pi = (pE - acE) * qE;
+        return 'Q₀＝<span class="k">' + qE.toFixed(2) + '</span>（由 MR＝MC），P₀＝' + pE.toFixed(2) + '（沿需求线读），AC＝' + acE.toFixed(2) + '。' +
+          (pi >= 0 ? 'π＝<span class="k">' + pi.toFixed(2) + '</span>＞0：外矩形减下矩形，正利润。' : '亏损＝' + (-pi).toFixed(2) + '：P₀ 低于 AC。但停不停产只看 AVC。') +
+          ' 注意价格不能取 MR 或 MC 的高度，必须从需求曲线上读。';
+      }
+    };
+  }
+};
+
+/* 图 5-8~5-11：价格歧视（统一 vs 一级/二级/三级） */
+  FIGS.c5pd = {
+  w: 820, h: 470, dur: 6000, t0: 0.4,
+  anim: { k: 'n', from: 0, to: 3 },
+  params: [{ k: 'n', label: '分档数（0＝统一）', min: 0, max: 3, step: 1, v: 0 }],
+  build: function (svg, P) {
+    var F = frame(svg, { x: 84, y: 104, w: 636, h: 300, xmax: 10, ymax: 10,
+      xticks: [0, 2, 4, 6, 8, 10], yticks: [0, 2, 4, 6, 8, 10], xlab: 'Q', ylab: 'P' });
+    var g = F.g;
+    var dLine = LN(g, F.X(0), F.Y(10), F.X(10), F.Y(0), { c: C.teal, w: 2.8 });
+    var head = TX(g, F.x, 24, '', { fs: 13.5, fill: C.tx, w: 700 });
+    var sub = TX(g, F.x, 46, '', { fs: 11.5, fill: C.tx3 });
+    var read = TX(g, F.x, 68, '', { fs: 11.5, fill: C.tx2 });
+    // 统一价矩形 + 消费者剩余
+    var uniRect = E('rect', { x: 0, y: 0, width: 0, height: 0, fill: C.gold, opacity: 0.28, stroke: C.gold, 'stroke-width': 1 }, g);
+    var csTri = E('path', { d: '', fill: C.blue, opacity: 0.22 }, g);
+    // 分档台阶（用 rect 数组）
+    var steps = [];
+    for (var i = 0; i < 3; i++) {
+      steps.push(E('rect', { x: 0, y: 0, width: 0, height: 0, fill: C.gold, opacity: 0.4, stroke: C.gold, 'stroke-width': 1 }, g));
+    }
+    var dLab = lbl(g, F.X(9.4), F.Y(0.6) + 4, 'd（需求）', C.teal);
+
+    return {
+      render: function () {
+        var n = P.n;
+        if (n === 0) {
+          // 统一定价：P=5，Q=5
+          var p0 = 5, q0 = 5;
+          uniRect.setAttribute('x', F.X(0)); uniRect.setAttribute('y', F.Y(p0));
+          uniRect.setAttribute('width', F.X(q0) - F.X(0)); uniRect.setAttribute('height', F.Y(0) - F.Y(p0));
+          csTri.setAttribute('d', 'M' + F.X(0) + ' ' + F.Y(10) + ' L' + F.X(q0) + ' ' + F.Y(p0) + ' L' + F.X(q0) + ' ' + F.Y(10) + ' Z');
+          steps.forEach(function (s) { s.setAttribute('opacity', 0); });
+          head.textContent = '统一定价：一个价 P＝5，Q＝5';
+          sub.textContent = '金色矩形＝企业收益，蓝色三角＝消费者剩余（没拿走）。';
+          read.textContent = '企业拿走矩形的钱，剩余三角留在消费者手里。';
+        } else {
+          uniRect.setAttribute('opacity', 0);
+          csTri.setAttribute('opacity', 0);
+          // 分 n 档：每档宽度 10/n，价格取该档右端需求高度
+          var w = 10 / n;
+          for (var i = 0; i < 3; i++) {
+            if (i < n) {
+              var qRight = (i + 1) * w;
+              var pRight = 10 - qRight;
+              steps[i].setAttribute('x', F.X(i * w));
+              steps[i].setAttribute('y', F.Y(pRight));
+              steps[i].setAttribute('width', F.X(w) - F.X(0));
+              steps[i].setAttribute('height', F.Y(0) - F.Y(pRight));
+              steps[i].setAttribute('opacity', 0.45);
+            } else {
+              steps[i].setAttribute('opacity', 0);
+            }
+          }
+          head.textContent = n === 3 ? '一级/分到每一单位：把剩余几乎拿光' : '二级：分 ' + n + ' 堆，每堆一个价';
+          sub.textContent = n === 3 ? '价格贴着需求曲线走，消费者剩余被全部转为收益。' : '前段升价、后段降价，销量与收益一起扩大。';
+          read.textContent = n === 3 ? '最后一单位价＝成本，反而恢复效率（P＝MC）。' : '最后一堆的价仍高于成本，达不到经济效率。';
+        }
+      },
+      info: function () {
+        var n = P.n;
+        if (n === 0) return '统一定价：只有一个价格，企业拿走矩形收益，<b>消费者剩余（蓝三角）完好</b>。这是效率损失最大的情形——P 高于 MC。';
+        if (n === 3) return '分到每一单位（一级）：价格贴着需求曲线，消费者剩余被<b>全部</b>转为收益。产量推到 P＝MC，反而<b>恢复了效率</b>，但现实做不到。';
+        return '二级价格歧视：分 ' + n + ' 堆，每堆取该档末端的意愿支付。拿走大部分剩余（还剩 a、e、h），但最后一堆价仍高于成本。';
+      }
+    };
+  }
+};
+
+/* 图 5-13：垄断竞争的 dd 与 DD 两条需求曲线 */
+  FIGS.c5dd = {
+  w: 820, h: 470, dur: 6000, t0: 0.4,
+  anim: { k: 'p', from: 12, to: 6 },
+  params: [{ k: 'p', label: '初始价格 P', min: 6, max: 14, step: 0.5, v: 10 }],
+  build: function (svg, P) {
+    var F = frame(svg, { x: 84, y: 104, w: 636, h: 300, xmax: 20, ymax: 16,
+      xticks: [0, 5, 10, 15, 20], yticks: [0, 4, 8, 12, 16], xlab: 'Q', ylab: 'P' });
+    var g = F.g;
+    var p0 = 10, q0 = 10;
+    // dd（别人不跟，平缓）：过 (q0, p0)，斜率 -0.5 => P = 15 - 0.5Q
+    // DD（大家都跟，陡峭）：过 (q0, p0)，斜率 -1.5 => P = 25 - 1.5Q
+    var ddLine = LN(g, 0, 0, 0, 0, { c: C.teal, w: 2.8 });
+    var DDLine = LN(g, 0, 0, 0, 0, { c: C.gold, w: 2.6 });
+    var ddLab = lbl(g, 0, 0, "dd′（别人不跟）", C.teal);
+    var DDLab = lbl(g, 0, 0, "DD′（大家都跟）", C.gold);
+    var pt = dot(g, 0, 0, C.pink, 6);
+    var head = TX(g, F.x, 24, '', { fs: 13.5, fill: C.tx, w: 700 });
+    var sub = TX(g, F.x, 46, '', { fs: 11.5, fill: C.tx3 });
+    var read = TX(g, F.x, 68, '', { fs: 11.5, fill: C.tx2 });
+
+    function X(q) { return F.X(q); }
+    function Y(p) { return F.Y(p); }
+
+    return {
+      render: function () {
+        var p = P.p;
+        // 交于 (q0, p)
+        var qnow = 10 + (10 - p) * 2; // 让交点随 p 移动（示意）
+        // dd: P = p + 0.5*(q0 - q) => 过 (q0,p) 斜率 -0.5；DD 斜率 -1.5
+        var ddA = p + 0.5 * q0, ddB = 0.5;
+        var DDA = p + 1.5 * q0, DDB = 1.5;
+        ddLine.setAttribute('x1', X(0)); ddLine.setAttribute('y1', Y(ddA));
+        ddLine.setAttribute('x2', X(ddA / ddB)); ddLine.setAttribute('y2', Y(0));
+        DDLine.setAttribute('x1', X(0)); DDLine.setAttribute('y1', Y(DDA));
+        DDLine.setAttribute('x2', X(DDA / DDB)); DDLine.setAttribute('y2', Y(0));
+        ddLab.setAttribute('x', X(ddA / ddB - 1)); ddLab.setAttribute('y', Y(ddB * 1) + 14);
+        DDLab.setAttribute('x', X(DDA / DDB - 0.8)); DDLab.setAttribute('y', Y(DDB * 1) - 8);
+        pt.setAttribute('cx', X(q0)); pt.setAttribute('cy', Y(p));
+        head.textContent = '同一次降价，卖多卖少取决于别人跟不跟';
+        sub.textContent = '当前价 ' + p + ' 元：dd′ 平缓（弹性大），DD′ 陡峭（弹性小）。';
+        read.textContent = 'dd 管"想卖多少"，DD 管"实际卖出多少"——两把尺子各管一段。';
+      },
+      info: function () {
+        return 'dd′（别人不跟）弹性大、曲线平缓，降价能抢很多顾客；DD′（大家都跟）弹性小、曲线陡峭，一起降价各自只多卖一点。' +
+          '短期均衡时 dd 沿 DD 下移，直到两者的交点落在 MR＝MC 的产量上。';
+      }
+    };
+  }
+};
+
+/* 图 5-15：古诺模型——三种市场的产量比较 */
+  FIGS.c5cournot = {
+  w: 820, h: 470, dur: 6000, t0: 0.4,
+  anim: { k: 'n', from: 1, to: 3 },
+  params: [{ k: 'n', label: '市场企业数（示意）', min: 1, max: 3, step: 1, v: 2 }],
+  build: function (svg, P) {
+    var F = frame(svg, { x: 84, y: 104, w: 636, h: 300, xmax: 14, ymax: 14,
+      xticks: [0, 2, 4, 6, 8, 10, 12], yticks: [0, 4, 8, 12], xlab: 'Q', ylab: 'P' });
+    var g = F.g;
+    var a = 12, b = 1;
+    var dLine = LN(g, F.X(0), F.Y(a), F.X(a), F.Y(0), { c: C.teal, w: 2.8 });
+    var mrLine = LN(g, F.X(0), F.Y(a), F.X(a / 2), F.Y(0), { c: C.gold, w: 2.2, d: '7 5' });
+    var dLab = lbl(g, F.X(11), F.Y(1) + 4, 'D：P＝12−Q', C.teal);
+    var mrLab = lbl(g, F.X(5.2), F.Y(2) + 16, 'MR', C.gold);
+    // 三个市场均衡点
+    var pts = [];
+    var labels = ['垄断 Q＝6', '双寡头 Q＝8', '完全竞争 Q＝12'];
+    var colors = [C.pink, C.gold, C.blue];
+    var dots = [], labs = [];
+    for (var i = 0; i < 3; i++) {
+      dots.push(dot(g, 0, 0, colors[i], 6));
+      labs.push(lbl(g, 0, 0, labels[i], colors[i]));
+    }
+    var head = TX(g, F.x, 24, '', { fs: 13.5, fill: C.tx, w: 700 });
+    var sub = TX(g, F.x, 46, '', { fs: 11.5, fill: C.tx3 });
+    var read = TX(g, F.x, 68, '', { fs: 11.5, fill: C.tx2 });
+
+    var data = [
+      { n: 1, Q: 6, P: 6, name: '垄断（一家）' },
+      { n: 2, Q: 8, P: 4, name: '双寡头·古诺（两家）' },
+      { n: 3, Q: 12, P: 0, name: '完全竞争（无穷多家）' }
+    ];
+
+    return {
+      render: function () {
+        var cur = data[P.n - 1];
+        for (var i = 0; i < 3; i++) {
+          var d = data[i];
+          dots[i].setAttribute('cx', F.X(d.Q)); dots[i].setAttribute('cy', F.Y(d.P));
+          labs[i].setAttribute('x', F.X(d.Q) + 6);
+          labs[i].setAttribute('y', F.Y(d.P) - (i === 1 ? 12 : 6));
+          dots[i].setAttribute('opacity', i === P.n - 1 ? 1 : 0.35);
+          labs[i].setAttribute('opacity', i === P.n - 1 ? 1 : 0.35);
+        }
+        head.textContent = cur.name + '：Q＝' + cur.Q + '，P＝' + cur.P;
+        sub.textContent = '同一条需求线 P＝12−Q、同一套成本（MC＝0），只换市场上的企业数目。';
+        read.textContent = P.n === 1 ? 'MR＝MC＝0 → Q＝α/2β＝6' : (P.n === 2 ? '联立反应函数 → Q₁＝Q₂＝α/3β，合计 8' : 'P＝MC＝0 → Q＝α/β＝12');
+      },
+      info: function () {
+        var cur = data[P.n - 1];
+        return cur.name + '：总产量 <span class="k">' + cur.Q + '</span>，价格 ' + cur.P + '。企业数目越少，产量越低、价格越高。' +
+          '古诺每家产量是垄断的 2/3，价格是垄断的 2/3——寡头离垄断已经很近了。';
+      }
+    };
+  }
+};
+
+/* 图 5-16：斯威齐扭折需求曲线与价格刚性 */
+  FIGS.c5sweezy = {
+  w: 820, h: 470, dur: 6000, t0: 0.4,
+  anim: { k: 'mc', from: 3, to: 9 },
+  params: [{ k: 'mc', label: '边际成本 MC（水平）', min: 2, max: 11, step: 0.25, v: 6 }],
+  build: function (svg, P) {
+    var F = frame(svg, { x: 84, y: 104, w: 636, h: 300, xmax: 16, ymax: 16,
+      xticks: [0, 4, 8, 12, 16], yticks: [0, 4, 8, 12, 16], xlab: 'Q', ylab: 'P / MC' });
+    var g = F.g;
+    var pk = 8, qk = 8; // 扭折点（现行价格）
+    // 上半段（涨价，别人不跟）：平缓，P = 12 - 0.5Q
+    // 下半段（降价，大家都跟）：陡峭，P = 20 - 1.5Q
+    function upperP(q) { return 12 - 0.5 * q; }
+    function lowerP(q) { return 20 - 1.5 * q; }
+    function upperMR(q) { return 12 - q; }
+    function lowerMR(q) { return 20 - 3 * q; }
+
+    var upper = LN(g, 0, 0, 0, 0, { c: C.teal, w: 2.8 });
+    var lower = LN(g, 0, 0, 0, 0, { c: C.teal, w: 2.8 });
+    var mrUp = LN(g, 0, 0, 0, 0, { c: C.gold, w: 2.2, d: '6 4' });
+    var mrLo = LN(g, 0, 0, 0, 0, { c: C.gold, w: 2.2, d: '6 4' });
+    var kink = dot(g, F.X(qk), F.Y(pk), C.pink, 6);
+    var mcLine = LN(g, 0, 0, 0, 0, { c: C.pink, w: 2.4 });
+    var head = TX(g, F.x, 24, '', { fs: 13.5, fill: C.tx, w: 700 });
+    var sub = TX(g, F.x, 46, '', { fs: 11.5, fill: C.tx3 });
+    var read = TX(g, F.x, 68, '', { fs: 11.5, fill: C.tx2 });
+    var kLab = lbl(g, F.X(qk) + 6, F.Y(pk) - 10, '扭折点（现行价）', C.pink);
+
+    // MR 断口位置：上半 MR 在 qk 处 = 12-8=4；下半 MR 在 qk 处 = 20-24=-4
+    return {
+      render: function () {
+        upper.setAttribute('x1', F.X(0)); upper.setAttribute('y1', F.Y(12));
+        upper.setAttribute('x2', F.X(qk)); upper.setAttribute('y2', F.Y(pk));
+        lower.setAttribute('x1', F.X(qk)); lower.setAttribute('y1', F.Y(pk));
+        lower.setAttribute('x2', F.X(16)); lower.setAttribute('y2', F.Y(Math.max(0, lowerP(16))));
+        mrUp.setAttribute('x1', F.X(0)); mrUp.setAttribute('y1', F.Y(12));
+        mrUp.setAttribute('x2', F.X(qk)); mrUp.setAttribute('y2', F.Y(upperMR(qk)));
+        mrLo.setAttribute('x1', F.X(qk)); mrLo.setAttribute('y1', F.Y(lowerMR(qk)));
+        mrLo.setAttribute('x2', F.X(16)); mrLo.setAttribute('y2', F.Y(Math.max(0, lowerMR(16))));
+        mcLine.setAttribute('x1', F.X(0)); mcLine.setAttribute('y1', F.Y(P.mc));
+        mcLine.setAttribute('x2', F.X(16)); mcLine.setAttribute('y2', F.Y(P.mc));
+        var inGap = P.mc >= lowerMR(qk) && P.mc <= upperMR(qk);
+        head.textContent = '涨价没人跟（平），降价大家都跟（陡）——需求在现行价扭折';
+        sub.textContent = 'MR 断成两截：上半 MR＝12−Q，下半 MR＝20−3Q。';
+        read.textContent = inGap ? 'MC＝' + P.mc + ' 落在断口内：价格产量都不动（刚性）。' : 'MC 超出断口：均衡才会移动。';
+      },
+      info: function () {
+        var inGap = P.mc >= lowerMR(qk) && P.mc <= upperMR(qk);
+        return 'MC＝<span class="k">' + P.mc + '</span>' + (inGap ? ' 落在 MR 断口内，产量与价格都不变——这就是价格刚性。' : ' 已超出断口范围，价格才会调整。') +
+          ' 断口来自"降价跟、涨价不跟"的反应不对称。';
+      }
+    };
+  }
+};
+
+/* 图 5-19：垄断的无谓损失三角 */
+  FIGS.c5dwl = {
+  w: 820, h: 470, dur: 6000, t0: 0.4,
+  anim: { k: 'mc', from: 2, to: 8 },
+  params: [{ k: 'mc', label: '边际成本 MC（常数）', min: 1, max: 9, step: 0.5, v: 4 }],
+  build: function (svg, P) {
+    var F = frame(svg, { x: 84, y: 104, w: 636, h: 300, xmax: 12, ymax: 12,
+      xticks: [0, 3, 6, 9, 12], yticks: [0, 3, 6, 9, 12], xlab: 'Q', ylab: 'P' });
+    var g = F.g;
+    var a = 12;
+    var dLine = LN(g, F.X(0), F.Y(12), F.X(12), F.Y(0), { c: C.teal, w: 2.8 });
+    var mrLine = LN(g, F.X(0), F.Y(12), F.X(6), F.Y(0), { c: C.gold, w: 2.2, d: '7 5' });
+    var mcLine = LN(g, 0, 0, 0, 0, { c: C.pink, w: 2.4 });
+    var dLab = lbl(g, F.X(11), F.Y(1) + 4, 'D', C.teal);
+    var mrLab = lbl(g, F.X(5.4), F.Y(2) + 14, 'MR', C.gold);
+    var mDot = dot(g, 0, 0, C.pink, 6);   // 垄断点 (Qm, Pm)
+    var cDot = dot(g, 0, 0, C.blue, 6);   // 竞争点 (Qc, Pc)
+    var dwl = E('path', { d: '', fill: C.red, opacity: 0.3, stroke: C.red, 'stroke-width': 1.5 }, g);
+    var head = TX(g, F.x, 24, '', { fs: 13.5, fill: C.tx, w: 700 });
+    var sub = TX(g, F.x, 46, '', { fs: 11.5, fill: C.tx3 });
+    var read = TX(g, F.x, 68, '', { fs: 11.5, fill: C.tx2 });
+    var mLab = lbl(g, 0, 0, '垄断', C.pink);
+    var cLab = lbl(g, 0, 0, '效率点', C.blue);
+
+    return {
+      render: function () {
+        var mc = P.mc;
+        // 垄断：MR=MC => 12-2Q=mc => Qm=(12-mc)/2, Pm=12-Qm
+        var Qm = (12 - mc) / 2, Pm = 12 - Qm;
+        // 竞争：P=MC => Qc=12-mc, Pc=mc
+        var Qc = 12 - mc, Pc = mc;
+        mcLine.setAttribute('x1', F.X(0)); mcLine.setAttribute('y1', F.Y(mc));
+        mcLine.setAttribute('x2', F.X(12)); mcLine.setAttribute('y2', F.Y(mc));
+        mDot.setAttribute('cx', F.X(Qm)); mDot.setAttribute('cy', F.Y(Pm));
+        cDot.setAttribute('cx', F.X(Qc)); cDot.setAttribute('cy', F.Y(Pc));
+        mLab.setAttribute('x', F.X(Qm) - 8); mLab.setAttribute('y', F.Y(Pm) - 10);
+        cLab.setAttribute('x', F.X(Qc) + 4); cLab.setAttribute('y', F.Y(Pc) + 14);
+        // 无谓损失三角：顶点 (Qm,Pm)，水平边到 (Qc,Pc) 与 (Qc,Pm)
+        dwl.setAttribute('d', 'M' + F.X(Qm) + ' ' + F.Y(Pm) + ' L' + F.X(Qc) + ' ' + F.Y(Pc) + ' L' + F.X(Qc) + ' ' + F.Y(Pm) + ' Z');
+        head.textContent = '垄断少生产的那一段（Qm→Qc），就是无谓损失';
+        sub.textContent = '垄断 Qm＝' + Qm.toFixed(1) + '、Pm＝' + Pm.toFixed(1) + '；效率点 Qc＝' + Qc.toFixed(1) + '、Pc＝' + mc.toFixed(1);
+        read.textContent = '红色三角＝社会凭空丢掉的总剩余，它不是"垄断利润"。';
+      },
+      info: function () {
+        var mc = P.mc, Qm = (12 - mc) / 2, Pm = 12 - Qm, Qc = 12 - mc;
+        var dwlArea = (Qc - Qm) * (Pm - mc) / 2;
+        return '垄断产量 Qm＝<span class="k">' + Qm.toFixed(1) + '</span> 小于效率产量 Qc＝' + Qc.toFixed(1) + '，无谓损失≈<span class="k">' + dwlArea.toFixed(2) + '</span>。' +
+          'P＞MC 的缺口越大，三角越大。垄断利润是转移，无谓损失是净消失——两码事。';
+      }
+    };
+  }
+};
+
+
   window.__FIGS = FIGS;
 })();

@@ -1,0 +1,633 @@
+<div class="chap" id="ch5">
+  <div class="chap-h">
+    <div class="no">05</div>
+    <div class="tt"><h2>不完全竞争市场</h2><p>CHAPTER 5 · IMPERFECT COMPETITION · 垄断 · 垄断竞争 · 寡头 · 博弈论 · 市场比较</p></div>
+  </div>
+  <div class="chap-note"><b>这一章把第 4 章的水平需求线掰弯：</b>企业一旦能影响价格，MR 就掉到 P 下面。一条链走到底——<b>份额 → 需求曲线右下倾 → MR＜P → MR＝MC 定产量、d 定价格 → P＞MC 造成效率损失</b>。垄断、垄断竞争、寡头，三种结构三种解法，最后用博弈论统一收尾。</div>
+</div>
+
+<section class="sec sec-map" id="mind_c5" data-ch="5" data-title="本章导图">
+  <div class="sec-h"><span class="n">MAP</span><h3>本章地图：先看骨架，再读细节</h3><span class="star">点节点可跳转</span></div>
+  <p class="lead">一条主线：需求曲线右下倾 → MR 掉到 P 下 → P＞MC。五种市场、一个 MR＝MC 撑起全部差别。左边这条链走完，整章就通了。</p>
+
+  <div class="mtree" id="mtree_c5" data-tree="tree_c5">
+    <div class="mtree-h"><span class="mtree-tag">CH5</span><b>第 5 章　不完全竞争市场 ——「能定价，就离效率远了一步」</b></div>
+    <div class="mtree-ctl">
+      <button class="btn" data-tc="all">展开全部</button>
+      <button class="btn" data-tc="none">收起全部</button>
+      <span class="sp"></span>
+      <button class="btn ic" data-tc="out" title="缩小">−</button>
+      <button class="btn ic" data-tc="reset" title="复位">1:1</button>
+      <button class="btn ic" data-tc="in" title="放大">＋</button>
+    </div>
+    <div class="mtree-body"></div>
+    <div class="mtree-hint">根在左 → 枝叶向右；叶子节点可点击跳转正文</div>
+  </div>
+</section>
+<script type="application/json" id="tree_c5">
+{"id":"c5","label":"不完全竞争市场","tag":"CH5","children":[
+  {"id":"c5-1","label":"垄断","tag":"①","jump":"s5-1","children":[
+    {"id":"c5-1a","label":"四个来源","jump":"s5-2"},
+    {"id":"c5-1b","label":"需求与收益：MR＜P","jump":"s5-3"},
+    {"id":"c5-1c","label":"短期均衡与盈亏","jump":"s5-4"},
+    {"id":"c5-1d","label":"无供给曲线","jump":"s5-5"},
+    {"id":"c5-1e","label":"长期均衡与低效率","jump":"s5-6"}
+  ]},
+  {"id":"c5-2","label":"价格歧视","tag":"②","jump":"s5-7","children":[
+    {"id":"c5-2a","label":"含义与四个条件","jump":"s5-7"},
+    {"id":"c5-2b","label":"一级：全部剩余","jump":"s5-7"},
+    {"id":"c5-2c","label":"二级：分堆定价","jump":"s5-7"},
+    {"id":"c5-2d","label":"三级：按弹性分组","jump":"s5-8"}
+  ]},
+  {"id":"c5-3","label":"垄断竞争","tag":"③","jump":"s5-9","children":[
+    {"id":"c5-3a","label":"三个特征与差异产品","jump":"s5-9"},
+    {"id":"c5-3b","label":"dd 与 DD 两条曲线","jump":"s5-10"},
+    {"id":"c5-3c","label":"短期与长期均衡","jump":"s5-11"},
+    {"id":"c5-3d","label":"过剩生产能力","jump":"s5-11"}
+  ]},
+  {"id":"c5-4","label":"寡头","tag":"④","jump":"s5-12","children":[
+    {"id":"c5-4a","label":"含义与相互依赖","jump":"s5-12"},
+    {"id":"c5-4b","label":"古诺模型","jump":"s5-13"},
+    {"id":"c5-4c","label":"价格领袖","jump":"s5-13"},
+    {"id":"c5-4d","label":"斯威齐扭折曲线","jump":"s5-14"},
+    {"id":"c5-4e","label":"卡特尔","jump":"s5-14"}
+  ]},
+  {"id":"c5-5","label":"博弈论","tag":"⑤","jump":"s5-15","children":[
+    {"id":"c5-5a","label":"三要素与支付矩阵","jump":"s5-15"},
+    {"id":"c5-5b","label":"纳什均衡与画线法","jump":"s5-16"},
+    {"id":"c5-5c","label":"囚徒困境","jump":"s5-16"}
+  ]},
+  {"id":"c5-6","label":"市场比较","tag":"⑥","jump":"s5-17","children":[
+    {"id":"c5-6a","label":"静态效率排序","jump":"s5-17"},
+    {"id":"c5-6b","label":"无谓损失","jump":"s5-17"},
+    {"id":"c5-6c","label":"动态创新","jump":"s5-18"},
+    {"id":"c5-6d","label":"评析与主线","jump":"s5-18"}
+  ]}
+]}
+</script>
+
+<section class="sec" id="s5-1" data-ch="5" data-title="5.1 垄断：需求曲线从水平换成右下倾">
+  <div class="sec-h"><span class="n">5.1</span><h3>垄断：从"价格接受"到"价格制定"</h3></div>
+  <p class="lead">第 4 章的完全竞争企业面对一条<b>水平</b>需求线，MR＝P。这一章把需求线换成<b>向右下方倾斜</b>——同样的 MR＝MC，结论全变。整个不完全竞争的入口，就是这一条线。</p>
+
+  <div class="fml">完全竞争：dP/dQ <span class="op">=</span> 0 <span class="op">⇒</span> MR <span class="op">=</span> P　；　垄断：dP/dQ <span class="op">&lt;</span> 0 <span class="op">⇒</span> MR <span class="op">&lt;</span> P<small>需求曲线斜率，决定 MR 与 P 的相对高低</small></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>一条因果链，五个环节</h4>
+      <p><b>① 份额定地位：</b>独占市场，企业面临的需求就是市场需求，向右下方倾斜。</p>
+      <p><b>② 收益随之改变：</b>需求右下倾，故 MR 低于价格 P，MR 斜率是 AR 的两倍。</p>
+      <p><b>③ 产量与价格同定：</b>一阶条件仍是 MR＝MC；定出产量后，还要沿需求曲线读价格。</p>
+      <p><b>④ 价格高于边际成本：</b>经济利润为正且无进入消除；供给曲线不存在；还能价格歧视。</p>
+    </div>
+    <div class="card">
+      <h4>垄断的定义</h4>
+      <p>整个市场<b>只有一家</b>企业，产量份额 100%，价格由它自己定。</p>
+      <p>与完全竞争的"份额可忽略"相对，垄断是"份额＝100%"。份额从可忽略变成 100%，需求曲线就从水平变成右下倾。</p>
+      <p class="note">垄断企业也是<span class="term" data-term="jiagezhiding">价格制定者</span>，但它不能随心所欲——价格仍受需求曲线约束，提价会失去销量。</p>
+    </div>
+  </div>
+
+  <div class="warn"><span class="lab">入口判断</span>"企业能影响价格"不是垄断的专利，<b>垄断竞争和寡头都能</b>。三者的共同点只有一条：需求曲线向右下方倾斜。差别在倾斜的<b>陡缓</b>（份额越大越陡），以及"别人会不会反应"。</div>
+</section>
+
+<section class="sec" id="s5-2" data-ch="5" data-title="5.2 垄断的四个来源">
+  <div class="sec-h"><span class="n">5.2</span><h3>垄断从哪来：三种靠制度，一种靠成本</h3></div>
+  <p class="lead">教材给四个来源，可归成两大类：<b>前三种靠"制度排他"</b>（不许进），<b>自然垄断靠"成本排他"</b>（进不来）。</p>
+
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>来源</th><th>排他机制</th><th>一句话</th><th>例子</th></tr></thead>
+    <tbody>
+      <tr><td><b>资源独占</b></td><td>关键资源归谁</td><td>资源产权排他</td><td>独一无二的矿藏、产地</td></tr>
+      <tr><td><b>特许/许可证</b></td><td>政府发给谁</td><td>行政准入排他</td><td>烟草专卖、公用事业牌照</td></tr>
+      <tr><td><b>专利权</b></td><td>专利归谁</td><td>法律保护排他</td><td>专利期内的创新药</td></tr>
+      <tr><td><b>自然垄断</b></td><td>成本结构</td><td>成本排他（进不来）</td><td>自来水、电网、铁路</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="kbox">
+    <div class="kb-h">自然垄断：成本一路下降，只容得下一家</div>
+    <p>条件是<b>不变成本很大、边际成本很小</b>，平均成本于是被一路摊薄。规模经济强到：<b>整个市场需求范围内，AC 一直下降</b>——"充分大的产量"才摊得薄固定成本。</p>
+    <p>竞争的过程会自己长出垄断：成本最低的那家把价格贴着成本往下压，对手逐个出局。而且<b>潜在进入者把产量定在哪一段都躲不开亏损</b>——在位者的成本曲线，就是进入者的天花板。</p>
+    <p class="note">规模经济＋需求有限 ⇒ 进入者每一段产量都无利可图。"充分大的产量"不等于"想产多少产多少"——超过需求、过了规模经济区间，AC 也会转头上升。</p>
+  </div>
+
+  <div class="warn"><span class="lab">判断题坑</span>"前三种是'不许进'，自然垄断是'进不来'"。四个选项里若问"哪一个进来就亏"，答案是自然垄断——它没有人为壁垒，是新企业"算过账之后自己不愿进"。</div>
+</section>
+
+<section class="sec" id="s5-3" data-ch="5" data-title="5.3 垄断的需求曲线与收益曲线">
+  <div class="sec-h"><span class="n">5.3</span><h3>需求曲线与收益曲线：MR 永远在价格下面</h3></div>
+  <p class="lead">垄断企业的需求曲线就是市场需求曲线。这一条线一换，收益的三个指标全跟着变。</p>
+
+  <div class="fml">P <span class="op">=</span> α − βQ　；　R <span class="op">=</span> αQ − βQ²　；　AR <span class="op">=</span> P <span class="op">=</span> α − βQ　；　MR <span class="op">=</span> α − 2βQ<small>式 5.1–5.4：MR 的斜率是需求曲线的两倍</small></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>三条式子对应图上三线一峰</h4>
+      <p><b>总收益 R：</b>矩形的面积 R＝PQ＝(α−βQ)Q，是倒 U 形。</p>
+      <p><b>平均收益 AR：</b>矩形的高 AR＝R/Q＝P，与需求曲线是同一条线。</p>
+      <p><b>边际收益 MR：</b>面积的增量 MR＝α−2βQ，斜率是 AR 的两倍。</p>
+    </div>
+    <div class="card">
+      <h4>为什么 MR 降得比 P 快一倍</h4>
+      <p>多卖一单位，只多得 <b>P</b>；但原来的 Q 单位也都便宜了 β 元，丢掉 <b>Q·β</b>。</p>
+      <p>所以 MR＝P−βQ＝α−βQ−βQ＝α−2βQ。</p>
+      <p class="note">这是垄断与完全竞争最本质的差别：完全竞争不用降价也能多卖，MR＝P；垄断每多卖一件都得给全部产量降价。</p>
+    </div>
+  </div>
+
+  <div class="fig" data-fig="c5mr">
+    <div class="fig-h"><span class="tag">图 5-2 / 式 5.4</span><span class="t">需求线 d＝AR 在上，MR 在下（斜率两倍）；拖产量看 R 的倒 U 形</span><span class="hint">拖 Q 找 R 最大值</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>需求 d＝AR</span><span><i style="background:#d0a25f"></i>边际收益 MR</span><span><i style="background:#6f9ed6"></i>总收益 R</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th class="c">产量 Q</th><th class="c">价格 P＝10−Q</th><th class="c">总收益 R＝10Q−Q²</th><th class="c">边际收益 MR＝10−2Q</th></tr></thead>
+    <tbody>
+      <tr><td class="c num">0</td><td class="c num">10</td><td class="c num">0</td><td class="c num">10</td></tr>
+      <tr><td class="c num">1</td><td class="c num">9</td><td class="c num">9</td><td class="c num">8</td></tr>
+      <tr><td class="c num">2</td><td class="c num">8</td><td class="c num">16</td><td class="c num">6</td></tr>
+      <tr><td class="c num">3</td><td class="c num">7</td><td class="c num">21</td><td class="c num">4</td></tr>
+      <tr><td class="c num">4</td><td class="c num">6</td><td class="c num">24</td><td class="c num">2</td></tr>
+      <tr><td class="c num">5</td><td class="c num">5</td><td class="c num">25</td><td class="c num">0</td></tr>
+      <tr><td class="c num">6</td><td class="c num">4</td><td class="c num">24</td><td class="c num dn">−2</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="kbox">
+    <div class="kb-h">总收益的倒 U 形，MR 的符号决定升降</div>
+    <p><b>MR＞0（Q＜α/2β）：</b>R 上升，多卖还增收益；<b>MR＝0（Q＝α/2β）：</b>R 最大，为 α²/4β；<b>MR＜0（Q＞α/2β）：</b>R 下降，多卖反减收益。</p>
+    <p class="note">"卖得越多收入越多"只到 Q＝α/2β 为止。完全竞争的 R 是从原点出发的直线（MR＝P 恒定），只有 MR 递减，R 才弯成倒 U。</p>
+  </div>
+
+  <div class="warn"><span class="lab">随堂练习 2</span>P＝100−2Q、Q＝20 时，MR＝100−4×20＝<b>20</b>（选 C）。注意价格 P＝60，比 MR 高出 40。选 60 是把价格当成了边际收益——这是最典型的错法。</div>
+</section>
+
+<section class="sec" id="s5-4" data-ch="5" data-title="5.4 垄断的短期均衡：定产量、读价格、判盈亏">
+  <div class="sec-h"><span class="n">5.4</span><h3>短期均衡：MR＝MC 定产量，d 定价格，AC 判盈亏</h3></div>
+  <p class="lead">步骤和完全竞争一模一样，只是价格要<b>另外定</b>——从需求曲线上读，而不是直接取 MR 或 MC 的高度。</p>
+
+  <div class="grid3">
+    <div class="card"><h4>第一步</h4><p>由 <b>MR＝MC</b> 定 Q₀。MC 递增、MR 递减，两线只交一次。</p></div>
+    <div class="card"><h4>第二步</h4><p>从交点向上作竖线，交需求曲线，读 <b>P₀</b>。价格由需求曲线给，不能取 MR 或 MC 的高度。</p></div>
+    <div class="card"><h4>第三步</h4><p>与 AC(Q₀) 比：P₀ 高于它则盈，低于则亏，等于则不亏不盈。</p></div>
+  </div>
+
+  <div class="fig" data-fig="c5sr">
+    <div class="fig-h"><span class="tag">图 5-3 / 5-4</span><span class="t">MR＝MC 交于 A 定 Q₀，向上读 P₀；与 AC 比出盈利/亏损矩形</span><span class="hint">切换盈利与亏损</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>需求 d＝AR</span><span><i style="background:#d0a25f"></i>MR</span><span><i style="background:#c98f9b"></i>MC</span><span><i style="background:#6f9ed6"></i>AC</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <div class="fml">π <span class="op">=</span> TR − TC <span class="op">=</span> (P₀ − AC(Q₀)) · Q₀<small>外矩形是总收益，下矩形是总成本，差就是利润</small></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>三块面积的关系</h4>
+      <p><b>外矩形</b>（原点到 P₀）＝总收益 TR；<b>下矩形</b>（原点到 C 点）＝总成本 TC。</p>
+      <p>相减：π＝(P₀−AC(Q₀))·Q₀，即绿色矩形。高是价差，宽是产量，乘起来是一笔钱。</p>
+    </div>
+    <div class="card">
+      <h4>亏损时怎么办</h4>
+      <p>P₀ 低于 AC(Q₀) 就亏，亏损＝(AC−P)·Q₀（红矩形）。但<b>停不停产只看 AVC</b>：</p>
+      <p>P＞AVC → 继续生产（还能收回可变成本）；P＜AVC → 停产。AVC 最低点就是停产线。</p>
+      <p class="note">这和第 4 章的停业点完全同一个逻辑，只是价格读法不同。</p>
+    </div>
+  </div>
+
+  <div class="warn"><span class="lab">易错点</span>垄断的"不亏不盈"是<b>偶然</b>——没有任何力量保证 d 与 AC 恰好在 Q₀ 上相遇。完全竞争的零利润是<b>必然</b>（进出挤的），垄断的零利润只是<b>巧合</b>（参数凑的）。所以不要把不亏不盈当成垄断的常态。</div>
+</section>
+
+<section class="sec" id="s5-5" data-ch="5" data-title="5.5 垄断没有供给曲线">
+  <div class="sec-h"><span class="n">5.5</span><h3>供给曲线不存在：企业能影响价格的直接后果</h3></div>
+  <p class="lead">供给曲线要求"每个价格对应<b>唯一</b>的产量"。但垄断下，同一个价格可以对应两个不同产量——供给曲线要求的唯一性被打破。</p>
+
+  <div class="kbox">
+    <div class="kb-h">为什么没有供给曲线</div>
+    <p>垄断的产量由 <b>MR＝MC</b> 决定，而 MR 本身取决于需求曲线的位置。需求曲线一动（平移或转陡），同一个 MC 会对应不同的产量；反过来，同一个价格也可能对应不同的产量。</p>
+    <p>所以"价格—产量"之间不再有一一对应关系，画不出供给曲线。</p>
+    <p class="note">这不限于垄断——<b>只要需求曲线向右下方倾斜，就没有供给曲线</b>。有供给曲线 ⇔ 需求曲线水平；不完全竞争一律没有供给曲线。</p>
+  </div>
+
+  <div class="warn"><span class="lab">一句话</span>"没有供给曲线"是"企业能影响价格"的直接后果。完全竞争有供给曲线（MC 上半段），因为它面对水平需求线，P＝MC 唯一确定产量。</div>
+</section>
+
+<section class="sec" id="s5-6" data-ch="5" data-title="5.6 垄断的长期均衡与低效率">
+  <div class="sec-h"><span class="n">5.6</span><h3>长期均衡：有退出、无进入，利润能留住</h3></div>
+  <p class="lead">长期有两个层面：企业规模可调（选最优规模），行业规模可调（进出）。垄断的关键在第二层——<b>有退出、无进入</b>。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>长期均衡的两组条件</h4>
+      <p><b>定产量：</b>LMR＝LMC＝MR＝MC*，两个交点定产量与价格。</p>
+      <p><b>保证不亏：</b>LAR＝AR ≥ LAC＝AC*。</p>
+      <p class="note">等号意味着"最优"，不等号意味着"能活下来"。LAR≥LAC 说明垄断可以带着利润长期存在——这是与完全竞争最本质的差别。</p>
+    </div>
+    <div class="card">
+      <h4>进退不对称</h4>
+      <p><b>退出会发生：</b>长期亏损的企业会离开。</p>
+      <p><b>进入不会发生：</b>有壁垒，正利润不会被新企业分掉。</p>
+      <p class="note">完全竞争是"进出都自由"，长期利润被挤到零；垄断是"进不来"，利润能长期留住。</p>
+    </div>
+  </div>
+
+  <div class="fml">MR <span class="op">&lt;</span> P <span class="op">⇒</span> MC <span class="op">=</span> MR <span class="op">&lt;</span> P<small>垄断低效率的判据：P＞MC</small></div>
+
+  <div class="kbox">
+    <div class="kb-h">三步推出低效率</div>
+    <p><b>① 需求右下倾 ⇒ MR＜P；② 利润最大化时 MC＝MR；③ 于是 MC＜P。</b></p>
+    <p>完全竞争下 P＝MC，最后一单位对买者的价值恰好等于生产成本；垄断下 P＞MC，说明还有买者愿付的价格高于边际成本，增产能增加总剩余，但企业不愿增产。</p>
+    <p class="note">所以<b>垄断低效率的判据不是"产量高低"，而是"P＞MC"</b>。产量可以高于也可以低于效率产量 Q<sub>M</sub>，但价格始终高于边际成本。</p>
+  </div>
+
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>点</th><th>由什么定</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td>E₀</td><td>MR＝MC₀</td><td>短期均衡点</td></tr>
+      <tr><td>E*</td><td>LMR＝LMC</td><td>长期均衡点</td></tr>
+      <tr><td>M</td><td>LAC 最低点</td><td>效率点（P＝LMC）</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sec" id="s5-7" data-ch="5" data-title="5.7 价格歧视：含义、条件与一级、二级">
+  <div class="sec-h"><span class="n">5.7</span><h3>价格歧视：同一件东西，卖不同的人不同的价</h3></div>
+  <p class="lead">同样的成本卖不同的价，就是<span class="term" data-term="jiageqishi">价格歧视</span>。它的本质，是把需求曲线下方的消费者剩余，尽可能转成企业的收益。</p>
+
+  <div class="kbox">
+    <div class="kb-h">四个条件，缺一不可</div>
+    <p><b>① 企业有定价权</b>（不完全竞争）；<b>② 能识别不同买者的支付意愿</b>；<b>③ 买者之间不能转售</b>（否则低价组会倒手）；<b>④ 生产者之间不竞争</b>。</p>
+    <p class="note">教材归为两个方面：<b>生产者之间不竞争、消费者之间不转售</b>。</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>一级价格歧视：最狠也最理想</h4>
+      <p>对<b>每一单位</b>都收消费者愿意付的最高价，价格贴着需求曲线走。</p>
+      <p>结果：<b>消费者剩余被全部转化为企业收益</b>（从 P₀BA 变成 0）。产量不变，分配全变。</p>
+      <p class="note">效率含义：一级歧视把产量推到成本线上，最后一单位的价＝成本，<b>居然恢复了效率</b>（P＝MC）。但现实做不到。</p>
+    </div>
+    <div class="card">
+      <h4>二级价格歧视：分堆定价</h4>
+      <p>按数量<b>分堆</b>，每堆一个价（数量折扣）：三档三个价，每档取该档末端的意愿支付。</p>
+      <p>拿走大部分剩余（留 a、e、h），销量与收益一起扩大。</p>
+      <p class="note">注意：<b>分堆不是一律降价</b>——前段升价、后段降价。最后一堆的价仍高于成本，所以二级达不到经济效率。</p>
+    </div>
+  </div>
+
+  <div class="fig" data-fig="c5pd">
+    <div class="fig-h"><span class="tag">图 5-8 ~ 5-11</span><span class="t">统一定价 vs 一级、二级、三级：拿走多少消费者剩余</span><span class="hint">切换歧视类型</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>需求 d</span><span><i style="background:#d0a25f"></i>企业收益/剩余转移</span><span><i style="background:#6f9ed6"></i>消费者剩余</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <div class="warn"><span class="lab">分级判据</span>三种歧视的差别<b>不在"是否同价"，而在价格差别分到多细</b>：一级分到"每一单位"，二级分到"每一堆"，三级分到"每一群人"。分得越细，拿走的剩余越多；只有分到每一单位才恢复效率。</div>
+</section>
+
+<section class="sec" id="s5-8" data-ch="5" data-title="5.8 三级价格歧视：按弹性分组">
+  <div class="sec-h"><span class="n">5.8</span><h3>三级价格歧视：弹性大的低价，弹性小的高价</h3></div>
+  <p class="lead">三级歧视按<b>需求弹性</b>把买者分组，各组定各组的价。定价公式由 MR＝P(1−1/E) 推出来。</p>
+
+  <div class="fml">MR <span class="op">=</span> P·(1 − 1/E)<small>式 5.6：弹性越大，同一 MR 对应的价格越低</small></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>两个隔离市场的定价两步</h4>
+      <p><b>第一步：</b>定下共同的边际收益——货能在两市场之间挪，哪边 MR 高就往哪边挪，挪到两边一样为止。</p>
+      <p><b>第二步：</b>从交点竖直上去，各自落在自己的需求曲线上读价格。平缓的 D 给低价，陡的 D 给高价。</p>
+    </div>
+    <div class="card">
+      <h4>教材数值例</h4>
+      <p>设 E₁＝3、E₂＝2，两组共同的 MR＝MC＝30 元。</p>
+      <p>P₁＝30÷(1−1/3)＝30÷(2/3)＝<b>45 元</b>；P₂＝30÷(1−1/2)＝30÷(1/2)＝<b>60 元</b>。</p>
+      <p class="note">比价 45/60＝0.75，弹性 3 那组的价格只有弹性 2 那组的四分之三。</p>
+    </div>
+  </div>
+
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>顾客组</th><th class="c">需求弹性 E</th><th class="c">1−1/E</th><th class="c">价格</th></tr></thead>
+    <tbody>
+      <tr><td>第 1 组（对价格敏感）</td><td class="c num">3</td><td class="c num">2/3</td><td class="c num">45 元</td></tr>
+      <tr><td>第 2 组（对价格不敏感）</td><td class="c num">2</td><td class="c num">1/2</td><td class="c num">60 元</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="warn"><span class="lab">随堂练习 4</span>P₁＝100−2Q₁、P₂＝80−4Q₂、MC＝20：MR₁＝100−4Q₁＝20 → Q₁＝20、P₁＝60；MR₂＝80−8Q₂＝20 → Q₂＝7.5、P₂＝50。答案 <b>P₁＝60，P₂＝50</b>。把两市场价格对调（B）是典型错项。</div>
+
+  <div class="kbox">
+    <div class="kb-h">为什么有人愿意被收高价</div>
+    <p>不是商家心黑，而是那组顾客"离得开"的代价更大——<b>弹性小，才有被收高价的空间</b>。学生、老人折扣、机票特价票，都是三级歧视的现实版。</p>
+  </div>
+</section>
+
+<section class="sec" id="s5-9" data-ch="5" data-title="5.9 垄断竞争：差异产品与三个特征">
+  <div class="sec-h"><span class="n">5.9</span><h3>垄断竞争：把"只有一家"放宽成"许多家"</h3></div>
+  <p class="lead">垄断的结论留几分，完全竞争的结论又回来一部分——这就是<span class="term" data-term="longduanjingzheng">垄断竞争</span>。关键在"<b>差异</b>"二字。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>三个特征，缺一不可</h4>
+      <p><b>① 许多企业：</b>份额很小，影响不了别人。</p>
+      <p><b>② 产品略有差异：</b>自己的价格自己能定一点。</p>
+      <p><b>③ 进出较自由：</b>长期利润被磨平（与完全竞争相同）。</p>
+      <p class="note">"差异"二字，把完全竞争的一条水平线，掰成了向右下倾。</p>
+    </div>
+    <div class="card">
+      <h4>差异产品的含义</h4>
+      <p>只要买者认为"不一样"，就是差异产品——质量、品牌、位置、包装、服务都算。</p>
+      <p>差异是垄断竞争企业手里那一点点"垄断"的来源；<b>高替代性又把这点定价权压得很小</b>。</p>
+      <p class="note">替代性太小是垄断，替代性极大是完全竞争——垄断竞争夹在中间。</p>
+    </div>
+  </div>
+
+  <div class="warn"><span class="lab">升降格关系</span>差异形成就"升格"（向垄断靠拢，有了定价权）；差异消失就"降格"（退回完全竞争，变回价格接受者）。这是理解垄断竞争定位的一句话。</div>
+</section>
+
+<section class="sec" id="s5-10" data-ch="5" data-title="5.10 垄断竞争：dd 与 DD 两条需求曲线">
+  <div class="sec-h"><span class="n">5.10</span><h3>两条需求曲线：dd 与 DD</h3></div>
+  <p class="lead">垄断竞争特有的两难：<b>同一次降价，卖多卖少取决于别人跟不跟。</b>于是有两条需求曲线。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>dd′（主观需求曲线）</h4>
+      <p>假定<b>别人不跟</b>：降价能抢到很多顾客，弹性大，曲线平缓。</p>
+      <p>用来<b>算收益</b>——管"想卖多少"。</p>
+    </div>
+    <div class="card">
+      <h4>DD′（实际需求曲线）</h4>
+      <p>假定<b>大家都跟</b>：一起降价，各自只多卖一点，弹性小，曲线陡。</p>
+      <p>用来<b>定现实产量</b>——管"实际卖出多少"。</p>
+    </div>
+  </div>
+
+  <div class="fig" data-fig="c5dd">
+    <div class="fig-h"><span class="tag">图 5-13</span><span class="t">dd′ 平缓、DD′ 陡峭；降价后 dd 沿 DD 下移，直到与 DD 交点落在最优产量上</span><span class="hint">看 dd 沿 DD 调整</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>dd′（别人不跟）</span><span><i style="background:#d0a25f"></i>DD′（大家都跟）</span><span><i style="background:#c98f9b"></i>MR</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <div class="kbox">
+    <div class="kb-h">两条曲线的分工</div>
+    <p>收益曲线与垄断做法完全一样：AR 与 dd 重合，MR 斜率加倍。形式同垄断，差别只在需求曲线的陡缓。</p>
+    <p class="note">短期均衡过程：企业按 dd 定产量，市场按 DD 给销量，两者对不上就再调——dd 沿 DD 下移，直到 dd 与 DD 的交点恰好落在 MR＝MC 的产量上。</p>
+  </div>
+</section>
+
+<section class="sec" id="s5-11" data-ch="5" data-title="5.11 垄断竞争的长期均衡与过剩生产能力">
+  <div class="sec-h"><span class="n">5.11</span><h3>长期均衡：利润磨平，但产量不最有效</h3></div>
+  <p class="lead">规模可调而<b>进出自由</b>——这一点与完全竞争相同，所以长期利润被磨平；但代价是产量达不到最有效率的那一点。</p>
+
+  <div class="kbox">
+    <div class="kb-h">长期均衡的完整条件：四个等号同时成立</div>
+    <p>需求曲线与 LAC <b>相切</b>，切点就是均衡产量。四条曲线两两相切、四条边际线交于一点。</p>
+    <p class="note">但<b>切点不在 LAC 最低点</b>——需求曲线右下倾，必然停不到最低点上。这就是"过剩生产能力"。</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>过剩生产能力（缺乏效率）</h4>
+      <p>价格是最低的，产量却不是最有效率的：<b>价格高于 LAC 最低点、产量小于 LAC 最低点对应的产量</b>。</p>
+      <p>闲置的是设备与人力，不是卖不掉的产品——闲置产能是"产品差别"的代价。</p>
+    </div>
+    <div class="card">
+      <h4>零利润 ≠ 有效率</h4>
+      <p>垄断竞争长期零利润（进出磨平的），但 P＞LAC<sub>min</sub>，说明资源没配置在最优规模上。</p>
+      <p class="note">四个例子：饭馆上座率不满、服装款式重复、药店扎堆、理发店排队——都是"产品差别"换来的产能闲置。</p>
+    </div>
+  </div>
+
+  <div class="warn"><span class="lab">一句话</span>完全竞争的零利润停在 LAC 最低点（有效率）；垄断竞争的零利润停在 LAC 下降段（有产能过剩）。同样是零利润，效率含义完全不同。</div>
+</section>
+
+<section class="sec" id="s5-12" data-ch="5" data-title="5.12 寡头：含义与相互依赖">
+  <div class="sec-h"><span class="n">5.12</span><h3>寡头：少数几家，相互依赖</h3></div>
+  <p class="lead">少数几家大企业控制全部或大部分生产与销售。<span class="term" data-term="guatou">寡头</span>区别于其他三类市场的唯一本质特征，是<b>相互依赖</b>。</p>
+
+  <div class="kbox">
+    <div class="kb-h">三种反应假定（先记住这张地图）</div>
+    <p>对手的反应太复杂，教材只讨论三种典型情形 + 一种勾结方式：</p>
+  </div>
+
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>模型</th><th>核心假定</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr><td><b>古诺</b></td><td>对方产量不变</td><td>每家 α/3β，总产量 2α/3β</td></tr>
+      <tr><td><b>价格领袖</b></td><td>小企业跟随定价</td><td>领袖面对剩余需求，像垄断者定价</td></tr>
+      <tr><td><b>斯威齐</b></td><td>降价跟、涨价不跟</td><td>需求扭折、MR 断开，价格刚性</td></tr>
+      <tr><td><b>卡特尔</b></td><td>公开勾结</td><td>像垄断一样定价，但不稳定</td></tr>
+    </tbody>
+  </table></div>
+
+  <p class="lead">三个模型＝三种对手反应假定，没有哪一种永远对。寡头没有唯一答案，于是需要博弈论。</p>
+</section>
+
+<section class="sec" id="s5-13" data-ch="5" data-title="5.13 古诺模型与价格领袖">
+  <div class="sec-h"><span class="n">5.13</span><h3>古诺模型：双寡头各把对方产量视为既定</h3></div>
+  <p class="lead">两家、同质、成本为零、都把对方产量视为既定。第⑤条是关键：<b>我把对手的产量看作常数，于是我的需求曲线被减掉一块</b>。</p>
+
+  <div class="fml">R₁ <span class="op">=</span> [α − β(Q₁+Q₂)]·Q₁　<span class="op">⇒</span>　MR₁ <span class="op">=</span> α − βQ₂ − 2βQ₁ <span class="op">=</span> 0　<span class="op">⇒</span>　Q₁ <span class="op">=</span> (α−βQ₂)/2β<small>反应函数：互为对方产量的函数</small></div>
+
+  <div class="fig" data-fig="c5cournot">
+    <div class="fig-h"><span class="tag">图 5-15</span><span class="t">反应函数联立：Q₁=Q₂=α/3β；对比完全竞争、双寡头、垄断三种产量</span><span class="hint">切三种市场</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>需求线</span><span><i style="background:#d0a25f"></i>反应函数</span><span><i style="background:#c98f9b"></i>均衡点</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>市场结构</th><th class="c">总产量</th><th class="c">价格</th><th>与垄断比</th></tr></thead>
+    <tbody>
+      <tr><td>完全竞争</td><td class="c num">α/β（=12）</td><td class="c num">0</td><td>是垄断产量的 2 倍</td></tr>
+      <tr><td>双寡头（古诺）</td><td class="c num">2α/3β（=8）</td><td class="c num">α/3（=4）</td><td>是垄断产量的 4/3 倍</td></tr>
+      <tr><td>垄断</td><td class="c num">α/2β（=6）</td><td class="c num">α/2（=6）</td><td>基准</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">算例取 α＝12、β＝1：完全竞争 Q＝12/P＝0，双寡头 Q＝8/P＝4（每家 4），垄断 Q＝6/P＝6。企业数目越少，产量越低、价格越高。古诺的每家企业产量是垄断产量的 2/3，价格是垄断价格的 2/3。</p>
+
+  <div class="kbox">
+    <div class="kb-h">价格领袖模型</div>
+    <p>一家支配性大企业定价，一群小企业跟着卖。先算小企业能供多少，剩下的才是大企业的市场——<b>大企业面对剩余需求</b>，像垄断者那样先定量、再定价。</p>
+    <p class="note">S 是所有小企业 MC 的水平加总；同一价格上，市场要的减去小企业供的，剩下的才归大企业。</p>
+  </div>
+</section>
+
+<section class="sec" id="s5-14" data-ch="5" data-title="5.14 斯威齐模型与卡特尔">
+  <div class="sec-h"><span class="n">5.14</span><h3>斯威齐扭折曲线与卡特尔</h3></div>
+  <p class="lead">斯威齐的关键是<b>反应不对称</b>：降价都跟着降，涨价没人跟。于是需求曲线扭折，MR 断开，价格呈现刚性。</p>
+
+  <div class="fig" data-fig="c5sweezy">
+    <div class="fig-h"><span class="tag">图 5-16</span><span class="t">需求曲线扭折，MR 断开成两截；MC 在间断处上下移动，价格产量都不动</span><span class="hint">拖 MC 看价格刚性</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>需求曲线</span><span><i style="background:#d0a25f"></i>MR（断开）</span><span><i style="background:#c98f9b"></i>MC</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>扭折怎么来的</h4>
+      <p>上半段（涨价）：没人跟，需求平缓；下半段（降价）：大家都跟，需求陡峭。合起来在现行价格处扭折。</p>
+      <p>两段斜率不同，MR 要分开求——<b>两段各去掉一截，剩下两截断开</b>。</p>
+      <p class="note">间断处就是缓冲带：MC 在这儿晃，价格在那儿不动。这就是价格刚性的全部来源。</p>
+    </div>
+    <div class="card">
+      <h4>卡特尔：勾结的动因与不稳定性</h4>
+      <p>三个模型都假设彼此不商量；可不商量，大家都不好过。联合起来像一家垄断企业那样行动，把双寡头"复原"成垄断。</p>
+      <p>但<b>卡特尔最难的不是定价，是让每个人都不偷偷降价</b>——成员天生有秘密降价或退出的动机，一家降了，卡特尔就不复存在。</p>
+    </div>
+  </div>
+
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>项目</th><th>古诺（各自行动）</th><th>卡特尔（联合行动）</th></tr></thead>
+    <tbody>
+      <tr><td>总产量</td><td class="num">2α/3β</td><td class="num">α/2β</td></tr>
+      <tr><td>价格</td><td class="num">α/3</td><td class="num">α/2</td></tr>
+      <tr><td>每家利润</td><td class="num">α²/9β</td><td class="num">α²/8β（均分）</td></tr>
+      <tr><td>利润合计</td><td class="num">2α²/9β</td><td class="num">α²/4β</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">卡特尔比古诺：产量少 25%，价格高 50%，利润多 12.5%。联合的诱惑就在这个差额里。</p>
+
+  <div class="warn"><span class="lab">衔接下一节</span>既然守约对大家都不坏、对个人却不够好——这种局面怎么分析？下一节用博弈论给出统一解法。</div>
+</section>
+
+<section class="sec" id="s5-15" data-ch="5" data-title="5.15 博弈论：三要素与支付矩阵">
+  <div class="sec-h"><span class="n">5.15</span><h3>博弈论：把"相互依赖"写成矩阵</h3></div>
+  <p class="lead">博弈论是对"如何进行博弈"的专门研究。三个基本要素：<b>参与人、策略、支付</b>。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>策略性环境</h4>
+      <p><b>非策略性决策：</b>自己的行动不影响别人（完全竞争企业定产量、消费者买多少）。</p>
+      <p><b>策略性决策：</b>必须先猜别人怎么反应，再决定自己怎么做（寡头定价、卡特尔成员是否守约）。</p>
+      <p class="note">从"猜对手"到"算对手"，这一步由博弈论完成。</p>
+    </div>
+    <div class="card">
+      <h4>三个基本要素</h4>
+      <p><b>参与人：</b>做决策的主体；<b>策略：</b>可选的行列；<b>支付：</b>每种策略组合下的收益。</p>
+      <p>三个要素齐全，一个博弈才算说清楚。</p>
+    </div>
+  </div>
+
+  <div class="tblwrap"><table class="tbl c">
+    <thead><tr><th>A ＼ B</th><th>合作</th><th>不合作</th></tr></thead>
+    <tbody>
+      <tr><td><b>合作</b></td><td class="num">（7，8）</td><td class="num">（1，4）</td></tr>
+      <tr><td><b>不合作</b></td><td class="num">（4，1）</td><td class="num">（2，3）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">读法：第一个数归 A，第二个数归 B。都合作 (7,8) 两家都拿得多；一方合作一方不合作，老实人吃亏 (1,4)/(4,1)；都不合作 (2,3)，两家都比合作时少。</p>
+
+  <div class="warn"><span class="lab">注意</span>四格数字是教材设定的支付（可视为利润），并非由需求、成本算出。本课只比较四格数字的相对大小。</div>
+</section>
+
+<section class="sec" id="s5-16" data-ch="5" data-title="5.16 纳什均衡与画线法">
+  <div class="sec-h"><span class="n">5.16</span><h3>纳什均衡：没人愿意单独改变</h3></div>
+  <p class="lead"><span class="term" data-term="nashi">纳什均衡</span>：参与人的这样一种策略组合——在该组合上，<b>任何参与人单独改变策略都不会得到好处</b>。</p>
+
+  <div class="kbox">
+    <div class="kb-h">"不会得到好处"的两种情形</div>
+    <p><b>① 支付减少；② 支付不变</b>（存在改变的成本与风险，也不愿改）。</p>
+    <p class="note">纳什均衡描述的是"<b>稳定性</b>"，不是"<b>好坏</b>"。均衡未必最优，这正是囚徒困境的悲剧。</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>画线法：机械做法</h4>
+      <p>把"单独改变会不会变好"一格一格比出来：对每个策略组合，看 A 单独改、B 单独改会不会更好，不会更好的就画线。双线格就是纳什均衡。</p>
+      <p class="note">表 5-1 里有两个格都稳得住——<b>两个纳什均衡</b>。同一矩阵里可以有两个稳定结果。</p>
+    </div>
+    <div class="card">
+      <h4>不存在均衡的情形</h4>
+      <p>表 5-2 四格没有一格稳得住——没有均衡不等于没有结果，只是没有哪种组合能稳住。</p>
+    </div>
+  </div>
+
+  <div class="kbox">
+    <div class="kb-h">囚徒困境：卡特尔不稳定的博弈解释</div>
+    <p>守约对两家都好，可每家都想偷偷多卖——个体理性把集体理性顶掉了。唯一的均衡是"都违约"，尽管"都守约"对双方更好。</p>
+    <p class="note">策略性贸易政策也是同理：两家各在一国，谁先生产谁占市场，先动者赢；补贴不只是给钱，它改变了整个博弈的均衡。</p>
+  </div>
+
+  <div class="warn"><span class="lab">一句话</span>三要素、一个定义、三步画线、两个应用（卡特尔不稳定、策略性贸易）。博弈论给了寡头一个统一的解法，也暴露了均衡未必最优。</div>
+</section>
+
+<section class="sec" id="s5-17" data-ch="5" data-title="5.17 市场比较：静态效率与无谓损失">
+  <div class="sec-h"><span class="n">5.17</span><h3>静态效率：完全竞争最有效率，垄断最差</h3></div>
+  <p class="lead">效率的判据归结为一句话：<b>价格是否等于长期边际成本（P＝LMC）</b>。五个维度最后都落到这一句。</p>
+
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>市场类型</th><th>效率排序</th><th>原因</th></tr></thead>
+    <tbody>
+      <tr><td>完全竞争</td><td>最有效率</td><td>P＝LMC，产量在 LAC 最低点</td></tr>
+      <tr><td>垄断竞争</td><td>次之</td><td>P＞LMC，有产能过剩</td></tr>
+      <tr><td>寡头</td><td>再次</td><td>P＞LMC，产量更低</td></tr>
+      <tr><td>垄断</td><td>最差</td><td>P＞LMC 的缺口最大</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="fig" data-fig="c5dwl">
+    <div class="fig-h"><span class="tag">图 5-19</span><span class="t">垄断少生产的那一部分，正是社会福利丢掉的无谓损失三角</span><span class="hint">看 P＞MC 的缺口</span></div>
+    <div class="fig-body"></div>
+    <div class="lg"><span><i style="background:#69a8a1"></i>需求 d</span><span><i style="background:#d0a25f"></i>MR</span><span><i style="background:#c98f9b"></i>MC</span><span><i style="background:#d07c6d"></i>无谓损失</span></div>
+    <div class="fig-ctl"></div>
+    <div class="fig-state"></div>
+  </div>
+
+  <div class="kbox">
+    <div class="kb-h">无谓损失：垄断少生产的代价</div>
+    <p>垄断产量 Q<sub>M</sub> 小于效率产量 Q<sub>C</sub>，少生产的那一部分，正是社会福利丢掉的一块（<b>红色三角</b>）。</p>
+    <p class="note">注意：<b>它不是"垄断利润"</b>——垄断利润是转移（从消费者到企业），无谓损失是"凭空消失"的社会福利。低效率不是"企业赚钱"，是"社会少得了那一块"。</p>
+  </div>
+
+  <div class="warn"><span class="lab">被忽略的两个因素</span>规模经济与产品差别会把结论拉回一些：垄断可能有规模经济优势，产品差别本身也有价值。所以"垄断低效"的结论要带着前提读——<b>静态看效率，动态看创新，结论要合起来读</b>。</div>
+</section>
+
+<section class="sec" id="s5-18" data-ch="5" data-title="5.18 动态创新与本章评析">
+  <div class="sec-h"><span class="n">5.18</span><h3>动态看创新，静态看效率，两笔账分开算</h3></div>
+  <p class="lead">静态：技术不变、产品同质，看垄断低效；动态：把时间放进来，问"技术进步有多快"。两笔账要分开算。</p>
+
+  <div class="kbox">
+    <div class="kb-h">创新从哪里来：大企业两方面占优</div>
+    <p>从创新的<b>成本</b>看：研发需要大额资金与规模，大企业才负担得起；从创新的<b>收益</b>看：创新成果要有市场与利润回报，大企业才能兑现。所以动态视角下，大企业（乃至垄断）反而可能是技术进步的引擎。</p>
+    <p class="note">这是对"垄断低效"结论的重要修正——教材自己也在评析里做了这种辩证处理。</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>评析（一）：从竞争到垄断</h4>
+      <p>教材的四种原因过于简单，漏掉了竞争本身——<b>竞争如何长出垄断</b>：竞争中强者通过规模经济、并购、技术壁垒把对手挤出，垄断往往是竞争的结果，不是起点。</p>
+    </div>
+    <div class="card">
+      <h4>评析（二）：垄断价格的性质</h4>
+      <p>它既不是"随便定"，也不等于"最高价"。垄断价格仍受需求约束，是在"利润最大化"约束下算出来的，不是想定多高定多高。</p>
+    </div>
+  </div>
+
+  <div class="mist">
+    <details><summary>MR＝P 只对完全竞争成立</summary><div class="mbody">需求线右下倾时 dP/dQ＜0，MR＝P＋Q·dP/dQ＜P。看到 MR 先问：需求线水平还是倾斜？</div></details>
+    <details><summary>垄断的零利润是巧合，不是必然</summary><div class="mbody">完全竞争的零利润是进出挤的（必然），垄断的零利润是参数凑的（偶然）。不要当成常态。</div></details>
+    <details><summary>垄断没有供给曲线</summary><div class="mbody">只要需求曲线右下倾，价格与产量就没有一一对应。有供给曲线 ⇔ 需求线水平。</div></details>
+    <details><summary>垄断低效率的判据是 P＞MC，不是产量高低</summary><div class="mbody">产量可以高于或低于效率产量，但价格始终高于边际成本。P＞MC 才是无谓损失的根源。</div></details>
+    <details><summary>一级价格歧视居然恢复效率</summary><div class="mbody">它把产量推到 P＝MC，最后一单位价等于成本。所以"最狠"的一级歧视反而有效率——但现实做不到。</div></details>
+    <details><summary>分堆不是一律降价</summary><div class="mbody">二级歧视前段升价、后段降价，销量与收益一起扩大，但最后一堆的价仍高于成本，达不到效率。</div></details>
+    <details><summary>三级歧视弹性大者低价</summary><div class="mbody">MR＝P(1−1/E)，同一 MR 下弹性越大价格越低。E₁＝3 的组价格只有 E₂＝2 组的 3/4。</div></details>
+    <details><summary>dd 与 DD 两条需求曲线的分工</summary><div class="mbody">dd 管"想卖多少"（别人不跟），DD 管"实际卖出多少"（大家都跟）。短期均衡是 dd 沿 DD 调到最优产量。</div></details>
+    <details><summary>垄断竞争的零利润停不在最低点</summary><div class="mbody">需求线右下倾，LAC 相切点落在下降段，产量小于最优规模——这就是过剩生产能力。</div></details>
+    <details><summary>古诺产量介于垄断与竞争之间</summary><div class="mbody">完全竞争 α/β、双寡头 2α/3β、垄断 α/2β。企业越多产量越高、价格越低。</div></details>
+    <details><summary>斯威齐的价格刚性来自反应不对称</summary><div class="mbody">涨价没人跟（需求平）、降价大家都跟（需求陡），需求扭折、MR 断开，MC 在断口内移动价格不动。</div></details>
+    <details><summary>卡特尔不稳定是囚徒困境</summary><div class="mbody">都守约最好，但每家都想偷偷降价——个体理性顶掉集体理性，卡特尔难以为继。</div></details>
+    <details><summary>纳什均衡 ≠ 最优</summary><div class="mbody">它只描述"稳定"，不描述"好坏"。囚徒困境里均衡是"都违约"，却对双方都更差。</div></details>
+    <details><summary>无谓损失不是垄断利润</summary><div class="mbody">垄断利润是消费者到企业的转移，无谓损失是凭空消失的福利三角。两码事。</div></details>
+  </div>
+</section>

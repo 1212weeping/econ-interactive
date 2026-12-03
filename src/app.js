@@ -31,12 +31,13 @@
     { ch: '2', label: '第 2 章　消费者选择', num: '02' },
     { ch: '3', label: '第 3 章　企业的生产和成本', num: '03' },
     { ch: '4', label: '第 4 章　完全竞争市场', num: '04' },
+    { ch: '5', label: '第 5 章　不完全竞争市场', num: '05' },
     { ch: 'x', label: '总览与练习', num: '99' }
   ];
   function chOf(sec) {
     if (sec.id === 'quiz' || sec.id === 'glossary' || sec.id === 'wrongbook') return 'x';
     var c = sec.getAttribute('data-ch');
-    return (c === '0' || c === '1' || c === '2' || c === '3' || c === '4') ? c : 'x';
+    return (c === '0' || c === '1' || c === '2' || c === '3' || c === '4' || c === '5') ? c : 'x';
   }
   groups.forEach(function (g) {
     var list = sections.filter(function (s) { return chOf(s) === g.ch; });
@@ -408,7 +409,10 @@
     srcost: ['短期成本', '3'], lrcost: ['长期成本', '3'],
     /* 第 4 章 */
     shichang: ['市场结构', '4'], shouyi: ['收益', '4'], pmax: ['利润最大化', '4'], duanqi: ['短期均衡', '4'],
-    tingye: ['停业决策', '4'], gygq: ['供给曲线', '4'], shengyu: ['剩余与效率', '4'], changqi: ['长期均衡', '4']
+    tingye: ['停业决策', '4'], gygq: ['供给曲线', '4'], shengyu: ['剩余与效率', '4'], changqi: ['长期均衡', '4'],
+    longduan: ['垄断', '5'], qishi: ['价格歧视', '5'], longduanjingzheng: ['垄断竞争', '5'],
+    guatou: ['寡头', '5'], gunuo: ['古诺模型', '5'], siweiqi: ['斯威齐模型', '5'],
+    kaateer: ['卡特尔', '5'], boyi: ['博弈论', '5'], bijiao: ['市场比较', '5']
   };
   var KIND = { single: '单选题', multi: '多选题', judge: '判断题' };
   var q = { list: [], pos: 0, sel: [], shown: false, filter: 'all' };
@@ -433,6 +437,7 @@
       if (f === 'c2') return x.ch === '2';
       if (f === 'c3') return x.ch === '3';
       if (f === 'c4') return x.ch === '4';
+      if (f === 'c5') return x.ch === '5';
       if (f === 'cls') return x.src === '经典例题';
       if (f === 'err') return x.src === '易错题';
       if (f === 'wrong') return ST.wrong.indexOf(x.id) >= 0;
