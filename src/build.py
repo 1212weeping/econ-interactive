@@ -302,6 +302,11 @@ html = """<!DOCTYPE html>
     </div>
   </div>
   <div class="ai-ctxbar" id="ai_ctxbar"></div>
+  <div class="ai-models" id="ai_models">
+    <span class="ai-ml">模型</span>
+    <button type="button" class="ai-mbtn on" data-m="deepseek-chat">Chat<em>快</em></button>
+    <button type="button" class="ai-mbtn" data-m="deepseek-reasoner">Reasoner<em>推理深</em></button>
+  </div>
   <form class="ai-in" id="ai_form">
     <textarea id="ai_input" rows="1" placeholder="哪里不懂就问，比如：为什么 MR 在扭折点断开了？" aria-label="提问内容"></textarea>
     <button type="submit" id="ai_send" aria-label="发送">

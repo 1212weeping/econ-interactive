@@ -738,7 +738,32 @@
   var aiBall = $('#ai_ball'), aiPanel = $('#ai_panel'), aiMask = $('#ai_mask');
   var aiLog = $('#ai_log'), aiForm = $('#ai_form'), aiInput = $('#ai_input');
   var aiSend = $('#ai_send'), aiStatus = $('#ai_status'), aiCtxBar = $('#ai_ctxbar');
+  var aiModels = $('#ai_models');
   var aiMode = 'checking', aiHasKey = false, aiHist = [], aiBusy = false, aiSetupShown = false;
+  /* 模型选择：deepseek-chat（快）/ deepseek-reasoner（带思维链，慢但深） */
+  var AI_MODELS = { 'deepseek-chat': 'Chat', 'deepseek-reasoner': 'Reasoner' };
+  var aiModel = 'deepseek-chat';
+  try {
+    var savedModel = localStorage.getItem('ai_model');
+    if (savedModel && AI_MODELS[savedModel]) aiModel = savedModel;
+  } catch (e) {}
+
+  function aiPaintModel() {
+    if (!aiModels) return;
+    var btns = aiModels.querySelectorAll('.ai-mbtn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-m') === aiModel);
+    }
+  }
+  function aiSetModel(m) {
+    if (!AI_MODELS[m] || m === aiModel) return;
+    aiModel = m;
+    try { localStorage.setItem('ai_model', m); } catch (e) {}
+    aiPaintModel();
+    if (aiMode === 'local' && aiHasKey) {
+      aiSetStatus(m === 'deepseek-reasoner' ? 'DeepSeek Reasoner · 想得更慢更细' : 'DeepSeek · 已就绪', 'ai-ok');
+    }
+  }
 
   function aiScroll() { if (aiLog) aiLog.scrollTop = aiLog.scrollHeight; }
 
@@ -981,6 +1006,7 @@
     return aiProbe().then(function (j) {
       if (j && j.ok) {
         aiMode = 'local'; aiHasKey = !!j.hasKey;
+      if (aiModels) aiModels.classList.remove('hide');
         if (aiHasKey) aiSetStatus('DeepSeek · 已就绪', 'ai-ok');
         else {
           aiSetStatus('服务已连上，还差一步：填 Key', 'ai-warn');
@@ -993,6 +1019,7 @@
         return aiCloudState().then(function (user) {
           if (user) {
             aiMode = 'cloud'; aiHasKey = true;
+            if (aiModels) aiModels.classList.add('hide');
             aiSetStatus('已登录 · 平台模型', 'ai-ok');
           } else {
             aiMode = 'cloud'; aiHasKey = false;
@@ -1032,19 +1059,60 @@
     var res = await fetch(AI_BASE + '/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: messages, context: ctxText })
+      body: JSON.stringify({ messages: messages, context: ctxText, model: aiModel })
     });
     if (!res.ok) {
       var hint = '请求失败（' + res.status + '）';
       try { var j = await res.json(); if (j && j.message) hint = j.message; } catch (e) {}
       throw new Error(hint);
     }
+
+    bub.innerHTML = '';
+    var thinkBox = null, thinkTx = null, bodyEl = null, reasoning = '';
+
+    function ensureThink() {
+      if (thinkBox) return thinkBox;
+      thinkBox = document.createElement('div');
+      thinkBox.className = 'ai-think open';
+      var th = document.createElement('div');
+      th.className = 'th';
+      th.innerHTML = '<span class="dotp"></span><span>思考过程</span><span class="st">推理中…</span>';
+      thinkTx = document.createElement('div');
+      thinkTx.className = 'tx';
+      thinkBox.appendChild(th);
+      thinkBox.appendChild(thinkTx);
+      th.addEventListener('click', function () { thinkBox.classList.toggle('open'); });
+      bub.appendChild(thinkBox);
+      return thinkBox;
+    }
+    function ensureBody() {
+      if (bodyEl) return bodyEl;
+      bodyEl = document.createElement('div');
+      bodyEl.className = 'ai-body';
+      bub.appendChild(bodyEl);
+      return bodyEl;
+    }
+    function collapseThink() {
+      if (!thinkBox || !thinkBox.classList.contains('open')) return;
+      thinkBox.classList.remove('open');
+      thinkBox.classList.add('done');
+      var st = thinkBox.querySelector('.st');
+      if (st) st.textContent = '已完成 · 点开看推理';
+    }
+
     if (!res.body || !res.body.getReader) {
       var all = await res.json();
-      var txt0 = all && all.choices && all.choices[0] && all.choices[0].message ? all.choices[0].message.content : '';
-      bub.innerHTML = aiFmt(txt0);
+      var msg = all && all.choices && all.choices[0] && all.choices[0].message;
+      var txt0 = msg && msg.content ? msg.content : '';
+      if (msg && msg.reasoning_content) {
+        ensureThink();
+        thinkTx.textContent = msg.reasoning_content;
+        collapseThink();
+      }
+      ensureBody().innerHTML = aiFmt(txt0);
       return txt0;
     }
+
     var reader = res.body.getReader(), dec = new TextDecoder('utf-8');
     var buf = '', full = '';
     for (;;) {
@@ -1061,12 +1129,25 @@
         if (!data || data === '[DONE]') continue;
         try {
           var jj = JSON.parse(data);
-          var delta = jj.choices && jj.choices[0] && jj.choices[0].delta ? jj.choices[0].delta.content : '';
-          if (delta) { full += delta; bub.innerHTML = aiFmt(full) + '<span class="cur"></span>'; aiScroll(); }
+          var d0 = jj.choices && jj.choices[0] && jj.choices[0].delta;
+          if (!d0) continue;
+          if (d0.reasoning_content) {
+            reasoning += d0.reasoning_content;
+            ensureThink();
+            thinkTx.textContent = reasoning;
+            aiScroll();
+          }
+          if (d0.content) {
+            full += d0.content;
+            collapseThink();
+            ensureBody().innerHTML = aiFmt(full) + '<span class="cur"></span>';
+            aiScroll();
+          }
         } catch (e) {}
       }
     }
-    bub.innerHTML = aiFmt(full);
+    collapseThink();
+    ensureBody().innerHTML = aiFmt(full);
     aiScroll();
     return full;
   }
@@ -1171,6 +1252,15 @@
     }
   }
 
+  if (aiModels) {
+    aiModels.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== aiModels && !(t.className && String(t.className).indexOf('ai-mbtn') >= 0)) t = t.parentNode;
+      if (!t || t === aiModels) return;
+      aiSetModel(t.getAttribute('data-m'));
+    });
+    aiPaintModel();
+  }
   if (aiBall) aiBall.addEventListener('click', aiOpen);
   if (aiMask) aiMask.addEventListener('click', aiClose);
   var aiCloseBtn = $('#ai_close');
