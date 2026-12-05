@@ -271,6 +271,45 @@ html = """<!DOCTYPE html>
 </div>
 <div class="overlay" id="overlay"></div>
 
+<button class="ai-ball" id="ai_ball" aria-label="问 AI 学习老师" title="问 AI 老师">
+  <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true">
+    <path d="M12 3.2a8.8 8.8 0 1 0 0 17.6 8.8 8.8 0 0 0 0-17.6z" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".85"/>
+    <path d="M9.3 9.3a2.75 2.75 0 0 1 5.35.85c0 1.85-2.65 2.2-2.65 3.75" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="12" cy="17.1" r="1.05" fill="currentColor"/>
+  </svg>
+  <span class="ai-tag" id="ai_tag">AI</span>
+</button>
+
+<div class="ai-mask" id="ai_mask"></div>
+
+<aside class="ai-panel" id="ai_panel" role="dialog" aria-modal="true" aria-label="AI 学习老师">
+  <header class="ai-h">
+    <div class="ai-ava" aria-hidden="true">缙</div>
+    <div class="ai-ht">
+      <b>AI 老师 · 小缙</b>
+      <span id="ai_status">正在连接…</span>
+    </div>
+    <button class="ai-x" id="ai_close" aria-label="收起">&#10005;</button>
+  </header>
+  <div class="ai-log" id="ai_log">
+    <div class="ai-hi">
+      <p>我是小缙，本站的 AI 学习老师。你正在翻哪一节，我就顺着那一节讲——不用另贴上下文。</p>
+      <div class="ai-qk" id="ai_qk">
+        <button type="button" data-q="这一节的核心结论是什么？用一句话说清楚。">这节核心是啥</button>
+        <button type="button" data-q="当前这一页的图怎么看？把每条曲线、每个交点分别代表什么讲一遍。">这图怎么看</button>
+        <button type="button" data-q="举一个校园生活里的例子，帮我理解这一节。">来个生活例子</button>
+      </div>
+    </div>
+  </div>
+  <div class="ai-ctxbar" id="ai_ctxbar"></div>
+  <form class="ai-in" id="ai_form">
+    <textarea id="ai_input" rows="1" placeholder="哪里不懂就问，比如：为什么 MR 在扭折点断开了？" aria-label="提问内容"></textarea>
+    <button type="submit" id="ai_send" aria-label="发送">
+      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 12l15-7-4.5 7L19 19z" fill="currentColor"/></svg>
+    </button>
+  </form>
+</aside>
+
 <div class="sheet" id="sheet">
   <div class="sheet-in">
     <div class="sheet-h">

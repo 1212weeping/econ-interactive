@@ -722,6 +722,447 @@
     }
   });
 
+  /* ==========================================================
+     AI 学习老师：悬浮球 + 流式对话
+     后端走本机 ai_proxy（DeepSeek key 只留本机，永不进页面）
+     ========================================================== */
+  var AI_BASE = 'http://127.0.0.1:8899';
+  /* 线上通道：发布到 WorkBuddy 站点后走平台云服务（免密钥，要求登录） */
+  var AI_CLOUD = {
+    endpoint: 'https://micro-econ.app.workbuddy.host',
+    publishableKey: 'wbpk_pwG9e8aNZUSBdlj48KFCgU_LJ5zZRFUj4PMLq8p4AJvLbzwn3akvSJh',
+    oauthRelayBaseUrl: 'https://www.workbuddy.cn/v2/as/genie-baas/oauth'
+  };
+  var aiCloudHost = false, aiCloudClient = null, aiCloudUser = null, aiCloudBusy = false;
+  try { aiCloudHost = location.hostname === new URL(AI_CLOUD.endpoint).hostname; } catch (e) {}
+  var aiBall = $('#ai_ball'), aiPanel = $('#ai_panel'), aiMask = $('#ai_mask');
+  var aiLog = $('#ai_log'), aiForm = $('#ai_form'), aiInput = $('#ai_input');
+  var aiSend = $('#ai_send'), aiStatus = $('#ai_status'), aiCtxBar = $('#ai_ctxbar');
+  var aiMode = 'checking', aiHasKey = false, aiHist = [], aiBusy = false, aiSetupShown = false;
+
+  function aiScroll() { if (aiLog) aiLog.scrollTop = aiLog.scrollHeight; }
+
+  function aiSetStatus(text, cls) {
+    if (!aiStatus) return;
+    aiStatus.textContent = text;
+    aiStatus.className = cls || '';
+  }
+
+  /* 判断学生此刻正在看哪一节，给 AI 当上下文 */
+  function aiContext() {
+    var secs = $$('.sec').filter(function (s) { return s.style.display !== 'none'; });
+    var best = null, bestD = 1e9, vh = window.innerHeight;
+    for (var i = 0; i < secs.length; i++) {
+      var r = secs[i].getBoundingClientRect();
+      if (r.bottom < 40 || r.top > vh - 30) continue;
+      var d = Math.abs(r.top - 70);
+      if (d < bestD) { bestD = d; best = secs[i]; }
+    }
+    if (!best) return null;
+    var ch = best.getAttribute('data-ch') || '';
+    var title = best.getAttribute('data-title') || '';
+    var h = best.querySelector('h2, h3');
+    var head = h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
+    var body = (best.innerText || best.textContent || '').replace(/\s+/g, ' ').trim();
+    if (body.length > 760) body = body.slice(0, 760) + '…';
+    return { ch: ch, title: title, head: head, body: body };
+  }
+
+  function aiCtxText(ctx) {
+    if (!ctx) return '';
+    var label = '第 ' + ctx.ch + ' 章 · ' + ctx.title + (ctx.head ? '｜' + ctx.head : '');
+    return label + '\n' + ctx.body;
+  }
+
+  function aiCtxLabel(ctx) {
+    if (!ctx) return '';
+    return '正在结合：第 ' + ctx.ch + ' 章 · ' + ctx.title + (ctx.head ? ' · ' + ctx.head : '');
+  }
+
+  /* 极简 markdown：只认 **加粗**、`代码`、换行，够了 */
+  function aiFmt(t) {
+    return String(t)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>')
+      .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>')
+      .replace(/`([^`\n]+)`/g, '<code>$1</code>')
+      .replace(/\n/g, '<br>');
+  }
+
+  function aiBubble(role) {
+    var wrap = document.createElement('div');
+    wrap.className = 'ai-m ' + (role === 'user' ? 'u' : 'a');
+    var bub = document.createElement('div');
+    bub.className = 'bub';
+    wrap.appendChild(bub);
+    aiLog.appendChild(wrap);
+    aiScroll();
+    return bub;
+  }
+
+  function aiErr(msg) {
+    var d = document.createElement('div');
+    d.className = 'ai-err';
+    d.textContent = msg;
+    aiLog.appendChild(d);
+    aiScroll();
+  }
+
+  /* 探测本机代理：超时 1.6s，没起来就安静地降级 */
+  function aiProbe() {
+    return new Promise(function (resolve) {
+      var ctl = new AbortController();
+      var t = setTimeout(function () { ctl.abort(); resolve(null); }, 1600);
+      fetch(AI_BASE + '/api/health', { signal: ctl.signal, cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { clearTimeout(t); resolve(j); })
+        .catch(function () { clearTimeout(t); resolve(null); });
+    });
+  }
+
+  /* 没配 key 时，直接在面板里给一个粘贴框，省得去翻文件夹 */
+  function aiShowSetup() {
+    if (!aiLog || aiSetupShown || $('#ai_setup')) return;
+    aiSetupShown = true;
+    var box = document.createElement('div');
+    box.className = 'ai-setup';
+    box.id = 'ai_setup';
+    box.innerHTML =
+      '<p>先贴一次你自己的 <b>DeepSeek Key</b>。它只写进这台电脑的本地文件，不会上传、不会进网页。</p>' +
+      '<div class="row">' +
+      '<input type="password" id="ai_key_in" placeholder="sk-..." autocomplete="off" spellcheck="false">' +
+      '<button type="button" id="ai_key_save">保存</button>' +
+      '</div>' +
+      '<div class="hint" id="ai_key_hint">还没有 key？<a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">去 DeepSeek 官网申请</a>，充几十块能用很久。</div>';
+    aiLog.appendChild(box);
+    aiScroll();
+
+    var inp = $('#ai_key_in'), btn = $('#ai_key_save'), hint = $('#ai_key_hint');
+    function save() {
+      var k = (inp.value || '').trim();
+      if (!k) { hint.textContent = '先把 key 粘进去。'; return; }
+      btn.disabled = true; btn.textContent = '验证中…';
+      fetch(AI_BASE + '/api/setkey', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: k })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.ok) {
+          aiHasKey = true; aiMode = 'local';
+          aiSetStatus('DeepSeek · 已就绪', 'ai-ok');
+          box.innerHTML = '<p class="good">已保存 —— ' + (j.message || '可以开始提问了') + '</p>';
+          aiScroll();
+          setTimeout(function () {
+            if (box.parentNode) box.parentNode.removeChild(box);
+            aiSetupShown = false;
+          }, 1800);
+        } else {
+          btn.disabled = false; btn.textContent = '保存';
+          hint.textContent = (j && j.message) || '保存失败，再试一次。';
+        }
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = '保存';
+        hint.textContent = '连不上本地 AI 服务，确认它是启动的。';
+      });
+    }
+    btn.addEventListener('click', save);
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); save(); }
+    });
+    setTimeout(function () { inp.focus(); }, 120);
+  }
+
+  /* ---------- 线上通道：平台云服务（免密钥，需登录） ---------- */
+  function aiLoadCloudSDK() {
+    if (window.WorkBuddyCloud) return Promise.resolve(window.WorkBuddyCloud);
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js';
+      s.async = true;
+      s.onload = function () {
+        window.WorkBuddyCloud ? resolve(window.WorkBuddyCloud) : reject(new Error('SDK 未加载'));
+      };
+      s.onerror = function () { reject(new Error('SDK 加载失败')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function aiCloudInit() {
+    if (aiCloudClient) return Promise.resolve(aiCloudClient);
+    return aiLoadCloudSDK().then(function (WB) {
+      aiCloudClient = WB.createWorkBuddyCloud({
+        endpoint: AI_CLOUD.endpoint,
+        oauthRelayBaseUrl: AI_CLOUD.oauthRelayBaseUrl,
+        publishableKey: AI_CLOUD.publishableKey
+      });
+      return aiCloudClient;
+    });
+  }
+
+  function aiCloudState() {
+    return aiCloudInit().then(function (c) {
+      return c.auth.getSession().then(function (r) {
+        aiCloudUser = (r && r.data && r.data.session) ? r.data.session : null;
+        return aiCloudUser;
+      });
+    }).catch(function () { return null; });
+  }
+
+  function aiCloudLogin() {
+    return aiCloudInit().then(function (c) {
+      var back = new URL(location.href);
+      back.pathname = '/';
+      ['code', 'state', 'provider'].forEach(function (k) { back.searchParams.delete(k); });
+      return c.auth.signInWithOAuth({ provider: 'workbuddy', redirectTo: back.toString() });
+    }).then(function (res) {
+      if (res && res.error) throw new Error(res.error.message || '登录发起失败');
+      if (res && res.data && res.data.url) location.assign(res.data.url);
+    }).catch(function (e) {
+      aiErr('登录没打开：' + (e && e.message ? e.message : '未知错误') +
+        '。线上版需要登录才能提问；也可以用桌面版（本地 DeepSeek）。');
+    });
+  }
+
+  /* OAuth 回到页面时收尾：清掉地址栏参数，再恢复会话 */
+  function aiHandleCloudCallback() {
+    if (!aiCloudHost) return Promise.resolve(false);
+    var url = new URL(location.href);
+    if (!url.searchParams.has('code') && !url.searchParams.has('error')) return Promise.resolve(false);
+    return aiCloudInit().then(function (c) {
+      return c.auth.handleWorkBuddyCallback().then(function () {
+        ['code', 'state', 'provider'].forEach(function (k) { url.searchParams.delete(k); });
+        history.replaceState(null, '', url.toString());
+        return true;
+      });
+    }).catch(function () { return false; });
+  }
+
+  function aiCloudPanel() {
+    if ($('#ai_cloud_setup')) return;
+    var box = document.createElement('div');
+    box.className = 'ai-setup';
+    box.id = 'ai_cloud_setup';
+    box.innerHTML =
+      '<p>线上版用平台模型，<b>登录后就能问</b>，不需要任何 API Key。</p>' +
+      '<div class="row"><button type="button" id="ai_wb_login">使用 WorkBuddy 登录</button></div>' +
+      '<div class="hint" id="ai_wb_hint">登录一次，这台设备就记住了。桌面版可以直接用自己的 DeepSeek Key，不必登录。</div>';
+    aiLog.appendChild(box);
+    aiScroll();
+    var btn = $('#ai_wb_login');
+    btn.addEventListener('click', function () {
+      btn.disabled = true; btn.textContent = '正在跳转…'; aiCloudLogin();
+    });
+  }
+
+
+
+  /* 状态总判：本地代理优先，其次线上云服务 */
+  function aiRefreshStatus() {
+    return aiProbe().then(function (j) {
+      if (j && j.ok) {
+        aiMode = 'local'; aiHasKey = !!j.hasKey;
+        if (aiHasKey) aiSetStatus('DeepSeek · 已就绪', 'ai-ok');
+        else {
+          aiSetStatus('服务已连上，还差一步：填 Key', 'ai-warn');
+          aiShowSetup();
+        }
+        return;
+      }
+      // 本地没有 → 看是不是发布后的线上域名
+      if (aiCloudHost) {
+        return aiCloudState().then(function (user) {
+          if (user) {
+            aiMode = 'cloud'; aiHasKey = true;
+            aiSetStatus('已登录 · 平台模型', 'ai-ok');
+          } else {
+            aiMode = 'cloud'; aiHasKey = false;
+            aiSetStatus('线上版 · 登录后就能问', 'ai-warn');
+            aiCloudPanel();
+          }
+        });
+      }
+      aiMode = 'off'; aiHasKey = false;
+      aiSetStatus('未检测到 AI 服务', 'ai-err');
+    });
+  }
+
+  function aiOpen() {
+    aiPanel.classList.add('show');
+    aiMask.classList.add('show');
+    document.body.classList.add('ai-open');
+    aiScroll();
+    if (aiMode === 'off' || aiMode === 'checking') aiRefreshStatus();
+    setTimeout(function () { if (aiInput) aiInput.focus(); }, 260);
+  }
+
+  function aiClose() {
+    aiPanel.classList.remove('show');
+    aiMask.classList.remove('show');
+    document.body.classList.remove('ai-open');
+  }
+
+  function aiAutoGrow() {
+    if (!aiInput) return;
+    aiInput.style.height = 'auto';
+    aiInput.style.height = Math.min(aiInput.scrollHeight, 120) + 'px';
+  }
+
+  /* 流式请求：DeepSeek 吐一段、页面显示一段 */
+  async function aiStream(messages, ctxText, bub) {
+    var res = await fetch(AI_BASE + '/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: messages, context: ctxText })
+    });
+    if (!res.ok) {
+      var hint = '请求失败（' + res.status + '）';
+      try { var j = await res.json(); if (j && j.message) hint = j.message; } catch (e) {}
+      throw new Error(hint);
+    }
+    if (!res.body || !res.body.getReader) {
+      var all = await res.json();
+      var txt0 = all && all.choices && all.choices[0] && all.choices[0].message ? all.choices[0].message.content : '';
+      bub.innerHTML = aiFmt(txt0);
+      return txt0;
+    }
+    var reader = res.body.getReader(), dec = new TextDecoder('utf-8');
+    var buf = '', full = '';
+    for (;;) {
+      var step = await reader.read();
+      if (step.done) break;
+      buf += dec.decode(step.value, { stream: true });
+      var nl;
+      while ((nl = buf.indexOf('\n')) >= 0) {
+        var line = buf.slice(0, nl).trim();
+        buf = buf.slice(nl + 1);
+        if (!line || line.charAt(0) === ':') continue;
+        if (line.indexOf('data:') !== 0) continue;
+        var data = line.slice(5).trim();
+        if (!data || data === '[DONE]') continue;
+        try {
+          var jj = JSON.parse(data);
+          var delta = jj.choices && jj.choices[0] && jj.choices[0].delta ? jj.choices[0].delta.content : '';
+          if (delta) { full += delta; bub.innerHTML = aiFmt(full) + '<span class="cur"></span>'; aiScroll(); }
+        } catch (e) {}
+      }
+    }
+    bub.innerHTML = aiFmt(full);
+    aiScroll();
+    return full;
+  }
+
+  /* 线上通道的流式调用：平台模型，免密钥 */
+  async function aiCloudStream(messages, ctxText, bub) {
+    var c = await aiCloudInit();
+    var models = [];
+    try { models = await c.llm.models.list(); } catch (e) { models = []; }
+    var pick = null;
+    for (var i = 0; i < models.length; i++) {
+      if (models[i] && models[i].disabled !== true) { pick = models[i]; break; }
+    }
+    var modelId = pick ? (pick.id || pick.name) : 'auto';
+
+    var sys = '你是「微观经济学互动学习站」里的 AI 学习老师，名字叫「小缙」。' +
+      '学生正在自学马工程《西方经济学》微观部分（导论+第1–5章）。' +
+      '要求：中文、口语化、简短（3–6 句）；概念先给一句话定义再给一个校园生活例子；' +
+      '计算题要写清公式并一步步代入；顺着学生当前所在的章节讲，不编造教材没有的结论；不闲聊、不堆敬语。' +
+      (ctxText ? ('\n\n【学生当前正在看的章节】\n' + ctxText) : '');
+
+    var msgs = [{ role: 'system', content: sys }].concat(messages);
+    var full = '';
+    for await (var chunk of c.llm.chat.completions.create({
+      model: modelId,
+      messages: msgs,
+      stream: true
+    })) {
+      var ch0 = chunk && chunk.choices && chunk.choices[0];
+      var d = ch0 && ch0.delta ? ch0.delta.content : '';
+      if (d) { full += d; bub.innerHTML = aiFmt(full) + '<span class="cur"></span>'; aiScroll(); }
+    }
+    bub.innerHTML = aiFmt(full);
+    aiScroll();
+    return full;
+  }
+
+  async function aiAsk(text) {
+    text = (text || '').trim();
+    if (!text || aiBusy) return;
+    if (aiMode === 'off' || aiMode === 'checking') await aiRefreshStatus();
+
+    if (aiMode === 'off') {
+      aiErr('没连上 AI 服务。桌面版：用桌面快捷方式打开会自动启动本地代理；也可以双击 MicroEconApp\\run_ai_proxy.vbs 手动启动。线上版：需要用发布后的链接打开。');
+      return;
+    }
+    if (!aiHasKey) {
+      if (aiMode === 'cloud') {
+        aiErr('线上版要登录才能提问。点上面的「使用 WorkBuddy 登录」，登录后再问。');
+        aiCloudPanel();
+      } else {
+        aiErr('还差一步：把 DeepSeek 的 Key 粘进上面的输入框点「保存」就行。');
+        aiShowSetup();
+      }
+      return;
+    }
+
+    aiInput.value = ''; aiAutoGrow();
+    aiBusy = true; if (aiSend) aiSend.disabled = true;
+    aiBubble('user').innerHTML = aiFmt(text);
+
+    var ctx = aiContext();
+    aiCtxBar.textContent = aiCtxLabel(ctx);
+    aiCtxBar.classList.toggle('show', !!ctx);
+
+    aiHist.push({ role: 'user', content: text });
+    if (aiHist.length > 16) aiHist = aiHist.slice(-16);
+
+    var bub = aiBubble('a');
+    bub.innerHTML = '<span class="cur"></span>';
+    try {
+      var payload = aiHist.slice();
+      var out = (aiMode === 'cloud')
+        ? await aiCloudStream(payload, aiCtxText(ctx), bub)
+        : await aiStream(payload, aiCtxText(ctx), bub);
+      if (out) { aiHist.push({ role: 'assistant', content: out }); if (aiHist.length > 16) aiHist = aiHist.slice(-16); }
+      else { bub.innerHTML = '(这次没返回内容，再问一遍试试)'; aiHist.pop(); }
+    } catch (e) {
+      if (bub.parentNode) bub.parentNode.removeChild(bub);
+      aiErr(e && e.message ? e.message : '请求出错');
+      aiHist.pop();
+    } finally {
+      aiBusy = false; if (aiSend) aiSend.disabled = false;
+      if (aiInput) aiInput.focus();
+    }
+  }
+
+  if (aiBall) aiBall.addEventListener('click', aiOpen);
+  if (aiMask) aiMask.addEventListener('click', aiClose);
+  var aiCloseBtn = $('#ai_close');
+  if (aiCloseBtn) aiCloseBtn.addEventListener('click', aiClose);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && aiPanel && aiPanel.classList.contains('show')) aiClose();
+  });
+  if (aiForm) {
+    aiForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      aiAsk(aiInput ? aiInput.value : '');
+    });
+  }
+  if (aiInput) {
+    aiInput.addEventListener('input', aiAutoGrow);
+    aiInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); aiAsk(aiInput.value); }
+    });
+  }
+  $$('#ai_qk button').forEach(function (b) {
+    b.addEventListener('click', function () { aiAsk(b.getAttribute('data-q')); });
+  });
+
+  /* 页面开好先静默探一次；若是线上登录跳回来，先收尾再探 */
+  if (aiCloudHost) {
+    aiHandleCloudCallback().then(function (done) { if (done) aiRefreshStatus(); });
+  }
+  setTimeout(aiRefreshStatus, 900);
+
   /* 小工具：答题卡按钮状态 */
   window.addEventListener('scroll', function () {
     if (document.activeElement === input) return;
