@@ -780,13 +780,33 @@
   }
 
   /* 极简 markdown：只认 **加粗**、`代码`、换行，够了 */
-  function aiFmt(t) {
-    return String(t)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  /* 行内标记：加粗 / 斜体 / 行内代码（输入已转义） */
+  function aiInline(s) {
+    return s
       .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>')
       .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>')
-      .replace(/`([^`\n]+)`/g, '<code>$1</code>')
-      .replace(/\n/g, '<br>');
+      .replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  }
+
+  /* 块级渲染：识别 ①②③ / - / 1. 的分点，以及 ### 小标题，其余按普通段落 */
+  function aiFmt(t) {
+    var esc = String(t)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    var lines = esc.split('\n'), out = '';
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i], m;
+      if (!ln.trim()) { out += '<div class="ai-gap"></div>'; continue; }
+      m = ln.match(/^\s*(?:([①②③④⑤⑥⑦⑧⑨⑩])|([-•·])\s+|(\d{1,2})[.、)]\s+)(.*)$/);
+      if (m) {
+        var mk = m[1] || m[2] || (m[3] + '.');
+        out += '<div class="ai-li"><em>' + mk + '</em><span>' + aiInline(m[4]) + '</span></div>';
+        continue;
+      }
+      m = ln.match(/^\s*#{2,4}\s+(.*)$/);
+      if (m) { out += '<div class="ai-h4">' + aiInline(m[1]) + '</div>'; continue; }
+      out += '<div class="ai-ln">' + aiInline(ln) + '</div>';
+    }
+    return out;
   }
 
   function aiBubble(role) {
@@ -1062,10 +1082,25 @@
     }
     var modelId = pick ? (pick.id || pick.name) : 'auto';
 
+    var AI_RULES = [
+      '你的定位是"把知识点讲透"，不是"给个结论就走"。回答要有结构、有展开、有教材之外的延伸。',
+      '',
+      '【回答结构】默认按这个骨架组织，可按题型裁剪：',
+      '**一句话结论**：先用一句话把核心答案说清。',
+      '**展开**：用 ①②③ 分点讲机制、前提、为什么，每点一行，必要时每点补一句解释。',
+      '**例子**：给一个校园或生活场景（奶茶店、食堂、宿舍、拼车、演唱会门票、拼多多），把抽象概念落下来。',
+      '**延伸**：明确标注"延伸"，补充教材没写但有用的东西——现实案例、政策、常见误解、和相邻章节的联系，或"放宽某个假设会怎样"。',
+      '',
+      '【篇幅】由问题复杂度决定，该长就长：简单问题别注水，复杂机制可以一直讲到讲透。唯一标准是学生看完真的懂了。',
+      '【计算题】必须给：① 用到的公式（写清符号含义）；② 分步代入数字，编号列出；③ 最终答案加粗；④ 一句直觉解释这个数意味着什么。',
+      '【格式】前端只认这些标记：**加粗** 做小标题和关键词；①②③ 或 1. 2. 3. 分点；空行分段。禁止用 # 标题、表格、``` 代码块。',
+      '【边界】你是完整的 AI，不是教材朗读器。教材是主线（术语、符号、章节坐标跟它对），但学生问到教材外的内容，照常回答，别拿"教材没讲"搪塞；超出教材的部分放进【延伸】并说明是延伸即可。',
+      '【纠偏】如果问题里含错误理解，第一句先点破，再解释为什么错。',
+      '【语气】讲得清楚、愿意多讲两句的学长。不说"很高兴为您解答"，不复述问题，不闲聊堆字。'
+    ].join('\n');
+
     var sys = '你是「微观经济学互动学习站」里的 AI 学习老师，名字叫「weepseek」。' +
-      '学生正在自学马工程《西方经济学》微观部分（导论+第1–5章）。' +
-      '要求：中文、口语化、简短（3–6 句）；概念先给一句话定义再给一个校园生活例子；' +
-      '计算题要写清公式并一步步代入；顺着学生当前所在的章节讲，不编造教材没有的结论；不闲聊、不堆敬语。' +
+      '学生正在自学马工程《西方经济学》微观部分（导论 + 第1–5章）。\n\n' + AI_RULES +
       (ctxText ? ('\n\n【学生当前正在看的章节】\n' + ctxText) : '');
 
     var msgs = [{ role: 'system', content: sys }].concat(messages);
@@ -1073,7 +1108,9 @@
     for await (var chunk of c.llm.chat.completions.create({
       model: modelId,
       messages: msgs,
-      stream: true
+      stream: true,
+      temperature: 0.65,
+      max_tokens: 1600
     })) {
       var ch0 = chunk && chunk.choices && chunk.choices[0];
       var d = ch0 && ch0.delta ? ch0.delta.content : '';
