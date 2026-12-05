@@ -284,16 +284,16 @@ html = """<!DOCTYPE html>
 
 <aside class="ai-panel" id="ai_panel" role="dialog" aria-modal="true" aria-label="AI 学习老师">
   <header class="ai-h">
-    <div class="ai-ava" aria-hidden="true">缙</div>
+    <div class="ai-ava" aria-hidden="true">W</div>
     <div class="ai-ht">
-      <b>AI 老师 · 小缙</b>
+      <b>AI 老师 · weepseek</b>
       <span id="ai_status">正在连接…</span>
     </div>
     <button class="ai-x" id="ai_close" aria-label="收起">&#10005;</button>
   </header>
   <div class="ai-log" id="ai_log">
     <div class="ai-hi">
-      <p>我是小缙，本站的 AI 学习老师。你正在翻哪一节，我就顺着那一节讲——不用另贴上下文。</p>
+      <p>我是 weepseek，本站的 AI 学习老师。你正在翻哪一节，我就顺着那一节讲——不用另贴上下文。</p>
       <div class="ai-qk" id="ai_qk">
         <button type="button" data-q="这一节的核心结论是什么？用一句话说清楚。">这节核心是啥</button>
         <button type="button" data-q="当前这一页的图怎么看？把每条曲线、每个交点分别代表什么讲一遍。">这图怎么看</button>
