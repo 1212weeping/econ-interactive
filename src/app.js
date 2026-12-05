@@ -1114,7 +1114,7 @@
     }
 
     var reader = res.body.getReader(), dec = new TextDecoder('utf-8');
-    var buf = '', full = '';
+    var buf = '', full = '', truncated = false;
     for (;;) {
       var step = await reader.read();
       if (step.done) break;
@@ -1129,7 +1129,9 @@
         if (!data || data === '[DONE]') continue;
         try {
           var jj = JSON.parse(data);
-          var d0 = jj.choices && jj.choices[0] && jj.choices[0].delta;
+          var ch1 = jj.choices && jj.choices[0];
+          if (ch1 && ch1.finish_reason === 'length') truncated = true;
+          var d0 = ch1 && ch1.delta;
           if (!d0) continue;
           if (d0.reasoning_content) {
             reasoning += d0.reasoning_content;
@@ -1148,6 +1150,12 @@
     }
     collapseThink();
     ensureBody().innerHTML = aiFmt(full);
+    if (truncated) {
+      var tb = document.createElement('div');
+      tb.className = 'ai-trunc';
+      tb.textContent = '（这段被模型的单次输出上限切断了，不是我故意收口。说「继续」我就接着往下讲。）';
+      bub.appendChild(tb);
+    }
     aiScroll();
     return full;
   }
@@ -1172,7 +1180,7 @@
       '**例子**：给一个校园或生活场景（奶茶店、食堂、宿舍、拼车、演唱会门票、拼多多），把抽象概念落下来。',
       '**延伸**：明确标注"延伸"，补充教材没写但有用的东西——现实案例、政策、常见误解、和相邻章节的联系，或"放宽某个假设会怎样"。',
       '',
-      '【篇幅】由问题复杂度决定，该长就长：简单问题别注水，复杂机制可以一直讲到讲透。唯一标准是学生看完真的懂了。',
+      '【篇幅】没有字数上限，讲完为止：简单问题别注水，复杂机制可以一直展开，需要就写到两三千字。唯一标准是学生看完真的懂了。',
       '【计算题】必须给：① 用到的公式（写清符号含义）；② 分步代入数字，编号列出；③ 最终答案加粗；④ 一句直觉解释这个数意味着什么。',
       '【格式】前端只认这些标记：**加粗** 做小标题和关键词；①②③ 或 1. 2. 3. 分点；空行分段。禁止用 # 标题、表格、``` 代码块。',
       '【边界】你是完整的 AI，不是教材朗读器。教材是主线（术语、符号、章节坐标跟它对），但学生问到教材外的内容，照常回答，别拿"教材没讲"搪塞；超出教材的部分放进【延伸】并说明是延伸即可。',
@@ -1190,8 +1198,8 @@
       model: modelId,
       messages: msgs,
       stream: true,
-      temperature: 0.65,
-      max_tokens: 1600
+      temperature: 0.65
+      /* 不设 max_tokens，交给平台默认策略，避免把长回答截断 */
     })) {
       var ch0 = chunk && chunk.choices && chunk.choices[0];
       var d = ch0 && ch0.delta ? ch0.delta.content : '';

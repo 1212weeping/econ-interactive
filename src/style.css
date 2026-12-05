@@ -758,3 +758,10 @@ body.gate-open{overflow:hidden}
 .ai-think .tx::-webkit-scrollbar-thumb{background:#24323f;border-radius:3px}
 .ai-think.open .tx{display:block}
 .ai-think.done:not(.open) .th .st{color:var(--tx3)}
+
+/* 回答被模型上限截断时的提示 */
+.ai-m .bub .ai-trunc{
+  margin-top:9px;padding:7px 10px;border-radius:8px;
+  background:rgba(200,160,80,.08);border:1px dashed rgba(200,160,80,.38);
+  font-size:11.8px;line-height:1.65;color:#c9a558;
+}
